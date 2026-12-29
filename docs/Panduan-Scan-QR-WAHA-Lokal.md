@@ -42,6 +42,13 @@ Cek backend sehat: buka **http://localhost:8000/health** (harus muncul `{"status
 ---
 
 ## 3. Scan QR Nomor WhatsApp Toko
+> **Checklist Anti-Blokir Sebelum Dipakai Jualan:**
+> * Gunakan **WhatsApp Business** (pasang foto profil, bio, alamat lapak & jam buka **PD. Daging Sapi HE Bungsu**).
+> * **Hangatkan (*warm-up*) nomor baru** selama beberapa hari (chat normal dengan keluarga/admin) — jangan kartu baru langsung dipasangi bot ramai.
+> * Pastikan **WA pribadi Admin sudah menyimpan & pernah chat duluan** dengan nomor toko agar notif order tidak dianggap spam.
+> * Hindari sering logout / scan QR ulang atau pindah-pindah IP server terlalu sering.
+> * Jangan dipakai untuk **broadcast massal** ke nomor asing.
+
 1. Buka **http://localhost:3000/** (Swagger / Dashboard WAHA — hanya bisa diakses dari komputer ini).
 2. Jika diminta API key, masukkan nilai `WAHA_API_KEY` dari `app/.env`.
 3. Mulai session **`default`**, lalu tampilkan QR code.

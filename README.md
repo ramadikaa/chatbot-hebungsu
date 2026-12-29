@@ -28,6 +28,7 @@ Chatbot WhatsApp untuk **PD. Daging Sapi HE Bungsu** (toko daging sapi segar di 
 - **Forward Bukti Transfer Otomatis:** foto bukti transfer dari pelanggan yang sedang memiliki order/tiket aktif otomatis diteruskan ke WA pribadi Admin (`POST /api/sendImage`), dengan *fallback* otomatis ke notif teks jika non-gambar/gagal.
 - **11 Perintah Admin via WA Pribadi:** `DAFTAR`, `HARGA`, `STOK`, `UPDATE` (multi-baris), `PROMO`, `PROMO HAPUS`, `ORDER`, `BALAS`, `CEK`, `SELESAI`, `BANTUAN` (mendukung kode pendek `O-1`/`T-1` maupun kode lama `ORD-`/`TKT-`).
 - **Auto-Pause & Auto-Close Tiket:** bot otomatis diam saat admin menangani pelanggan, dan tiket idle otomatis ditutup setelah **12 jam** (`TICKET_AUTO_CLOSE_HOURS=12`) agar pelanggan tidak macet jika admin lupa mengetik `SELESAI`.
+- **Proteksi Anti-Blokir (Rate-Limit & Pacing Alami):** simulasi *sedang mengetik...* dengan jeda acak `1,0–2,2 detik`, jarak minimal antar pesan keluar (`0,8 detik`), batas `8 balasan/menit` per nomor pelanggan, serta variasi penutup `SELESAI`.
 
 ---
 

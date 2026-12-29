@@ -46,10 +46,15 @@ class Settings(BaseSettings):
     fonnte_webhook_secret: SecretStr | None = None
     admin_numbers: str = ""
 
-    # Session and retention
+    # Session, retention and anti-ban guard
     session_timeout_minutes: int = 30
     message_retention_days: int = 30
     ticket_auto_close_hours: int = Field(default=12, ge=1, le=168)
+    typing_delay_enabled: bool = True
+    typing_delay_min_seconds: float = Field(default=1.0, ge=0.0, le=10.0)
+    typing_delay_max_seconds: float = Field(default=2.2, ge=0.0, le=15.0)
+    outbound_min_interval_seconds: float = Field(default=0.8, ge=0.0, le=10.0)
+    rate_limit_max_per_minute: int = Field(default=8, ge=1, le=60)
 
     # Storage
     database_path: Path = BASE_DIR / "data" / "chatbot.db"

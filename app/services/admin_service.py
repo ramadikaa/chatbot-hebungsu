@@ -16,6 +16,7 @@ from app.services.product_service import (
     parse_price_input,
 )
 from app.services.promo_service import PromoService
+from app.services.response_builder import ResponseBuilder
 from app.services.whatsapp_service import FonnteProvider, WhatsAppProvider
 
 logger = get_logger("admin")
@@ -61,6 +62,7 @@ class AdminService:
         self.promos = promo_service or PromoService()
         self.orders = order_service or OrderService()
         self.knowledge = knowledge_service or KnowledgeService()
+        self.builder = ResponseBuilder(self.knowledge)
 
     def get_admin_numbers(self) -> list[str]:
         normalized: list[str] = []
@@ -548,10 +550,14 @@ class AdminService:
             if order:
                 order = self.orders.update_order_status(order["order_code"], "completed")
 
+            closing_thanks = self.builder.pick_variation(
+                "thank_you",
+                fallback="Terima kasih sudah berbelanja di *PD. Daging Sapi HE Bungsu*! 😊",
+            )
             closing_notice = (
-                f"Terima kasih sudah berbelanja di *PD. Daging Sapi HE Bungsu*! "
+                f"{closing_thanks}\n"
                 f"Sesi untuk *{ref_code}* sudah selesai. "
-                "Ketik *MENU* kapan saja jika ingin cek harga atau pesan lagi ya. 😊"
+                "Ketik *MENU* kapan saja jika ingin cek harga atau pesan lagi ya."
             )
             send_result = await self._send_if_configured(
                 target=customer_phone,

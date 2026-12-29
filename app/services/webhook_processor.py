@@ -1,3 +1,4 @@
+import asyncio
 import hashlib
 import uuid
 from typing import Any
@@ -9,6 +10,7 @@ from app.services.conversation_service import ConversationService
 from app.services.customer_service import CustomerService
 from app.services.fonnte_service import FonnteService
 from app.services.message_service import MessageService
+from app.services.rate_limiter import OutboundGuard
 from app.services.session_service import SessionService
 from app.services.whatsapp_service import FonnteProvider, WhatsAppProvider
 
@@ -27,12 +29,14 @@ class WebhookProcessor:
         admin_service: AdminService | None = None,
         fonnte_service: FonnteService | None = None,
         whatsapp_provider: WhatsAppProvider | None = None,
+        outbound_guard: OutboundGuard | None = None,
     ):
         self.customer_service = customer_service
         self.session_service = session_service
         self.message_service = message_service
         self.conversation_service = conversation_service
         self.fonnte_service = fonnte_service
+        self.outbound_guard = outbound_guard or OutboundGuard()
         if whatsapp_provider is not None:
             self.whatsapp_provider: WhatsAppProvider | None = whatsapp_provider
         elif fonnte_service is not None:
@@ -189,6 +193,22 @@ class WebhookProcessor:
                     "message": "Pesan diteruskan ke admin (tiket aktif).",
                 }
 
+            # 4c. Proteksi anti-spam: batasi balasan otomatis per nomor per menit.
+            if not self.outbound_guard.check_and_record(normalized_sender):
+                logger.warning("Rate limit tercapai, balasan ditahan: sender=%s", normalized_sender)
+                self.message_service.update_message_status(inbound_message_id, "ignored")
+                repository.update_processed_message_status(processed_id, "ignored")
+                return {
+                    "success": True,
+                    "duplicate": False,
+                    "rate_limited": True,
+                    "customer_id": customer_id,
+                    "session_id": session_id,
+                    "inbound_message_id": inbound_message_id,
+                    "response": None,
+                    "message": "Batas balasan per menit tercapai (anti-spam).",
+                }
+
             # 5. Jika pelanggan kirim media tanpa caption di luar tiket aktif, jangan buang kuota AI.
             if payload.get("has_media") and message == "[LAMPIRAN MEDIA]":
                 result = {
@@ -261,12 +281,19 @@ class WebhookProcessor:
                 status="pending",
             )
 
-            # 8b. Kirim balasan lewat provider aktif (WAHA atau Fonnte).
+            # 8b. Kirim balasan lewat provider aktif (WAHA atau Fonnte) dengan pacing alami.
             if self.whatsapp_provider is not None and self.whatsapp_provider.is_configured:
+                global_wait = self.outbound_guard.reserve_global_wait()
+                if global_wait > 0:
+                    await asyncio.sleep(global_wait)
+
                 target_chat = chat_id or customer.get("wa_chat_id")
                 if target_chat:
                     await self.whatsapp_provider.start_typing(target_chat)
                 try:
+                    typing_delay = self.outbound_guard.compute_typing_delay(response)
+                    if typing_delay > 0:
+                        await asyncio.sleep(typing_delay)
                     send_result = await self.whatsapp_provider.send_message(
                         target=normalized_sender,
                         message=response,
