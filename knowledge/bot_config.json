@@ -1,0 +1,136 @@
+{
+  "bot_name": "Asisten HE Bungsu",
+  "company_name": "PD. Daging Sapi HE Bungsu",
+  "language": "id",
+  "timezone": "Asia/Jakarta",
+  "tone": "casual_polite",
+  "session_timeout_minutes": 30,
+  "message_retention_days": 30,
+  "ai_settings": {
+    "enabled": true,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "temperature": 0.2,
+    "max_tokens": 350,
+    "history_limit": 6,
+    "use_knowledge_base": true,
+    "allow_external_facts": false,
+    "allow_price_estimation": false,
+    "allow_stock_promise": false,
+    "allow_order_confirmation": false
+  },
+  "main_menu": [
+    {"id": "1", "label": "Lihat Katalog & Harga Hari Ini", "intent": "CATALOG", "enabled": true},
+    {"id": "2", "label": "Pesan Daging (Eceran / PO Besok)", "intent": "ORDER", "enabled": true},
+    {"id": "3", "label": "Pesan Jumlah Besar / Usaha", "intent": "B2B", "enabled": true},
+    {"id": "4", "label": "Lokasi & Jam Buka (Lapak & Gudang)", "intent": "LOCATION", "enabled": true},
+    {"id": "5", "label": "Cara Pesan, Antar & Pembayaran", "intent": "PAYMENT", "enabled": true},
+    {"id": "6", "label": "Promo Hari Ini", "intent": "PROMO", "enabled": true},
+    {"id": "7", "label": "Tanya Seputar Daging & Masakan", "intent": "AI_QA", "enabled": true},
+    {"id": "8", "label": "Hubungi Admin", "intent": "ADMIN", "enabled": true}
+  ],
+  "commands": {
+    "MENU": "Menampilkan menu utama (1–8).",
+    "HARGA": "Melihat katalog & harga daging hari ini.",
+    "KATALOG": "Melihat katalog & harga daging hari ini.",
+    "PESAN": "Mulai mencatat pesanan eceran atau PO besok.",
+    "GROSIR": "Pesan jumlah besar / langganan usaha.",
+    "LOKASI": "Alamat & jam buka Lapak Pasar dan Gudang.",
+    "BAYAR": "Cara pesan, antar & pembayaran.",
+    "PROMO": "Cek promo aktif hari ini.",
+    "ADMIN": "Menghubungkan langsung ke admin.",
+    "BATAL": "Membatalkan pengisian pesanan yang sedang berjalan."
+  },
+  "messages": {
+    "menu_prompt": "Ada yang bisa dibantu hari ini?\nSilakan pilih menu:",
+    "menu_footer": "_Ketik angka (1–8) atau langsung tulis pertanyaan._",
+    "help": "Panduan cepat *PD. Daging Sapi HE Bungsu*:\n\n• *1* / *HARGA* — Katalog & harga hari ini\n• *2* / *PESAN* — Pesan daging (eceran / PO besok)\n• *3* / *GROSIR* — Pesan jumlah besar / usaha\n• *4* / *LOKASI* — Alamat & jam buka Lapak & Gudang\n• *5* / *BAYAR* — Cara pesan, antar & pembayaran\n• *6* / *PROMO* — Cek promo hari ini\n• *7* — Tanya seputar daging & masakan\n• *8* / *ADMIN* — Hubungi admin langsung\n• *BATAL* — Batalkan pengisian pesanan\n• *MENU* — Tampilkan menu utama",
+    "unknown_menu": "Pilihan belum tersedia ya. Silakan ketik angka *1* sampai *8*, atau ketik *MENU* untuk melihat pilihan.",
+    "empty_catalog": "Saat ini daftar produk belum tersedia. Silakan ketik *8* untuk menanyakan harga & stok ke admin.",
+    "order_step_1_items": "*[1/4]* Mau pesan daging apa & berapa kg?\nContoh: _Daging paha 1 kg, Sengkel 0,5 kg_\n_(Ketik *BATAL* kapan saja untuk berhenti.)_",
+    "order_step_2_cut": "*[2/4]* Ada permintaan potong atau giling?\nContoh: _potong rendang, semur, soto, tipis, giling halus, pisah lemak_ (atau ketik *utuh*).",
+    "order_step_3_fulfillment": "*[3/4]* Mau serah terima lewat mana?\n1. Ambil di *Lapak Pasar*\n2. Ambil di *Gudang* _(sesuai jam gudang)_\n3. *Diantar* (ojol / kurir lokal — tulis alamat & patokan)",
+    "order_step_4_schedule": "*[4/4]* Untuk kapan pengambilannya / pengirimannya?\n1. *Hari ini*\n2. *Besok* (Pre-Order)\n_Tulis juga perkiraan jam kalau ada._",
+    "order_step_4_after_cutoff": "*[4/4]* Karena sudah lewat batas jam pesan hari ini (*{cutoff_hour}:00 WIB*), pesanan disarankan masuk *PO Besok* ya.\nBalas perkiraan jam ambil/kirim besok (misal: _Besok pagi jam 7_).",
+    "order_delivery_address_prompt": "Boleh tulis alamat lengkap & patokannya untuk pengiriman?",
+    "order_confirm_hint": "Sudah benar? Balas *YA* untuk kirim ke admin, *UBAH*, atau *BATAL*.",
+    "order_submitted_note": "Ringkasan sudah kami kirim ke admin. Mohon tunggu konfirmasi stok aktual, timbangan, ongkir & cara bayar di chat ini.",
+    "b2b_prompt": "*PESANAN JUMLAH BESAR / USAHA*\nCocok untuk warung, rumah makan, katering, hajatan, atau langganan rutin.\n\nBoleh info singkat:\n1. Jenis usaha / acara\n2. Bagian daging & perkiraan kg\n3. Kebutuhan (sekali / rutin tiap hari atau minggu)",
+    "ai_unavailable": "Maaf, layanan tanya jawab otomatis lagi penuh/gangguan sebentar. Anda tetap bisa cek menu *1–6*, atau ketik *8* (*ADMIN*) untuk bantuan langsung.",
+    "ai_qa_prompt": "Silakan tulis pertanyaan Anda seputar potongan daging atau masakan (contoh: _daging yang enak buat rendang apa ya?_). 😊",
+    "admin_paused_forward": "Pesan Anda sudah diteruskan ke admin. Mohon tunggu balasan admin di chat ini ya."
+  },
+  "variations": {
+    "greeting_openers": [
+      "Halo, selamat {waktu}{sapaan_nama}! 👋\nSelamat datang di *PD. Daging Sapi HE Bungsu*.",
+      "Selamat {waktu}{sapaan_nama}! 😊\nSelamat datang di *PD. Daging Sapi HE Bungsu*.",
+      "Waalaikumsalam / halo, selamat {waktu}{sapaan_nama}! 👋\nDi sini asisten *PD. Daging Sapi HE Bungsu*.",
+      "Hai{sapaan_nama}, selamat {waktu}! Daging segar hari ini siap dicek di *PD. Daging Sapi HE Bungsu*."
+    ],
+    "catalog_intros": [
+      "*KATALOG & HARGA HARI INI*",
+      "*DAFTAR DAGING & HARGA TERBARU*",
+      "*STOK & HARGA HARI INI*"
+    ],
+    "catalog_outros": [
+      "Ketik *2* untuk langsung pesan, atau tulis nama potongan untuk info masakan.",
+      "Mau sekalian dicatatkan pesanannya? Ketik *2* (eceran) atau *3* (usaha/grosir).",
+      "Kalau ada bagian yang mau ditanyakan dulu, tinggal tulis saja ya."
+    ],
+    "promo_intros": [
+      "*PROMO HARI INI* 🎉",
+      "*INFO PROMO AKTIF* 🎉",
+      "*PENAWARAN SPESIAL HARI INI* 🎉"
+    ],
+    "promo_empty": [
+      "Saat ini belum ada promo khusus hari ini. Anda tetap bisa cek harga terbaru (ketik *1*) atau tanya harga grosir/usaha ke admin (ketik *3*). 😊",
+      "Untuk hari ini belum ada promo dulu ya. Cek daftar harga reguler di menu *1* atau hubungi admin untuk kebutuhan usaha di menu *3*.",
+      "Promo lagi belum tersedia hari ini. Silakan ketik *1* buat lihat katalog segar hari ini!"
+    ],
+    "outside_hours": [
+      "Halo! Saat ini toko sedang *tutup* (buka kembali besok {open_time} WIB). Anda tetap bisa cek katalog (*1*) atau catat *PO Besok* (*2*) — admin akan konfirmasi saat buka pagi. 🙏",
+      "Selamat {waktu}! Toko sudah tutup untuk hari ini (buka kembali {open_time} WIB). Katalog (*1*), promo (*6*), dan pencatatan *PO Besok* (*2*) tetap bisa diakses ya!",
+      "Info ya, jam operasional hari ini sudah selesai (buka lagi {open_time} WIB). Silakan tinggalkan catatan *PO Besok* lewat menu *2*, nanti admin langsung kabari pagi."
+    ],
+    "order_confirmed": [
+      "✅ Pesanan dicatat! *Kode: {order_code}*",
+      "✅ Sip, pesanan berhasil masuk! *Kode: {order_code}*",
+      "✅ Terima kasih, order sudah tersimpan rapi. *Kode: {order_code}*"
+    ],
+    "order_cancelled": [
+      "Baik, pengisian pesanan sudah dibatalkan. Ketik *MENU* kapan saja kalau mau mulai lagi ya.",
+      "Oke, order batal dulu ya. Silakan ketik *1* untuk cek katalog atau *MENU* untuk pilihan lain.",
+      "Siap, pesanan dibatalkan. Kalau jadi pesan nanti tinggal ketik *2* ya! 😊"
+    ],
+    "b2b_submitted": [
+      "Terima kasih! Permintaan usaha Anda sudah kami teruskan ke pemilik/admin (*{ticket_code}*) untuk penawaran harga khusus & jadwal kirim.\n\nMohon tunggu balasan admin di WhatsApp ini ya. 🙏",
+      "Siap, info kebutuhan usaha Anda sudah masuk (*{ticket_code}*). Admin/pemilik segera menghubungi lewat chat ini untuk harga grosir & jadwal kirim.",
+      "Noted! Permintaan jumlah besar Anda (*{ticket_code}*) sudah diteruskan ke admin. Mohon ditunggu balasannya ya. 🙏"
+    ],
+    "admin_handover": [
+      "Baik, permintaan Anda sudah kami teruskan ke admin (*{ticket_code}*). Mohon tunggu balasan admin di nomor WhatsApp ini ya. 🙏",
+      "Siap, saya hubungkan ke admin sekarang (*{ticket_code}*). Mohon ditunggu sebentar ya.",
+      "Oke, pesan Anda diteruskan ke admin (*{ticket_code}*). Nanti langsung dibalas di chat ini."
+    ],
+    "thank_you": [
+      "Terima kasih sudah menghubungi *PD. Daging Sapi HE Bungsu*! 😊",
+      "Sama-sama! Ditunggu pesanannya di *PD. Daging Sapi HE Bungsu* ya. 🙏",
+      "Terima kasih! Sehat & lancar terus masaknya. 😊"
+    ],
+    "fallback": [
+      "Maaf, saya belum menangkap maksudnya nih. Coba pilih angka *1–8* atau ketik *MENU* ya.",
+      "Mohon maaf, pertanyaan tersebut belum bisa saya jawab otomatis. Ketik *MENU* untuk lihat pilihan atau *8* untuk langsung ke admin.",
+      "Saya belum paham maksud pesan itu. Boleh ditulis ulang dengan kata lain, atau ketik *8* agar dibantu admin?"
+    ]
+  },
+  "admin": {
+    "enabled": true,
+    "ticket_prefix": "TKT",
+    "order_prefix": "ORD",
+    "reuse_active_ticket": true,
+    "pause_bot_while_ticket_active": true,
+    "notify_admin_on_new_order": true,
+    "notify_admin_on_new_ticket": true,
+    "help_text": "Panduan Perintah Admin *HE Bungsu*:\n• *DAFTAR* — Lihat semua produk, harga & status\n• *HARGA KODE ANGKA* — Ubah harga/kg 1 produk\n• *STOK KODE STATUS* — Ubah status (TERSEDIA/MENIPIS/HABIS)\n• *UPDATE* (multi-baris) — Update banyak produk sekaligus\n• *PROMO <isi>* — Pasang/ubah promo aktif\n• *PROMO HAPUS* — Nonaktifkan promo\n• *ORDER* — Lihat order/tiket aktif\n• *BALAS KODE <pesan>* — Balas pelanggan via WA toko\n• *CEK KODE* — Cek detail order/tiket\n• *SELESAI KODE* — Tutup order/tiket & aktifkan bot lagi\n• *BANTUAN* — Tampilkan panduan ini"
+  }
+}

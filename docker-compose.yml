@@ -1,0 +1,45 @@
+services:
+  waha:
+    image: devlikeapro/waha:latest
+    container_name: he-bungsu-waha
+    restart: unless-stopped
+    env_file:
+      - ./app/.env
+    environment:
+      - WHATSAPP_DEFAULT_ENGINE=NOWEB
+      - WHATSAPP_HOOK_URL=http://chatbot-api:8000/webhook/waha
+      - WHATSAPP_HOOK_EVENTS=message
+    volumes:
+      - ./.sessions:/app/.sessions
+    ports:
+      # Hanya dibuka ke localhost komputer sendiri agar API WAHA tidak terbuka ke publik.
+      - "127.0.0.1:3000:3000"
+    networks:
+      - he-bungsu-net
+
+  chatbot-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: he-bungsu-chatbot-api
+    restart: unless-stopped
+    depends_on:
+      - waha
+    env_file:
+      - ./app/.env
+    environment:
+      - WHATSAPP_PROVIDER=waha
+      - WAHA_BASE_URL=http://waha:3000
+      - WAHA_SESSION=default
+    volumes:
+      - ./data:/app/data
+      - ./knowledge:/app/knowledge
+      - ./logs:/app/logs
+    ports:
+      - "127.0.0.1:8000:8000"
+    networks:
+      - he-bungsu-net
+
+networks:
+  he-bungsu-net:
+    driver: bridge

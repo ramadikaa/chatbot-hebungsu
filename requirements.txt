@@ -1,0 +1,5 @@
+fastapi[standard]
+groq
+httpx
+pydantic-settings
+pytest

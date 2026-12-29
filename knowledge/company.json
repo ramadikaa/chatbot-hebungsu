@@ -1,0 +1,92 @@
+{
+  "company_name": "PD. Daging Sapi HE Bungsu",
+  "is_sample_data": true,
+  "tagline": "Daging Sapi Segar Harian untuk Rumah Tangga & Usaha",
+  "description": "Toko daging sapi segar di pasar tradisional yang melayani pembelian eceran rumah tangga maupun langganan usaha (warung, rumah makan, katering, dan hajatan).",
+  "timezone": "Asia/Jakarta",
+  "contact": {
+    "whatsapp": "628XXXXXXXXXX (DATA CONTOH)",
+    "instagram": "@hebungsu.daging (DATA CONTOH)"
+  },
+  "business_hours_summary": {
+    "earliest_open": "05:00",
+    "latest_close": "16:00",
+    "holiday_status": "Buka setiap hari (kecuali info libur dari admin)"
+  },
+  "locations": {
+    "lapak": {
+      "label": "Lapak Pasar",
+      "address": "Pasar [Nama Pasar], Blok [X] No. [Y] (DATA CONTOH)",
+      "maps_url": "https://maps.google.com/?q=pasar-contoh",
+      "open": "05:00",
+      "close": "12:00",
+      "days": ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"],
+      "notes": "Datang pagi untuk pilihan potongan terlengkap."
+    },
+    "warehouse": {
+      "label": "Gudang",
+      "address": "Jl. [Nama Jalan] No. [Z] (DATA CONTOH)",
+      "maps_url": "https://maps.google.com/?q=gudang-contoh",
+      "open": "08:00",
+      "close": "16:00",
+      "days": ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"],
+      "notes": "Ambil di gudang mohon konfirmasi admin terlebih dahulu."
+    }
+  },
+  "order_policy": {
+    "same_day_cutoff_hour": 10,
+    "allow_preorder_tomorrow": true,
+    "default_min_order_kg": 0.5,
+    "cut_options": [
+      "Utuh",
+      "Potong rendang",
+      "Potong semur",
+      "Potong soto",
+      "Tipis / slice",
+      "Giling halus / kasar",
+      "Pisah lemak"
+    ],
+    "weight_tolerance_note": "Berat timbangan asli bisa sedikit selisih (±50–100 gr); total akhir mengikuti berat aktual saat dikonfirmasi admin.",
+    "dp_policy": "Eceran normal tanpa DP. PO jumlah besar (≥5 kg / hajatan) dapat memerlukan DP sesuai konfirmasi admin.",
+    "cancellation_policy": "Pembatalan atau perubahan jadwal dapat diajukan sebelum daging dipotong/dikirim dengan konfirmasi admin.",
+    "b2b_min_kg": 10,
+    "b2b_segments": [
+      "Warung makan",
+      "Rumah makan",
+      "Katering",
+      "Hajatan / acara",
+      "Langganan rutin"
+    ],
+    "b2b_note": "Untuk warung, rumah makan, katering, atau hajatan (≥10 kg), harga khusus & jadwal kirim rutin dikonfirmasi langsung oleh admin."
+  },
+  "delivery": {
+    "available": true,
+    "method": "Ojek online atau kurir lokal (sesuai ketersediaan)",
+    "area": "Area sekitar toko & pasar (DATA CONTOH)",
+    "fee_note": "Ongkir ditanggung pembeli sesuai jarak dan dikonfirmasi admin."
+  },
+  "payment_methods": [
+    {
+      "method": "Transfer Bank",
+      "details": "Bank BCA - [No. Rekening Contoh] (DATA CONTOH)",
+      "account_name": "PD. Daging Sapi HE Bungsu"
+    },
+    {
+      "method": "QRIS",
+      "details": "Kode QRIS dikirim admin saat konfirmasi order",
+      "account_name": "PD. Daging Sapi HE Bungsu"
+    },
+    {
+      "method": "Tunai / COD",
+      "details": "Saat ambil langsung di Lapak Pasar atau Gudang",
+      "account_name": "PD. Daging Sapi HE Bungsu"
+    }
+  ],
+  "catalog_disclaimer": "Harga & berat timbangan asli dikonfirmasi admin saat pemesanan.",
+  "general_notes": [
+    "Harga daging mengikuti harga jagal dan dapat berubah sewaktu-waktu.",
+    "Status stok diperbarui sehari sekali (Tersedia / Menipis / Habis).",
+    "Chatbot tidak memproses pembayaran otomatis; semua transaksi dikonfirmasi admin.",
+    "Tidak digunakan untuk broadcast massal ke nomor asing."
+  ]
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "faq_id": "FAQ001",
+    "question": "Bagaimana cara memesan daging lewat WhatsApp?",
+    "keywords": ["cara pesan", "pesan", "order", "beli", "checkout"],
+    "answer": "Cukup ketik *2* untuk pesanan eceran/PO besok (atau *3* untuk jumlah besar/usaha). Bot akan bantu catat jenis daging, berat, request potong/giling, cara ambil/antar, dan jadwal — lalu admin langsung konfirmasi stok asli, timbangan, dan pembayaran."
+  },
+  {
+    "faq_id": "FAQ002",
+    "question": "Apakah bisa pesan untuk besok (Pre-Order)?",
+    "keywords": ["besok", "po", "pre order", "preorder", "pesan dulu"],
+    "answer": "Bisa! Pesanan lewat jam batas hari ini (*10:00 WIB*, data contoh) otomatis diarahkan ke *PO Besok*. Admin akan mengonfirmasi stok dan perkiraan jam ambil/kirim."
+  },
+  {
+    "faq_id": "FAQ003",
+    "question": "Apakah bisa request potong atau giling daging?",
+    "keywords": ["potong", "giling", "slice", "tipis", "potong rendang", "potong semur", "potong soto", "pisah lemak", "lemak"],
+    "answer": "Bisa. Pilihan yang umum dilayani: utuh, potong rendang, semur, soto, tipis/slice, giling halus/kasar, atau pisah lemak. Tulis saja permintaannya saat di langkah 2 pemesanan."
+  },
+  {
+    "faq_id": "FAQ004",
+    "question": "Kenapa total akhir bisa sedikit berbeda dari estimasi?",
+    "keywords": ["timbangan", "selisih", "berat", "estimasi", "total"],
+    "answer": "Total di bot adalah estimasi awal berdasarkan harga per kg. Karena pemotongan daging segar, berat aktual bisa selisih sedikit (±50–100 gr). Nominal akhir selalu dikonfirmasi admin sebelum pengiriman/pembayaran."
+  },
+  {
+    "faq_id": "FAQ005",
+    "question": "Apakah bisa diantar atau ambil di gudang?",
+    "keywords": ["antar", "kirim", "delivery", "ojol", "kurir", "gudang", "lapak", "ambil"],
+    "answer": "Ada 3 opsi serah terima: ambil di *Lapak Pasar*, ambil langsung di *Gudang* (sesuai jam buka & konfirmasi admin), atau *diantar* via ojol/kurir lokal dengan ongkir sesuai jarak."
+  },
+  {
+    "faq_id": "FAQ006",
+    "question": "Metode pembayaran apa saja yang tersedia?",
+    "keywords": ["bayar", "pembayaran", "transfer", "qris", "cod", "tunai"],
+    "answer": "Saat ini menerima Transfer Bank, QRIS, atau tunai/COD saat ambil langsung di lapak/gudang. Chatbot tidak memproses pembayaran otomatis — konfirmasi dilakukan langsung bersama admin."
+  },
+  {
+    "faq_id": "FAQ007",
+    "question": "Apakah ada harga khusus grosir atau langganan usaha?",
+    "keywords": ["grosir", "usaha", "warung", "rumah makan", "katering", "hajatan", "langganan", "rutin"],
+    "answer": "Ada! Untuk pembelian jumlah besar (umumnya ≥10 kg) atau kebutuhan rutin warung/RM/katering, silakan ketik *3* supaya langsung dihubungkan ke pemilik/admin untuk penawaran harga khusus."
+  },
+  {
+    "faq_id": "FAQ008",
+    "question": "Kenapa harga atau stok bisa berubah?",
+    "keywords": ["berubah", "naik", "turun", "jagal", "habis", "stok"],
+    "answer": "Harga daging mengikuti harga jagal dan status stok diperbarui sehari sekali (Tersedia / Menipis / Habis). Selalu cek waktu *Update terakhir* pada katalog, dan stok pasti dikonfirmasi admin saat order."
+  },
+  {
+    "faq_id": "FAQ009",
+    "question": "Bagian daging apa yang cocok untuk rendang, soto, sop, steak, atau bakso?",
+    "keywords": ["cocok", "bagian", "rendang", "semur", "soto", "rawon", "sop", "steak", "bakso", "empuk", "masak"],
+    "answer": "Rekomendasi umum:\n• *Rendang / semur / dendeng:* Daging Paha\n• *Soto / rawon / sop:* Sengkel atau Sandung Lamur\n• *Kuah kaldu / sop iga:* Tulang Sop / Iga atau Tetelan\n• *Steak / tumis / bakar-bakaran:* Has Dalam atau Has Luar\n• *Bakso / perkedel / burger:* Daging Giling\nCek harga terbaru hari ini dengan ketik *1*."
+  },
+  {
+    "faq_id": "FAQ010",
+    "question": "Jam buka Lapak Pasar dan Gudang kapan saja?",
+    "keywords": ["jam buka", "buka", "tutup", "operasional", "hari libur", "libur"],
+    "answer": "*(Data contoh)* Lapak Pasar buka *05:00–12:00 WIB*, sedangkan Gudang buka *08:00–16:00 WIB* setiap hari. Untuk ambil di gudang mohon konfirmasi admin dulu ya."
+  },
+  {
+    "faq_id": "FAQ011",
+    "question": "Apakah perlu DP dan bagaimana aturan batal atau ubah jadwal?",
+    "keywords": ["dp", "uang muka", "batal", "cancel", "ubah jadwal", "ganti jadwal"],
+    "answer": "Untuk eceran biasa tidak perlu DP; khusus PO jumlah besar (≥5 kg / hajatan) admin dapat meminta DP agar stok disimpan. Pembatalan atau ubah jadwal bisa diajukan sebelum daging dipotong/dikirim lewat konfirmasi admin."
+  },
+  {
+    "faq_id": "FAQ012",
+    "question": "Minimal pembelian eceran berapa kg?",
+    "keywords": ["minimal", "min beli", "setengah kilo", "seperempat", "0,5 kg", "1 kg"],
+    "answer": "*(Data contoh)* Minimal beli eceran umumnya *0,5 kg* (khusus Tulang Sop / Iga minimal *1 kg*). Untuk permintaan khusus, silakan tanyakan ke admin."
+  },
+  {
+    "faq_id": "FAQ013",
+    "question": "Bagaimana cara menyimpan daging segar agar awet?",
+    "keywords": ["simpan", "awet", "freezer", "kulkas", "tahan lama", "bau"],
+    "answer": "Simpan daging di wadah tertutup rapat. Jika dipakai 1–2 hari ke depan, taruh di *chiller* suhu dingin; jika lebih lama, bagi per porsi masakan lalu bekukan di *freezer* agar tidak dicairkan berulang kali."
+  },
+  {
+    "faq_id": "FAQ014",
+    "question": "Apakah daging yang dijual segar dan halal?",
+    "keywords": ["halal", "segar", "fresh", "beku", "frozen", "kualitas"],
+    "answer": "*(Data contoh — konfirmasi pemilik sebelum go-live)* Kami menyediakan daging sapi segar harian. Untuk pertanyaan ketersediaan jenis daging/sertifikasi tertentu, silakan hubungi admin di menu *8*."
+  }
+]

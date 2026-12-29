@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets & Environment (WAJIB DIABAIKAN)
+app/.env
+.env
+*.env.local
+
+# WhatsApp Session & Local State
+.sessions/
+
+# Database, Backups & Archives
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/backups/
+data/archive_template/
+knowledge/archive_template/
+
+# Logs & Scratch
+logs/
+.superpowers/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

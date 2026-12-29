@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alur Sistem, Conversation Flow &amp; Contoh Chat WA — PD. Daging Sapi HE Bungsu</title>
+  <style>
+    :root {
+      --bg: #f6f2eb;
+      --card: #ffffff;
+      --ink: #1f1a17;
+      --muted: #5c534d;
+      --line: #e5ddd3;
+      --brand: #8b1e1e;
+      --brand-soft: #f9eded;
+      --wa-bg: #efeae2;
+      --wa-header: #075e54;
+      --wa-header-admin: #1f3a5f;
+      --wa-in: #ffffff;
+      --wa-out: #d9fdd3;
+      --wa-meta: #667781;
+      --wa-tick: #53bdeb;
+      --green: #166534;
+      --green-soft: #dcfce7;
+      --amber: #92400e;
+      --amber-soft: #fef3c7;
+      --red: #991b1b;
+      --red-soft: #fee2e2;
+      --blue: #1e40af;
+      --blue-soft: #dbeafe;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 22px 14px 48px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      line-height: 1.45;
+      font-size: 13.5px;
+    }
+
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: var(--brand);
+      color: #fff;
+      padding: 22px 26px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .header h1 {
+      margin: 0 0 4px;
+      font-size: 21px;
+      letter-spacing: -0.2px;
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 13px;
+      opacity: 0.92;
+    }
+
+    .badge-sample {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 10.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      border: 1px solid #f59e0b;
+      white-space: nowrap;
+    }
+
+    .print-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 9px 14px;
+      background: #fff8eb;
+      border: 1px solid #f2d59b;
+      border-radius: 10px;
+      font-size: 12.2px;
+      color: #6b4400;
+    }
+
+    .btn-print {
+      background: var(--brand);
+      color: #fff;
+      border: 0;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 12.2px;
+      white-space: nowrap;
+    }
+    .btn-print:hover { opacity: 0.92; }
+
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      color: var(--brand);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    h2 .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--brand);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fffdf9;
+      padding: 10px;
+    }
+
+    .svg-wrap + .svg-wrap {
+      margin-top: 12px;
+    }
+
+    .sub-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #3f2b22;
+      margin: 12px 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sub-label:first-of-type { margin-top: 2px; }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-width: 720px;
+    }
+
+    /* WhatsApp Chat Grid */
+    .wa-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+
+    .wa-span-2 {
+      grid-column: 1 / -1;
+    }
+
+    .wa-phone {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #cfc9bf;
+      background: var(--wa-bg);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wa-top {
+      background: var(--wa-header);
+      color: #fff;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .wa-top.admin {
+      background: var(--wa-header-admin);
+    }
+
+    .wa-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .wa-title {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .wa-title strong {
+      display: block;
+      font-size: 12.5px;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wa-title small {
+      display: block;
+      font-size: 10px;
+      opacity: 0.85;
+    }
+
+    .wa-tag {
+      font-size: 10px;
+      background: rgba(255,255,255,0.2);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .wa-body {
+      padding: 11px 10px 12px;
+      background-image: radial-gradient(rgba(0,0,0,0.03) 1px, transparent 0);
+      background-size: 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 11.7px;
+    }
+
+    .wa-date {
+      align-self: center;
+      background: rgba(255,255,255,0.85);
+      color: #54656f;
+      font-size: 9.8px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 6px;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.05);
+      margin-bottom: 1px;
+    }
+
+    .bubble {
+      padding: 6px 9px 5px;
+      border-radius: 8px;
+      max-width: 92%;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.09);
+      line-height: 1.38;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .bubble.in {
+      background: var(--wa-in);
+      align-self: flex-start;
+      border-top-left-radius: 2px;
+    }
+
+    .bubble.out {
+      background: var(--wa-out);
+      align-self: flex-end;
+      border-top-right-radius: 2px;
+    }
+
+    .bubble.wide {
+      max-width: 96%;
+    }
+
+    .bubble.system {
+      align-self: center;
+      background: #e7f0f8;
+      color: #334155;
+      font-size: 10.3px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-align: center;
+      max-width: 95%;
+      box-shadow: none;
+      border: 1px solid #cbd5e1;
+    }
+
+    .meta {
+      display: block;
+      text-align: right;
+      font-size: 9.5px;
+      color: var(--wa-meta);
+      margin-top: 2px;
+    }
+
+    .meta .tick {
+      color: var(--wa-tick);
+      font-weight: 700;
+      margin-left: 2px;
+    }
+
+    .step-pill {
+      display: inline-block;
+      background: var(--brand);
+      color: #fff;
+      font-size: 9.8px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .wa-order-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding: 11px 10px 12px;
+      background-image: radial-gradient(rgba(0,0,0,0.03) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+
+    .wa-col {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 11.7px;
+    }
+
+    /* Quick Command Cheat Sheet */
+    .cmd-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .cmd-box {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: #fffdf9;
+    }
+
+    .cmd-box h3 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      color: var(--brand);
+      border-bottom: 1px dashed var(--line);
+      padding-bottom: 5px;
+    }
+
+    .cmd-box.admin h3 { color: var(--wa-header-admin); }
+
+    .cmd-item {
+      font-size: 12px;
+      padding: 4px 0;
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+    }
+
+    .cmd-item code {
+      background: #f0e8de;
+      color: #5c1919;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 11px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .cmd-box.admin .cmd-item code {
+      background: #e6eef7;
+      color: #1f3a5f;
+    }
+
+    /* Tables & concise data box */
+    .note-line {
+      font-size: 12px;
+      color: var(--muted);
+      background: #f8f5f0;
+      border-left: 3px solid var(--brand);
+      padding: 7px 11px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.2px;
+    }
+
+    th, td {
+      padding: 7px 9px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f5efe6;
+      color: #3f2b22;
+      font-weight: 700;
+      font-size: 11.8px;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .status {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .status.ok { background: var(--green-soft); color: var(--green); }
+    .status.low { background: var(--amber-soft); color: var(--amber); }
+    .status.out { background: var(--red-soft); color: var(--red); }
+
+    .q-box {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 16px;
+      background: #fffdf9;
+    }
+
+    .q-box ol {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12.3px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    @media (max-width: 760px) {
+      .wa-grid, .wa-order-cols, .cmd-grid {
+        grid-template-columns: 1fr;
+      }
+      .wa-span-2 { grid-column: auto; }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 10mm;
+      }
+      body {
+        background: #fff;
+        padding: 0;
+        font-size: 11px;
+      }
+      .print-bar { display: none; }
+      section.card {
+        box-shadow: none;
+        padding: 12px 14px;
+        margin-bottom: 12px;
+      }
+      .wa-phone, .cmd-box, .svg-wrap {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none;
+      }
+      .header {
+        padding: 14px 18px;
+        margin-bottom: 10px;
+      }
+      .header, .wa-top, .wa-top.admin, .bubble, .badge-sample, .status, th, svg rect, svg circle, .step-pill {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      svg { min-width: 0; }
+      .page-break {
+        page-break-before: always;
+        break-before: page;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div>
+        <h1>Alur Sistem &amp; Contoh Chat WhatsApp</h1>
+        <p>PD. Daging Sapi HE Bungsu &mdash; Dokumen Dummy Lengkap (Flowchart, Conversation Flow, Chat WA &amp; Katalog)</p>
+      </div>
+      <span class="badge-sample">Data Contoh</span>
+    </header>
+
+    <div class="print-bar">
+      <span>Seluruh produk, harga, alamat, jam buka, dan nomor pada dokumen ini adalah <strong>data contoh</strong> sebelum diisi data asli toko.</span>
+      <button class="btn-print" onclick="window.print()">Cetak / Simpan PDF</button>
+    </div>
+
+    <!-- 1. FLOWCHART SISTEM UTAMA -->
+    <section class="card">
+      <h2><span class="num">1</span> Flowchart Sistem Utama (Pelanggan &amp; Admin)</h2>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 860 365" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flowchart sistem utama pelanggan dan admin">
+          <defs>
+            <marker id="sysArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#5c534d" />
+            </marker>
+          </defs>
+
+          <!-- Start -->
+          <rect x="285" y="16" width="290" height="46" rx="23" fill="#8b1e1e" />
+          <text x="430" y="37" text-anchor="middle" fill="#fff" font-size="12.8" font-weight="700">Pelanggan / Admin Chat ke WA Toko</text>
+          <text x="430" y="52" text-anchor="middle" fill="#f9eded" font-size="10.2">(1 nomor WhatsApp resmi toko)</text>
+
+          <line x1="430" y1="62" x2="430" y2="90" stroke="#5c534d" stroke-width="2" marker-end="url(#sysArr)" />
+
+          <!-- Decision 1 -->
+          <rect x="295" y="92" width="270" height="48" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+          <text x="430" y="114" text-anchor="middle" fill="#78350f" font-size="12.2" font-weight="700">Nomor terdaftar sebagai Admin?</text>
+          <text x="430" y="129" text-anchor="middle" fill="#92400e" font-size="10.2">(dicek otomatis dari daftar WA Admin)</text>
+
+          <!-- Ya -> Admin -->
+          <line x1="295" y1="116" x2="245" y2="116" stroke="#5c534d" stroke-width="2" marker-end="url(#sysArr)" />
+          <text x="271" y="109" text-anchor="middle" fill="#166534" font-size="10.8" font-weight="700">Ya</text>
+          <rect x="22" y="78" width="220" height="76" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" />
+          <text x="132" y="102" text-anchor="middle" fill="#14532d" font-size="12.2" font-weight="700">Perintah Admin</text>
+          <text x="132" y="120" text-anchor="middle" fill="#166534" font-size="10.6">Update harga &amp; status stok</text>
+          <text x="132" y="136" text-anchor="middle" fill="#166534" font-size="10.6">Balas &amp; tutup order pelanggan</text>
+
+          <!-- Tidak -> Decision 2 -->
+          <line x1="430" y1="140" x2="430" y2="172" stroke="#5c534d" stroke-width="2" marker-end="url(#sysArr)" />
+          <text x="448" y="160" fill="#991b1b" font-size="10.8" font-weight="700">Tidak</text>
+
+          <!-- Decision 2 -->
+          <rect x="295" y="174" width="270" height="48" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+          <text x="430" y="196" text-anchor="middle" fill="#78350f" font-size="12.2" font-weight="700">Sedang ada tiket/order aktif?</text>
+          <text x="430" y="211" text-anchor="middle" fill="#92400e" font-size="10.2">(belum ditutup dengan SELESAI)</text>
+
+          <!-- Ya -> Pause -->
+          <line x1="565" y1="198" x2="615" y2="198" stroke="#5c534d" stroke-width="2" marker-end="url(#sysArr)" />
+          <text x="589" y="191" text-anchor="middle" fill="#166534" font-size="10.8" font-weight="700">Ya</text>
+          <rect x="618" y="162" width="220" height="72" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+          <text x="728" y="187" text-anchor="middle" fill="#7f1d1d" font-size="12" font-weight="700">Bot Berhenti Otomatis</text>
+          <text x="728" y="205" text-anchor="middle" fill="#991b1b" font-size="10.6">Pesan pelanggan langsung</text>
+          <text x="728" y="220" text-anchor="middle" fill="#991b1b" font-size="10.6">diteruskan ke WA Admin</text>
+
+          <!-- Tidak -> Masuk Bot -->
+          <line x1="430" y1="222" x2="430" y2="256" stroke="#5c534d" stroke-width="2" marker-end="url(#sysArr)" />
+          <text x="448" y="244" fill="#991b1b" font-size="10.8" font-weight="700">Tidak</text>
+
+          <rect x="205" y="258" width="450" height="84" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+          <text x="430" y="284" text-anchor="middle" fill="#1e3a8a" font-size="12.8" font-weight="700">Masuk ke Chatbot Otomatis (Bagian 2 &amp; 3)</text>
+          <text x="430" y="304" text-anchor="middle" fill="#1d4ed8" font-size="10.8">Menu 1–8 &bull; Katalog &amp; Harga Harian &bull; Promo &bull; Pencatat Order Eceran/PO</text>
+          <text x="430" y="322" text-anchor="middle" fill="#1d4ed8" font-size="10.8">Pesanan Usaha/Grosir &bull; Info Lokasi &amp; Jam Buka &bull; AI Tanya Bebas</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 2. CONVERSATION FLOW DIAGRAM -->
+    <section class="card">
+      <h2><span class="num">2</span> Alur Percakapan Lengkap (Conversation Flow)</h2>
+
+      <div class="sub-label">A. Alur Percakapan Pelanggan (Dari Sapaan Sampai Order Selesai)</div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 920 555" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram alur percakapan pelanggan">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#5c534d" />
+            </marker>
+            <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#8b1e1e" />
+            </marker>
+          </defs>
+
+          <!-- Start -->
+          <rect x="315" y="14" width="290" height="44" rx="22" fill="#8b1e1e" />
+          <text x="460" y="34" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="700">Pelanggan Kirim Pesan ("Halo" / Pertanyaan)</text>
+          <text x="460" y="49" text-anchor="middle" fill="#f9eded" font-size="10">ke nomor WhatsApp resmi toko</text>
+
+          <line x1="460" y1="58" x2="460" y2="82" stroke="#5c534d" stroke-width="1.8" marker-end="url(#arr)" />
+
+          <!-- Welcome & Menu -->
+          <rect x="295" y="84" width="330" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.7" />
+          <text x="460" y="104" text-anchor="middle" fill="#1e3a8a" font-size="12.5" font-weight="700">Bot Kirim Sambutan + Menu Utama (1–8)</text>
+          <text x="460" y="119" text-anchor="middle" fill="#1d4ed8" font-size="10.2">Ketik angka pilihan atau langsung tulis pertanyaan</text>
+
+          <!-- Fan-out to 5 branches -->
+          <line x1="460" y1="128" x2="460" y2="148" stroke="#5c534d" stroke-width="1.7" />
+          <line x1="94" y1="148" x2="826" y2="148" stroke="#5c534d" stroke-width="1.7" />
+
+          <line x1="94" y1="148" x2="94" y2="168" stroke="#5c534d" stroke-width="1.7" marker-end="url(#arr)" />
+          <line x1="277" y1="148" x2="277" y2="168" stroke="#8b1e1e" stroke-width="1.9" marker-end="url(#arrRed)" />
+          <line x1="460" y1="148" x2="460" y2="168" stroke="#5c534d" stroke-width="1.7" marker-end="url(#arr)" />
+          <line x1="643" y1="148" x2="643" y2="168" stroke="#5c534d" stroke-width="1.7" marker-end="url(#arr)" />
+          <line x1="826" y1="148" x2="826" y2="168" stroke="#5c534d" stroke-width="1.7" marker-end="url(#arr)" />
+
+          <!-- Branch 1: Katalog -->
+          <rect x="14" y="170" width="160" height="72" rx="9" fill="#fff" stroke="#9a8c7c" stroke-width="1.5" />
+          <text x="94" y="191" text-anchor="middle" fill="#1f1a17" font-size="11.5" font-weight="700">1. Katalog &amp; Harga</text>
+          <text x="94" y="207" text-anchor="middle" fill="#5c534d" font-size="10">Tampil harga/kg, status</text>
+          <text x="94" y="220" text-anchor="middle" fill="#5c534d" font-size="10">stok &amp; "Update terakhir"</text>
+          <text x="94" y="233" text-anchor="middle" fill="#8b1e1e" font-size="9.5" font-weight="700">Ajak ketik 2 untuk pesan</text>
+
+          <!-- Branch 2: Pesan Eceran -->
+          <rect x="197" y="170" width="160" height="72" rx="9" fill="#f9eded" stroke="#8b1e1e" stroke-width="1.9" />
+          <text x="277" y="191" text-anchor="middle" fill="#8b1e1e" font-size="11.5" font-weight="700">2. Pesan Eceran</text>
+          <text x="277" y="207" text-anchor="middle" fill="#5c1919" font-size="10">Untuk rumah tangga</text>
+          <text x="277" y="220" text-anchor="middle" fill="#5c1919" font-size="10">Hari ini atau PO Besok</text>
+          <text x="277" y="233" text-anchor="middle" fill="#8b1e1e" font-size="9.5" font-weight="700">(4 langkah singkat)</text>
+
+          <!-- Branch 3: Usaha / B2B -->
+          <rect x="380" y="170" width="160" height="72" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+          <text x="460" y="191" text-anchor="middle" fill="#78350f" font-size="11.5" font-weight="700">3. Usaha / Grosir</text>
+          <text x="460" y="207" text-anchor="middle" fill="#92400e" font-size="10">Warung, RM, katering,</text>
+          <text x="460" y="220" text-anchor="middle" fill="#92400e" font-size="10">hajatan / pesan rutin</text>
+          <text x="460" y="233" text-anchor="middle" fill="#b45309" font-size="9.5" font-weight="700">Tanya jenis &amp; estimasi kg</text>
+
+          <!-- Branch 4-5: Lokasi & Info -->
+          <rect x="563" y="170" width="160" height="72" rx="9" fill="#fff" stroke="#9a8c7c" stroke-width="1.5" />
+          <text x="643" y="191" text-anchor="middle" fill="#1f1a17" font-size="11.5" font-weight="700">4–5. Lokasi &amp; Info</text>
+          <text x="643" y="207" text-anchor="middle" fill="#5c534d" font-size="10">Lapak Pasar, Gudang,</text>
+          <text x="643" y="220" text-anchor="middle" fill="#5c534d" font-size="10">jam buka, cara antar</text>
+          <text x="643" y="233" text-anchor="middle" fill="#5c534d" font-size="10">&amp; metode pembayaran</text>
+
+          <!-- Branch 6-8: Promo / Tanya Bebas / Admin -->
+          <rect x="746" y="170" width="160" height="72" rx="9" fill="#fff" stroke="#9a8c7c" stroke-width="1.5" />
+          <text x="826" y="191" text-anchor="middle" fill="#1f1a17" font-size="11.5" font-weight="700">6–8. Promo / AI / Admin</text>
+          <text x="826" y="207" text-anchor="middle" fill="#5c534d" font-size="10">6: Info promo hari ini</text>
+          <text x="826" y="220" text-anchor="middle" fill="#5c534d" font-size="10">7: Tanya bebas (AI toko)</text>
+          <text x="826" y="233" text-anchor="middle" fill="#166534" font-size="9.5" font-weight="700">8: Langsung ke Admin</text>
+
+          <!-- Katalog shortcut arrow into Order -->
+          <path d="M 94 242 L 94 274 L 222 274 L 222 292" fill="none" stroke="#8b1e1e" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrRed)" />
+          <text x="156" y="268" text-anchor="middle" fill="#8b1e1e" font-size="9.5" font-weight="600">ketik "2 / PESAN"</text>
+
+          <!-- Down arrow from Branch 2 to Order Steps -->
+          <line x1="277" y1="242" x2="277" y2="292" stroke="#8b1e1e" stroke-width="1.9" marker-end="url(#arrRed)" />
+
+          <!-- Order Guided Steps Panel -->
+          <rect x="18" y="294" width="600" height="106" rx="11" fill="#fdf7f5" stroke="#8b1e1e" stroke-width="1.5" stroke-dasharray="5 3" />
+          <text x="34" y="313" fill="#8b1e1e" font-size="10.8" font-weight="700">ALUR PENCATATAN PESANAN ECERAN (ketik BATAL kapan saja untuk berhenti)</text>
+
+          <!-- Step 1 -->
+          <rect x="30" y="324" width="128" height="62" rx="7" fill="#fff" stroke="#b97a7a" stroke-width="1.3" />
+          <text x="94" y="341" text-anchor="middle" fill="#8b1e1e" font-size="9.8" font-weight="700">LANGKAH 1</text>
+          <text x="94" y="357" text-anchor="middle" fill="#1f1a17" font-size="10.5" font-weight="600">Produk &amp; Berat</text>
+          <text x="94" y="371" text-anchor="middle" fill="#5c534d" font-size="9.5">mis. Paha 1 kg,</text>
+          <text x="94" y="381" text-anchor="middle" fill="#5c534d" font-size="9.5">Sengkel 0,5 kg</text>
+
+          <line x1="158" y1="355" x2="177" y2="355" stroke="#8b1e1e" stroke-width="1.6" marker-end="url(#arrRed)" />
+
+          <!-- Step 2 -->
+          <rect x="179" y="324" width="128" height="62" rx="7" fill="#fff" stroke="#b97a7a" stroke-width="1.3" />
+          <text x="243" y="341" text-anchor="middle" fill="#8b1e1e" font-size="9.8" font-weight="700">LANGKAH 2</text>
+          <text x="243" y="357" text-anchor="middle" fill="#1f1a17" font-size="10.5" font-weight="600">Potong / Giling</text>
+          <text x="243" y="371" text-anchor="middle" fill="#5c534d" font-size="9.5">utuh, rendang, soto,</text>
+          <text x="243" y="381" text-anchor="middle" fill="#5c534d" font-size="9.5">tipis, giling halus</text>
+
+          <line x1="307" y1="355" x2="326" y2="355" stroke="#8b1e1e" stroke-width="1.6" marker-end="url(#arrRed)" />
+
+          <!-- Step 3 -->
+          <rect x="328" y="324" width="128" height="62" rx="7" fill="#fff" stroke="#b97a7a" stroke-width="1.3" />
+          <text x="392" y="341" text-anchor="middle" fill="#8b1e1e" font-size="9.8" font-weight="700">LANGKAH 3</text>
+          <text x="392" y="357" text-anchor="middle" fill="#1f1a17" font-size="10.5" font-weight="600">Serah Terima</text>
+          <text x="392" y="371" text-anchor="middle" fill="#5c534d" font-size="9.5">Lapak Pasar / Gudang</text>
+          <text x="392" y="381" text-anchor="middle" fill="#5c534d" font-size="9.5">/ Diantar (+ alamat)</text>
+
+          <line x1="456" y1="355" x2="475" y2="355" stroke="#8b1e1e" stroke-width="1.6" marker-end="url(#arrRed)" />
+
+          <!-- Step 4 -->
+          <rect x="477" y="324" width="128" height="62" rx="7" fill="#fff" stroke="#b97a7a" stroke-width="1.3" />
+          <text x="541" y="341" text-anchor="middle" fill="#8b1e1e" font-size="9.8" font-weight="700">LANGKAH 4</text>
+          <text x="541" y="357" text-anchor="middle" fill="#1f1a17" font-size="10.5" font-weight="600">Jadwal &amp; Cek</text>
+          <text x="541" y="371" text-anchor="middle" fill="#5c534d" font-size="9.5">Hari Ini / PO Besok</text>
+          <text x="541" y="381" text-anchor="middle" fill="#5c534d" font-size="9.5">Ringkasan &rarr; ketik YA</text>
+
+          <!-- Handover box on right -->
+          <rect x="660" y="294" width="246" height="106" rx="11" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" />
+          <text x="783" y="320" text-anchor="middle" fill="#14532d" font-size="12" font-weight="700">Serah Terima ke Admin</text>
+          <text x="783" y="340" text-anchor="middle" fill="#166534" font-size="10.5">Simpan kode ORD-xxx / TKT-xxx</text>
+          <text x="783" y="356" text-anchor="middle" fill="#166534" font-size="10.5">Kirim ringkasan ke WA Admin</text>
+          <text x="783" y="376" text-anchor="middle" fill="#991b1b" font-size="10" font-weight="700">Bot otomatis diam (pause)</text>
+          <text x="783" y="390" text-anchor="middle" fill="#166534" font-size="9.8">selama Admin menangani pelanggan</text>
+
+          <!-- Arrows converging to Handover -->
+          <line x1="618" y1="355" x2="657" y2="355" stroke="#16a34a" stroke-width="1.9" marker-end="url(#arr)" />
+          <path d="M 460 242 L 460 264 L 705 264 L 705 292" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr)" />
+          <line x1="826" y1="242" x2="826" y2="292" stroke="#5c534d" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr)" />
+          <text x="833" y="274" fill="#5c534d" font-size="9.5">menu 8</text>
+
+          <!-- Admin Actions bottom row -->
+          <line x1="783" y1="400" x2="783" y2="438" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arr)" />
+
+          <rect x="595" y="440" width="311" height="58" rx="10" fill="#e6eef7" stroke="#1f3a5f" stroke-width="1.7" />
+          <text x="750" y="463" text-anchor="middle" fill="#1f3a5f" font-size="12" font-weight="700">Admin Balas dari WA Pribadi</text>
+          <text x="750" y="480" text-anchor="middle" fill="#334155" font-size="10.3">BALAS ORD-xxx &lt;konfirmasi stok, timbang, ongkir &amp; bayar&gt;</text>
+
+          <line x1="595" y1="469" x2="545" y2="469" stroke="#1f3a5f" stroke-width="1.8" marker-end="url(#arr)" />
+
+          <rect x="275" y="440" width="268" height="58" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6" />
+          <text x="409" y="463" text-anchor="middle" fill="#14532d" font-size="11.8" font-weight="700">Pelanggan Terima Balasan di WA Toko</text>
+          <text x="409" y="480" text-anchor="middle" fill="#166534" font-size="10.2">Tanya jawab langsung sampai deal &amp; lunas</text>
+
+          <line x1="275" y1="469" x2="225" y2="469" stroke="#5c534d" stroke-width="1.8" marker-end="url(#arr)" />
+
+          <rect x="18" y="440" width="205" height="58" rx="29" fill="#f5efe6" stroke="#78716c" stroke-width="1.7" />
+          <text x="120" y="464" text-anchor="middle" fill="#292524" font-size="11.5" font-weight="700">Admin Ketik SELESAI</text>
+          <text x="120" y="480" text-anchor="middle" fill="#57534e" font-size="10">Order ditutup &bull; Bot aktif lagi</text>
+
+          <!-- Return hint -->
+          <text x="460" y="532" text-anchor="middle" fill="#5c534d" font-size="10.3" font-style="italic">Selama belum ketik SELESAI, semua chat lanjutan pelanggan langsung diteruskan ke Admin tanpa terganggu balasan otomatis bot.</text>
+        </svg>
+      </div>
+
+      <div class="sub-label">B. Alur Update Harga &amp; Stok Harian (Cukup 1x Sehari dari WA Admin)</div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 920 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram update harian admin">
+          <defs>
+            <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f3a5f" />
+            </marker>
+          </defs>
+
+          <rect x="14" y="18" width="202" height="74" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+          <text x="115" y="43" text-anchor="middle" fill="#78350f" font-size="11.8" font-weight="700">1. Pagi / Harga Berubah</text>
+          <text x="115" y="61" text-anchor="middle" fill="#92400e" font-size="10.3">Admin cek harga jagal</text>
+          <text x="115" y="76" text-anchor="middle" fill="#92400e" font-size="10.3">&amp; stok potongan hari itu</text>
+
+          <line x1="216" y1="55" x2="244" y2="55" stroke="#1f3a5f" stroke-width="2" marker-end="url(#arr2)" />
+
+          <rect x="246" y="18" width="202" height="74" rx="10" fill="#e6eef7" stroke="#1f3a5f" stroke-width="1.6" />
+          <text x="347" y="43" text-anchor="middle" fill="#1f3a5f" font-size="11.8" font-weight="700">2. Kirim Perintah WA</text>
+          <text x="347" y="61" text-anchor="middle" fill="#334155" font-size="10.3">Ketik UPDATE / HARGA /</text>
+          <text x="347" y="76" text-anchor="middle" fill="#334155" font-size="10.3">STOK ke nomor WA toko</text>
+
+          <line x1="448" y1="55" x2="476" y2="55" stroke="#1f3a5f" stroke-width="2" marker-end="url(#arr2)" />
+
+          <rect x="478" y="18" width="202" height="74" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+          <text x="579" y="43" text-anchor="middle" fill="#1e3a8a" font-size="11.8" font-weight="700">3. Tersimpan Otomatis</text>
+          <text x="579" y="61" text-anchor="middle" fill="#1d4ed8" font-size="10.3">Harga, status stok &amp;</text>
+          <text x="579" y="76" text-anchor="middle" fill="#1d4ed8" font-size="10.3">jam update diperbarui</text>
+
+          <line x1="680" y1="55" x2="708" y2="55" stroke="#1f3a5f" stroke-width="2" marker-end="url(#arr2)" />
+
+          <rect x="710" y="18" width="196" height="74" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6" />
+          <text x="808" y="43" text-anchor="middle" fill="#14532d" font-size="11.8" font-weight="700">4. Tampil di Katalog</text>
+          <text x="808" y="61" text-anchor="middle" fill="#166534" font-size="10.3">Pelanggan langsung lihat</text>
+          <text x="808" y="76" text-anchor="middle" fill="#166534" font-size="10.3">info terbaru hari itu</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 3. CONTOH TAMPILAN CHAT WHATSAPP -->
+    <section class="card page-break">
+      <h2><span class="num">3</span> Contoh Tampilan Chat WhatsApp <span class="badge-sample">Data Contoh</span></h2>
+
+      <div class="wa-grid">
+
+        <!-- Chat 1: Sapaan & Menu Utama -->
+        <div class="wa-phone">
+          <div class="wa-top">
+            <div class="wa-avatar">HE</div>
+            <div class="wa-title">
+              <strong>PD. Daging Sapi HE Bungsu</strong>
+              <small>Online &bull; Akun Toko</small>
+            </div>
+            <span class="wa-tag">Chat 1 &bull; Menu</span>
+          </div>
+          <div class="wa-body">
+            <div class="wa-date">Hari ini</div>
+            <div class="bubble out">Assalamualaikum, pagi pak<span class="meta">06:10 <span class="tick">&check;&check;</span></span></div>
+            <div class="bubble in">Waalaikumsalam, selamat pagi! 👋
+Selamat datang di <strong>PD. Daging Sapi HE Bungsu</strong>.
+
+Ada yang bisa dibantu hari ini?
+Silakan pilih menu:
+
+1. Lihat Katalog &amp; Harga Hari Ini
+2. Pesan Daging (Eceran / PO Besok)
+3. Pesan Jumlah Besar / Usaha
+4. Lokasi &amp; Jam Buka (Lapak &amp; Gudang)
+5. Cara Pesan, Antar &amp; Pembayaran
+6. Promo Hari Ini
+7. Tanya Seputar Daging &amp; Masakan
+8. Hubungi Admin
+
+<em>Ketik angka (1–8) atau langsung tulis pertanyaan.</em><span class="meta">06:10</span></div>
+          </div>
+        </div>
+
+        <!-- Chat 2: Lihat Katalog & Harga -->
+        <div class="wa-phone">
+          <div class="wa-top">
+            <div class="wa-avatar">HE</div>
+            <div class="wa-title">
+              <strong>PD. Daging Sapi HE Bungsu</strong>
+              <small>Online &bull; Akun Toko</small>
+            </div>
+            <span class="wa-tag">Chat 2 &bull; Katalog</span>
+          </div>
+          <div class="wa-body">
+            <div class="wa-date">Hari ini</div>
+            <div class="bubble out">1<span class="meta">06:11 <span class="tick">&check;&check;</span></span></div>
+            <div class="bubble in wide"><strong>KATALOG &amp; HARGA HARI INI</strong>
+<em>Update terakhir: 28 Des 2026, 05:45</em>
+
+🟢 Has Dalam — Rp150.000/kg <em>(min 0,5 kg)</em>
+🟢 Has Luar — Rp140.000/kg <em>(min 0,5 kg)</em>
+🟢 Daging Paha — Rp130.000/kg <em>(min 0,5 kg)</em>
+🟡 Sengkel — Rp130.000/kg <em>(Menipis)</em>
+🟢 Sandung Lamur — Rp115.000/kg
+🔴 Tetelan — Rp75.000/kg <em>(Habis)</em>
+🟢 Tulang Sop / Iga — Rp95.000/kg <em>(min 1 kg)</em>
+🟢 Daging Giling — Rp135.000/kg
+🟢 Hati Sapi — Rp85.000/kg
+
+<em>*Harga &amp; berat timbangan asli dikonfirmasi admin saat pemesanan.</em>
+<em>*Untuk harga grosir/usaha, ketik <strong>3</strong>.</em>
+
+Ketik <strong>2</strong> untuk langsung pesan, atau tulis nama potongan untuk info masakan.<span class="meta">06:11</span></div>
+          </div>
+        </div>
+
+        <!-- Chat 3: Alur Pemesanan Eceran (SPAN 2) -->
+        <div class="wa-phone wa-span-2">
+          <div class="wa-top">
+            <div class="wa-avatar">HE</div>
+            <div class="wa-title">
+              <strong>PD. Daging Sapi HE Bungsu</strong>
+              <small>Simulasi Lengkap Pemesanan Eceran (Langkah 1 s/d Konfirmasi)</small>
+            </div>
+            <span class="wa-tag">Chat 3 &bull; Order Eceran</span>
+          </div>
+          <div class="wa-order-cols">
+            <div class="wa-col">
+              <div class="bubble out">2<span class="meta">06:12 <span class="tick">&check;&check;</span></span></div>
+              <div class="bubble in"><span class="step-pill">1/4</span> Mau pesan daging apa &amp; berapa kg?
+Contoh: <em>Daging paha 1 kg, Sengkel 0,5 kg</em>
+<em>(Ketik BATAL kapan saja untuk berhenti.)</em><span class="meta">06:12</span></div>
+
+              <div class="bubble out">Daging paha 1 kg sama daging giling 0,5 kg<span class="meta">06:12 <span class="tick">&check;&check;</span></span></div>
+              <div class="bubble in"><span class="step-pill">2/4</span> Ada permintaan potong atau giling?
+Contoh: <em>potong rendang, semur, soto, tipis, giling halus, pisah lemak</em> (atau ketik <strong>utuh</strong>).<span class="meta">06:12</span></div>
+
+              <div class="bubble out">Paha potong rendang, giling halus jangan berlemak<span class="meta">06:13 <span class="tick">&check;&check;</span></span></div>
+              <div class="bubble in"><span class="step-pill">3/4</span> Mau serah terima lewat mana?
+1. Ambil di <strong>Lapak Pasar</strong>
+2. Ambil di <strong>Gudang</strong> <em>(sesuai jam gudang)</em>
+3. <strong>Diantar</strong> (ojol / kurir lokal)<span class="meta">06:13</span></div>
+
+              <div class="bubble out">3, kirim ke Jl. Melati No. 12 dekat masjid<span class="meta">06:13 <span class="tick">&check;&check;</span></span></div>
+            </div>
+
+            <div class="wa-col">
+              <div class="bubble in"><span class="step-pill">4/4</span> Untuk kapan pengambilannya / pengirimannya?
+1. <strong>Hari ini</strong>
+2. <strong>Besok</strong> (Pre-Order)
+<em>*Tulis juga perkiraan jam kalau ada.</em><span class="meta">06:13</span></div>
+
+              <div class="bubble out">Besok pagi sekitar jam 7 ya<span class="meta">06:14 <span class="tick">&check;&check;</span></span></div>
+              <div class="bubble in wide"><strong>CEK RINGKASAN PESANAN</strong>
+• Daging Paha 1 kg <em>(potong rendang)</em>
+• Daging Giling 0,5 kg <em>(halus, minim lemak)</em>
+• Serah terima: Diantar — Jl. Melati No. 12 dekat masjid
+• Jadwal: Besok pagi (±07:00)
+• Estimasi awal: <strong>Rp197.500</strong> <em>(belum termasuk selisih timbangan &amp; ongkir)</em>
+
+Sudah benar? Balas <strong>YA</strong> untuk kirim ke admin, <strong>UBAH</strong>, atau <strong>BATAL</strong>.<span class="meta">06:14</span></div>
+
+              <div class="bubble out">YA<span class="meta">06:14 <span class="tick">&check;&check;</span></span></div>
+              <div class="bubble in wide">✅ Pesanan dicatat! <strong>Kode: ORD-A1B2C3</strong>
+
+Ringkasan sudah kami kirim ke admin. Mohon tunggu konfirmasi stok aktual, timbangan, ongkir &amp; cara bayar dari admin di chat ini.<span class="meta">06:14</span></div>
+              <div class="bubble system">Bot berhenti otomatis sementara &mdash; chat lanjutan langsung diteruskan ke Admin.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat 4: Pesan Jumlah Besar / Usaha -->
+        <div class="wa-phone">
+          <div class="wa-top">
+            <div class="wa-avatar">HE</div>
+            <div class="wa-title">
+              <strong>PD. Daging Sapi HE Bungsu</strong>
+              <small>Online &bull; Akun Toko</small>
+            </div>
+            <span class="wa-tag">Chat 4 &bull; Usaha / B2B</span>
+          </div>
+          <div class="wa-body">
+            <div class="wa-date">Hari ini</div>
+            <div class="bubble out">3<span class="meta">09:20 <span class="tick">&check;&check;</span></span></div>
+            <div class="bubble in wide"><strong>PESANAN JUMLAH BESAR / USAHA</strong>
+Cocok untuk warung, rumah makan, katering, hajatan, atau langganan rutin.
+
+Boleh info singkat:
+1. Jenis usaha / acara
+2. Bagian daging &amp; perkiraan kg
+3. Kebutuhan (sekali / rutin tiap hari atau minggu)<span class="meta">09:20</span></div>
+
+            <div class="bubble out">Buat warung makan soto, butuh sandung lamur &amp; sengkel sekitar 15 kg tiap 2 hari<span class="meta">09:21 <span class="tick">&check;&check;</span></span></div>
+            <div class="bubble in wide">Terima kasih! Permintaan usaha Anda sudah kami teruskan ke pemilik/admin (<strong>TKT-B7C2D1</strong>) untuk penawaran harga khusus &amp; jadwal kirim.
+
+Mohon tunggu balasan admin di WhatsApp ini ya. 🙏<span class="meta">09:21</span></div>
+            <div class="bubble system">Bot berhenti otomatis selama admin berdiskusi dengan pelanggan.</div>
+          </div>
+        </div>
+
+        <!-- Chat 5: Lokasi & Tanya Bebas (AI) -->
+        <div class="wa-phone">
+          <div class="wa-top">
+            <div class="wa-avatar">HE</div>
+            <div class="wa-title">
+              <strong>PD. Daging Sapi HE Bungsu</strong>
+              <small>Online &bull; Akun Toko</small>
+            </div>
+            <span class="wa-tag">Chat 5 &bull; Lokasi &amp; AI</span>
+          </div>
+          <div class="wa-body">
+            <div class="wa-date">Hari ini</div>
+            <div class="bubble out">4<span class="meta">11:05 <span class="tick">&check;&check;</span></span></div>
+            <div class="bubble in wide"><strong>LOKASI &amp; JAM BUKA</strong>
+📍 <strong>Lapak Pasar:</strong> Pasar [Nama Pasar] Blok [X]
+Buka: 05:00 – 12:00 WIB
+
+📍 <strong>Gudang:</strong> Jl. [Nama Jalan] No. [Z]
+Buka: 08:00 – 16:00 WIB
+
+<em>Ambil di gudang mohon konfirmasi admin dulu.</em><span class="meta">11:05</span></div>
+
+            <div class="bubble out">Kalau buat rendang yang empuk enak pakai bagian apa ya?<span class="meta">11:06 <span class="tick">&check;&check;</span></span></div>
+            <div class="bubble in wide">Untuk rendang biasanya paling pas pakai <strong>Daging Paha</strong> (serat padat, tidak mudah hancur saat dimasak lama) — hari ini <strong>Rp130.000/kg</strong> (Tersedia). Kalau mau lebih empuk &amp; sedikit berlemak bisa campur <strong>Sandung Lamur</strong> (Rp115.000/kg).
+
+Mau sekalian saya catatkan pesanannya? Ketik <strong>2</strong> ya! 😊<span class="meta">11:06</span></div>
+          </div>
+        </div>
+
+        <!-- Chat 6: Promo, Info Antar/Bayar & Luar Jam Buka -->
+        <div class="wa-phone wa-span-2">
+          <div class="wa-top">
+            <div class="wa-avatar">HE</div>
+            <div class="wa-title">
+              <strong>PD. Daging Sapi HE Bungsu</strong>
+              <small>Contoh Jawaban Menu 5 (Cara Antar/Bayar), Menu 6 (Promo) &amp; Chat Malam Hari</small>
+            </div>
+            <span class="wa-tag">Chat 6 &bull; Promo &amp; Info Lain</span>
+          </div>
+          <div class="wa-order-cols">
+            <div class="wa-col">
+              <div class="bubble system">Menu 5: Cara Pesan, Antar &amp; Pembayaran</div>
+              <div class="bubble out">5<span class="meta">11:15 <span class="tick">&check;&check;</span></span></div>
+              <div class="bubble in wide"><strong>CARA PESAN, ANTAR &amp; BAYAR</strong>
+• Pesan via chat (ketik <strong>2</strong> atau <strong>3</strong>), lalu admin konfirmasi stok &amp; berat asli.
+• Serah terima: Lapak Pasar, Gudang, atau Antar (ojol/kurir lokal; ongkir sesuai jarak).
+• Bayar: Transfer BCA, QRIS, atau tunai/COD saat ambil.
+• Batas pesan hari ini: jam <strong>10:00</strong> (lewat itu masuk PO besok).<span class="meta">11:15</span></div>
+
+              <div class="bubble system">Chat di Luar Jam Operasional (Malam Hari)</div>
+              <div class="bubble out">Halo, besok ada daging paha?<span class="meta">21:40 <span class="tick">&check;&check;</span></span></div>
+              <div class="bubble in wide">Halo! Saat ini toko sedang <strong>tutup</strong> (buka kembali besok 05:00 WIB). Anda tetap bisa cek katalog (<strong>1</strong>) atau catat <strong>PO Besok</strong> (<strong>2</strong>) — admin akan konfirmasi saat buka pagi. 🙏<span class="meta">21:40</span></div>
+            </div>
+
+            <div class="wa-col">
+              <div class="bubble system">Menu 6: Cek Promo (Saat Ada Promo)</div>
+              <div class="bubble out">Ada promo ga hari ini?<span class="meta">11:18 <span class="tick">&check;&check;</span></span></div>
+              <div class="bubble in wide"><strong>PROMO HARI INI</strong> 🎉
+• <strong>Paket Rendang Weekend:</strong> Daging Paha 2 kg cuma Rp250.000 <em>(hemat Rp10.000)</em>.
+• <strong>Bonus Tulang Sop:</strong> Belanja minimal 2 kg dapat potongan tulang kaldu <em>(selama persediaan ada)</em>.
+
+<em>Berlaku s/d Minggu. Update: 28 Des 2026.</em>
+Mau sekalian pesan? Ketik <strong>2</strong> ya!<span class="meta">11:18</span></div>
+
+              <div class="bubble system">Menu 6: Cek Promo (Saat Belum Ada Promo)</div>
+              <div class="bubble out">6<span class="meta">11:20 <span class="tick">&check;&check;</span></span></div>
+              <div class="bubble in wide">Saat ini belum ada promo khusus hari ini. Anda tetap bisa cek harga terbaru (ketik <strong>1</strong>) atau tanya harga grosir/usaha ke admin (ketik <strong>3</strong>). 😊<span class="meta">11:20</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat 7: Sisi WA Admin (Order + Balas + Tutup + Update Harian + Promo) -->
+        <div class="wa-phone wa-span-2">
+          <div class="wa-top admin">
+            <div class="wa-avatar">AD</div>
+            <div class="wa-title">
+              <strong>Chat WA Pribadi Admin &harr; Nomor Toko</strong>
+              <small>Hanya nomor terdaftar yang bisa menjalankan perintah ini</small>
+            </div>
+            <span class="wa-tag">Chat 7 &bull; Sisi Admin</span>
+          </div>
+          <div class="wa-order-cols">
+            <div class="wa-col">
+              <div class="bubble system">Skenario A: Update Harga, Stok &amp; Promo</div>
+              <div class="bubble out">UPDATE
+PAHA 135000 TERSEDIA
+SENGKEL 130000 MENIPIS
+TETELAN 75000 HABIS<span class="meta">05:45 <span class="tick">&check;&check;</span></span></div>
+              <div class="bubble in wide">✅ Berhasil diperbarui (<strong>3 produk</strong>).
+Update terakhir: 28 Des 2026, 05:45
+
+Ketik <strong>DAFTAR</strong> untuk cek semua produk &amp; harga.<span class="meta">05:45</span></div>
+              <div class="bubble out">STOK SENGKEL HABIS<span class="meta">09:10 <span class="tick">&check;&check;</span></span></div>
+              <div class="bubble in">✅ Status <strong>SENGKEL</strong> diubah menjadi <strong>HABIS</strong>.<span class="meta">09:10</span></div>
+              <div class="bubble out">PROMO Paket Rendang 2 kg Rp250.000 s/d Minggu!<span class="meta">09:15 <span class="tick">&check;&check;</span></span></div>
+              <div class="bubble in">✅ Promo aktif berhasil diperbarui.<span class="meta">09:15</span></div>
+            </div>
+
+            <div class="wa-col">
+              <div class="bubble system">Skenario B: Terima, Balas &amp; Tutup Order</div>
+              <div class="bubble in wide"><strong>[ORDER BARU: ORD-A1B2C3]</strong>
+Tipe: Eceran
+Dari: 62812xxxxxxx (Budi)
+Pesanan:
+• Daging Paha 1 kg (potong rendang)
+• Daging Giling 0,5 kg (halus, minim lemak)
+Kirim: Jl. Melati No. 12 dekat masjid
+Jadwal: Besok pagi (±07:00)
+Estimasi: Rp197.500
+
+<code>BALAS ORD-A1B2C3 &lt;pesan&gt;</code>
+<code>SELESAI ORD-A1B2C3</code><span class="meta">06:14</span></div>
+
+              <div class="bubble out">BALAS ORD-A1B2C3 Siap Pak Budi, stok aman. Ongkir ke Jl. Melati Rp12.000, besok jam 7 kami kirim. Transfer BCA/QRIS ya.<span class="meta">06:18 <span class="tick">&check;&check;</span></span></div>
+              <div class="bubble in">✅ Balasan dikirim ke 62812xxxxxxx (ORD-A1B2C3).<span class="meta">06:18</span></div>
+              <div class="bubble out">SELESAI ORD-A1B2C3<span class="meta">07:12 <span class="tick">&check;&check;</span></span></div>
+              <div class="bubble in">✅ Order <strong>ORD-A1B2C3</strong> ditutup. Bot aktif kembali untuk pelanggan tersebut.<span class="meta">07:12</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. DAFTAR PERINTAH SINGKAT -->
+    <section class="card">
+      <h2><span class="num">4</span> Ringkasan Kata Kunci &amp; Perintah Cepat</h2>
+      <div class="cmd-grid">
+        <div class="cmd-box">
+          <h3>Untuk Pelanggan</h3>
+          <div class="cmd-item"><code>MENU</code><span>Tampilkan menu utama (1–8)</span></div>
+          <div class="cmd-item"><code>1</code> / <code>HARGA</code><span>Lihat katalog, harga &amp; status stok</span></div>
+          <div class="cmd-item"><code>2</code> / <code>PESAN</code><span>Mulai catat pesanan eceran / PO besok</span></div>
+          <div class="cmd-item"><code>3</code> / <code>GROSIR</code><span>Pesan jumlah besar / langganan usaha</span></div>
+          <div class="cmd-item"><code>4</code> / <code>LOKASI</code><span>Alamat &amp; jam buka Lapak dan Gudang</span></div>
+          <div class="cmd-item"><code>5</code> / <code>BAYAR</code><span>Cara pesan, antar &amp; pembayaran</span></div>
+          <div class="cmd-item"><code>6</code> / <code>PROMO</code><span>Cek promo yang sedang aktif</span></div>
+          <div class="cmd-item"><code>ADMIN</code><span>Hubungi admin secara langsung</span></div>
+          <div class="cmd-item"><code>BATAL</code><span>Batalkan proses pengisian pesanan</span></div>
+        </div>
+        <div class="cmd-box admin">
+          <h3>Untuk Admin (Dari WA Pribadi)</h3>
+          <div class="cmd-item"><code>DAFTAR</code><span>Lihat semua produk, harga &amp; status</span></div>
+          <div class="cmd-item"><code>HARGA KODE ANGKA</code><span>Ubah harga per kg 1 produk</span></div>
+          <div class="cmd-item"><code>STOK KODE STATUS</code><span>Ubah status: TERSEDIA / MENIPIS / HABIS</span></div>
+          <div class="cmd-item"><code>UPDATE</code><span>Update banyak produk dalam 1 pesan</span></div>
+          <div class="cmd-item"><code>PROMO &lt;isi&gt;</code><span>Pasang/ubah info promo aktif</span></div>
+          <div class="cmd-item"><code>PROMO HAPUS</code><span>Matikan promo yang sedang aktif</span></div>
+          <div class="cmd-item"><code>ORDER</code><span>Lihat order/tiket yang belum selesai</span></div>
+          <div class="cmd-item"><code>BALAS KODE &lt;pesan&gt;</code><span>Balas chat pelanggan lewat nomor toko</span></div>
+          <div class="cmd-item"><code>SELESAI KODE</code><span>Tutup order &amp; aktifkan bot kembali</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TABEL KATALOG CONTOH -->
+    <section class="card">
+      <h2><span class="num">5</span> Contoh Katalog Daging <span class="badge-sample">Data Contoh</span></h2>
+      <div class="note-line">
+        <strong>Update terakhir:</strong> [Tanggal &amp; Jam]. Harga &amp; berat timbangan aktual dikonfirmasi admin saat pemesanan.
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Kode</th>
+            <th>Nama Produk</th>
+            <th>Harga / kg</th>
+            <th>Min. Beli</th>
+            <th>Status</th>
+            <th>Cocok Untuk</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>HAS_DALAM</strong></td>
+            <td>Has Dalam (Tenderloin)</td>
+            <td>Rp150.000</td>
+            <td>0,5 kg</td>
+            <td><span class="status ok">Tersedia</span></td>
+            <td>Steak, tumis, empal</td>
+          </tr>
+          <tr>
+            <td><strong>HAS_LUAR</strong></td>
+            <td>Has Luar (Sirloin)</td>
+            <td>Rp140.000</td>
+            <td>0,5 kg</td>
+            <td><span class="status ok">Tersedia</span></td>
+            <td>Steak, tumis, yakiniku</td>
+          </tr>
+          <tr>
+            <td><strong>PAHA</strong></td>
+            <td>Daging Paha / Rendang</td>
+            <td>Rp130.000</td>
+            <td>0,5 kg</td>
+            <td><span class="status ok">Tersedia</span></td>
+            <td>Rendang, semur, dendeng</td>
+          </tr>
+          <tr>
+            <td><strong>SENGKEL</strong></td>
+            <td>Sengkel (Shank)</td>
+            <td>Rp130.000</td>
+            <td>0,5 kg</td>
+            <td><span class="status low">Menipis</span></td>
+            <td>Soto, rawon, bakso</td>
+          </tr>
+          <tr>
+            <td><strong>SANDUNG</strong></td>
+            <td>Sandung Lamur (Brisket)</td>
+            <td>Rp115.000</td>
+            <td>0,5 kg</td>
+            <td><span class="status ok">Tersedia</span></td>
+            <td>Soto betawi, rawon, sop</td>
+          </tr>
+          <tr>
+            <td><strong>TETELAN</strong></td>
+            <td>Tetelan Sapi</td>
+            <td>Rp75.000</td>
+            <td>0,5 kg</td>
+            <td><span class="status out">Habis</span></td>
+            <td>Kuah sop, bakso, soto</td>
+          </tr>
+          <tr>
+            <td><strong>TULANG</strong></td>
+            <td>Tulang Sop / Iga</td>
+            <td>Rp95.000</td>
+            <td>1 kg</td>
+            <td><span class="status ok">Tersedia</span></td>
+            <td>Sop iga, konro, kaldu</td>
+          </tr>
+          <tr>
+            <td><strong>GILING</strong></td>
+            <td>Daging Giling</td>
+            <td>Rp135.000</td>
+            <td>0,5 kg</td>
+            <td><span class="status ok">Tersedia</span></td>
+            <td>Bakso, burger, perkedel</td>
+          </tr>
+          <tr>
+            <td><strong>HATI</strong></td>
+            <td>Hati Sapi</td>
+            <td>Rp85.000</td>
+            <td>0,5 kg</td>
+            <td><span class="status ok">Tersedia</span></td>
+            <td>Sambal goreng, rendang</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 6. DATA YANG DIPERLUKAN & CATATAN BATASAN -->
+    <section class="card">
+      <h2><span class="num">6</span> Data yang Perlu Disiapkan Jika Setuju Lanjut</h2>
+      <div class="q-box">
+        <ol>
+          <li><strong>Daftar produk &amp; harga:</strong> potongan daging yang dijual, minimal beli, dan harga hari ini (plus promo jika sedang ada).</li>
+          <li><strong>Alamat &amp; jam buka:</strong> lokasi serta jam operasional Lapak Pasar dan Gudang.</li>
+          <li><strong>Aturan pesan &amp; PO:</strong> batas jam pesan hari ini vs otomatis masuk PO besok (plus info minimal grosir jika ada).</li>
+          <li><strong>Antar &amp; pembayaran:</strong> area kirim/ongkir (kurir toko atau ojol) serta metode bayar (transfer, QRIS, COD).</li>
+          <li><strong>Nomor WhatsApp:</strong> 1 nomor khusus toko (bot) dan 1–2 nomor WA pribadi Admin penerima order.</li>
+        </ol>
+      </div>
+      <div class="note-line" style="margin-top: 12px; margin-bottom: 0;">
+        <strong>Catatan batasan:</strong>
+        (1) Bot tidak memproses pembayaran otomatis &mdash; transfer/QRIS/COD tetap dikonfirmasi admin.
+        (2) Total harga di bot adalah estimasi awal &mdash; nominal akhir mengikuti berat timbangan asli.
+        (3) Status stok diupdate 1x sehari (<em>Tersedia / Menipis / Habis</em>), bukan potong stok per gram secara <em>real-time</em>.
+        (4) Tidak dipakai untuk broadcast massal ke nomor asing agar nomor WhatsApp toko tetap aman dari risiko blokir.
+      </div>
+    </section>
+
+    <div class="footer">
+      Dokumen Dummy Lengkap &bull; PD. Daging Sapi HE Bungsu &bull; Seluruh produk, harga, alamat &amp; jam buka bersifat contoh hingga data asli toko diterima.
+    </div>
+
+  </div>
+</body>
+</html>
