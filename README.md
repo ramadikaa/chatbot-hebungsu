@@ -21,14 +21,15 @@ Chatbot WhatsApp untuk **PD. Daging Sapi HE Bungsu** (toko daging sapi segar di 
 
 - **Menu Utama `1–8` & Variasi Respons Alami (0 Token AI):** sapaan kontekstual (pagi/siang/sore/malam WIB + nama WA) dan bank variasi kalimat anti-repeat agar tidak terasa kaku seperti bot.
 - **Katalog & Stok Harian:** menampilkan harga/kg, minimal beli, status (`Tersedia` / `Menipis` / `Habis`), dan waktu **update terakhir**.
-- **Pencatatan Order Eceran / PO Besok (4 Langkah):** produk & berat (mendukung desimal koma `0,5 kg` + estimasi awal otomatis) → request potong/giling → ambil di **Lapak Pasar / Gudang / Diantar** → **Hari Ini / PO Besok** (otomatis menyarankan PO lewat jam cut-off `10:00 WIB`) → ringkasan & konfirmasi `YA` → kode pendek **`O-1`, `O-2`, ...**
+- **Pencatatan Order Eceran / PO Besok (4 Langkah):** produk & berat (mendukung desimal koma `0,5 kg` + estimasi awal otomatis) → request potong/giling → ambil di **Lapak Pasar / Gudang / Diantar** → **Hari Ini / PO Besok** (otomatis menyarankan PO lewat jam cut-off `10:00 WIB`) → ringkasan & konfirmasi `YA` → kode pendek **`O-1`, `O-2`, ...** *(bot tetap aktif agar pelanggan bebas cek harga atau tambah pesanan; bukti transfer tetap diteruskan otomatis ke admin melalui order aktif terakhir)*.
 - **Pesanan Jumlah Besar / Usaha (B2B):** warung, rumah makan, katering, hajatan → kode tiket pendek **`T-1`, `T-2`, ...**
 - **Promo Hari Ini:** cek promo aktif; jika kosong, diarahkan sopan ke katalog/grosir.
 - **Rekomendasi Masakan (0 Token AI) & AI Fallback Ringan:** pertanyaan umum rendang/soto/rawon/sop/semur/steak/bakso/bakar-bakaran dijawab instan dari FAQ (`FAQ009`); pertanyaan bebas lain masuk ke Groq AI dengan konteks JSON *compact* (`max_tokens=350`, maks. 2 FAQ, 6 riwayat).
 - **Forward Bukti Transfer Otomatis:** foto bukti transfer dari pelanggan yang sedang memiliki order/tiket aktif otomatis diteruskan ke WA pribadi Admin (`POST /api/sendImage`), dengan *fallback* otomatis ke notif teks jika non-gambar/gagal.
 - **11 Perintah Admin via WA Pribadi:** `DAFTAR`, `HARGA`, `STOK`, `UPDATE` (multi-baris), `PROMO`, `PROMO HAPUS`, `ORDER`, `BALAS`, `CEK`, `SELESAI`, `BANTUAN` (mendukung kode pendek `O-1`/`T-1` maupun kode lama `ORD-`/`TKT-`).
-- **Auto-Pause & Auto-Close Tiket:** bot otomatis diam saat admin menangani pelanggan, dan tiket idle otomatis ditutup setelah **12 jam** (`TICKET_AUTO_CLOSE_HOURS=12`) agar pelanggan tidak macet jika admin lupa mengetik `SELESAI`.
+- **Auto-Pause & Auto-Close Tiket:** bot otomatis diam **khusus** saat ada tiket aktif **`T-x`** (order usaha/B2B menu `3` atau permintaan admin manual menu `8`), dan tiket idle otomatis ditutup setelah **12 jam** (`TICKET_AUTO_CLOSE_HOURS=12`) agar pelanggan tidak macet jika admin lupa mengetik `SELESAI`. Order eceran (`O-x`) tidak mem-pause bot.
 - **Proteksi Anti-Blokir (Rate-Limit & Pacing Alami):** simulasi *sedang mengetik...* dengan jeda acak `1,0–2,2 detik`, jarak minimal antar pesan keluar (`0,8 detik`), batas `8 balasan/menit` per nomor pelanggan, serta variasi penutup `SELESAI`.
+- **Web Admin UI (`/admin`, Desktop & Mobile):** dashboard ringan langsung di FastAPI (nol biaya tambahan, tanpa inbox chat web) dengan login password (`ADMIN_DASHBOARD_PASSWORD`), edit harga/stok massal, tambah/sembunyikan produk, kelola order `O-x`/tiket `T-x`, dan atur promo dengan pratinjau WhatsApp.
 
 ---
 

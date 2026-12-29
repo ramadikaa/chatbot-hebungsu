@@ -182,6 +182,12 @@ class ConversationService:
                 "order_step_1_items",
                 "*[1/4]* Mau pesan daging apa & berapa kg?",
             )
+            active_promo = self.promos.get_active_promo()
+            if active_promo:
+                response += (
+                    f"\n\n🎉 _Promo aktif: {active_promo['content']}_\n"
+                    "_(Boleh ketik *Ambil promo* kalau mau pesan promo di atas.)_"
+                )
             source = "rule"
         elif intent == "B2B":
             new_state = "b2b_inquiry"
@@ -335,10 +341,17 @@ class ConversationService:
         company = self.knowledge.get_company_info()
 
         if flow_state == "order_items":
-            draft["items_text"] = text
-            estimated, parsed = self.products.estimate_items_total(text)
-            draft["estimated_total"] = estimated
-            draft["items_parsed"] = parsed
+            active_promo = self.promos.get_active_promo()
+            lower_text = text.lower().strip()
+            if active_promo and lower_text in ("ambil promo", "promo", "pesan promo", "mau promo", "paket promo"):
+                draft["items_text"] = f"Promo: {active_promo['content']}"
+                draft["estimated_total"] = None
+                draft["items_parsed"] = []
+            else:
+                draft["items_text"] = text
+                estimated, parsed = self.products.estimate_items_total(text)
+                draft["estimated_total"] = estimated
+                draft["items_parsed"] = parsed
             new_state = "order_cut"
             response = self._msg("order_step_2_cut", "*[2/4]* Ada permintaan potong atau giling?")
             return self._finish_flow(session_id, "ORDER", new_state, context, response)
@@ -398,7 +411,9 @@ class ConversationService:
                 draft["schedule_type"] = "tomorrow" if after_cutoff else "today"
             draft["schedule_note"] = text
 
-            summary = self.orders.format_order_summary(draft)
+            active_promo = self.promos.get_active_promo()
+            promo_text = active_promo["content"] if active_promo else None
+            summary = self.orders.format_order_summary(draft, active_promo=promo_text)
             hint = self._msg(
                 "order_confirm_hint",
                 "Sudah benar? Balas *YA* untuk kirim ke admin, *UBAH*, atau *BATAL*.",
@@ -441,14 +456,18 @@ class ConversationService:
                         schedule_note=draft.get("schedule_note"),
                         estimated_total=draft.get("estimated_total"),
                         buyer_type="retail",
+                        create_ticket=False,
                     )
                     order = created["order"]
                     ticket = created["ticket"]
                     order_code = order["order_code"]
+                    active_promo = self.promos.get_active_promo()
+                    promo_text = active_promo["content"] if active_promo else None
                     admin_notif = self.orders.format_admin_order_notification(
                         order,
                         customer_phone or "-",
                         display_name,
+                        active_promo=promo_text,
                     )
 
                 context.pop("order_draft", None)
@@ -462,7 +481,11 @@ class ConversationService:
                     "order_submitted_note",
                     "Ringkasan sudah kami kirim ke admin. Mohon tunggu konfirmasi stok aktual, timbangan, ongkir & cara bayar di chat ini.",
                 )
-                response = f"{head}\n\n{note}"
+                extra_tip = (
+                    "\n\n_Mau nambah barang atau cek harga lagi? Ketik *1* / *2* kapan saja._ "
+                    "_Kirim bukti transfer langsung ke chat ini, atau ketik *8* jika perlu bicara dengan admin._"
+                )
+                response = f"{head}\n\n{note}{extra_tip}"
                 if session_id is not None:
                     repository.update_session_state(
                         session_id,

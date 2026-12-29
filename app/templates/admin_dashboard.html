@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#8b1e1e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Admin Panel — PD. Daging Sapi HE Bungsu</title>
+  <style>
+    :root {
+      --bg: #f6f2eb;
+      --card: #ffffff;
+      --ink: #1f1a17;
+      --muted: #655b54;
+      --line: #e4dbd0;
+      --brand: #8b1e1e;
+      --brand-dark: #6d1616;
+      --brand-soft: #f9eded;
+      --green: #166534;
+      --green-soft: #dcfce7;
+      --green-border: #86efac;
+      --amber: #92400e;
+      --amber-soft: #fef3c7;
+      --amber-border: #fcd34d;
+      --red: #991b1b;
+      --red-soft: #fee2e2;
+      --red-border: #fca5a5;
+      --blue: #1e40af;
+      --blue-soft: #dbeafe;
+      --shadow: 0 2px 8px rgba(31, 26, 23, 0.06);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.45;
+      padding-bottom: 84px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Login screen */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .login-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 800;
+      font-size: 19px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .login-card h1 { margin: 0 0 4px; font-size: 19px; }
+    .login-card p { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+
+    .field { text-align: left; margin-bottom: 12px; }
+    .field label { display: block; font-weight: 600; font-size: 12.5px; margin-bottom: 5px; color: #3d332c; }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 42px;
+      border: 1px solid #d5cabd;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--ink);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(139, 30, 30, 0.12);
+    }
+
+    textarea { min-height: 110px; resize: vertical; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 13.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.05s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-primary:hover { background: var(--brand-dark); }
+    .btn-soft { background: var(--brand-soft); color: var(--brand); border-color: #e9caca; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #d5cabd; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-danger { background: var(--red-soft); color: var(--red); border-color: var(--red-border); }
+    .btn-sm { min-height: 36px; padding: 0 12px; font-size: 12.5px; border-radius: 8px; }
+    .btn-block { width: 100%; }
+
+    .alert {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.8px;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+    .alert-err { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border); }
+    .alert-warn { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+
+    /* App Shell */
+    .topbar {
+      background: var(--brand);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-row { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .brand-text { min-width: 0; flex: 1; }
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .brand-row h1 { margin: 0; font-size: 15.5px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-row small { display: block; font-size: 11px; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .topbar-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .btn-ghost {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      min-height: 34px;
+      padding: 0 11px;
+      font-size: 12px;
+      border-radius: 8px;
+      border: 0;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .refresh-label { display: inline; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Summary Cards */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+    .stat small { display: block; font-size: 11.5px; color: var(--muted); }
+    .stat strong { display: block; font-size: 22px; line-height: 1.2; margin-top: 2px; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .stat.warn strong { color: var(--amber); }
+    .stat.brand strong { color: var(--brand); }
+    .stat.ok strong { color: var(--green); }
+
+    /* Desktop Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: var(--card);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+    .tab-btn {
+      flex: 1;
+      min-height: 40px;
+      border: 0;
+      background: transparent;
+      border-radius: 9px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .tab-btn.active { background: var(--brand); color: #fff; }
+    .tab-count {
+      background: rgba(139, 30, 30, 0.12);
+      color: var(--brand);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+    .tab-btn.active .tab-count { background: rgba(255,255,255,0.24); color: #fff; }
+
+    /* Section Card */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .panel-head h2 { margin: 0; font-size: 16px; color: var(--brand); }
+    .panel-head small { color: var(--muted); font-size: 12px; display: block; }
+    .head-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .head-actions .btn { white-space: nowrap; }
+
+    /* Product Table (desktop) & Cards (mobile) */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; }
+    tr:last-child td { border-bottom: 0; }
+    tr.inactive { opacity: 0.55; }
+
+    .prod-name strong { display: block; font-size: 13.5px; }
+    .prod-name small { color: var(--muted); font-size: 11.5px; }
+    .price-input { min-width: 112px; max-width: 136px; min-height: 38px; padding: 6px 10px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    .status-group { display: inline-flex; gap: 4px; flex-wrap: nowrap; }
+    .status-pill {
+      min-height: 34px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 11.8px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .status-pill.sel-available { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+    .status-pill.sel-low { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .status-pill.sel-out_of_stock { background: var(--red-soft); color: var(--red); border-color: var(--red-border); }
+
+    .toggle-active {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .toggle-active input { width: 17px; height: 17px; accent-color: var(--brand); margin: 0; }
+    .mobile-label { display: none; font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    /* Save Bar (sticky bottom on dirty) */
+    .save-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: #1f1a17;
+      color: #fff;
+      padding: 10px 16px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.18);
+    }
+    .save-bar-inner {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Orders */
+    .filter-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .filter-btn {
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 12.2px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--brand-soft); color: var(--brand); border-color: #dfabab; }
+
+    .order-list { display: grid; gap: 12px; }
+    .order-list:empty { display: none; }
+    #ticketsContainer:not(:empty) { margin-bottom: 14px; }
+    .order-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fffdf9;
+    }
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .order-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      min-width: 0;
+      flex: 1;
+    }
+    .buyer-tag {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .bot-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .bot-pill.on { background: var(--green-soft); color: var(--green); }
+    .bot-pill.paused { background: var(--amber-soft); color: var(--amber); }
+    .code-badge {
+      background: var(--brand);
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .code-badge.ticket { background: #1f3a5f; }
+    .st-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: inline-block;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .st-waiting_confirmation, .st-waiting_admin { background: var(--amber-soft); color: var(--amber); }
+    .st-confirmed, .st-in_progress { background: var(--blue-soft); color: var(--blue); }
+    .st-completed, .st-closed { background: var(--green-soft); color: var(--green); }
+    .st-cancelled { background: var(--red-soft); color: var(--red); }
+
+    .order-meta { font-size: 12.8px; color: #3c322c; display: grid; gap: 4px; margin-bottom: 12px; }
+    .order-meta > div { display: flex; gap: 6px; align-items: baseline; }
+    .order-meta b { color: var(--muted); font-weight: 600; flex-shrink: 0; min-width: 102px; }
+    .order-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      border-top: 1px dashed var(--line);
+      padding-top: 10px;
+    }
+    .order-actions .btn { min-height: 38px; padding: 0 14px; white-space: nowrap; }
+
+    .empty {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    /* Promo Preview */
+    .wa-preview {
+      background: #efeae2;
+      border: 1px solid #d4cfc7;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+    .wa-bubble {
+      background: #fff;
+      border-radius: 8px;
+      padding: 10px 12px;
+      max-width: 440px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+      font-size: 13px;
+      white-space: pre-line;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 16, 14, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+    }
+    .modal h3 { margin: 0 0 14px; font-size: 17px; color: var(--brand); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f1a17;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 80;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.err { background: var(--red); }
+    .toast.ok { background: var(--green); }
+
+    /* Bottom Navigation (Mobile) */
+    .bottom-nav { display: none; }
+
+    @media (max-width: 740px) {
+      body { padding-bottom: 136px; }
+      .topbar-inner { padding: 10px 12px; gap: 8px; }
+      .brand-row { gap: 8px; }
+      .brand-badge { width: 32px; height: 32px; font-size: 12px; }
+      .brand-row h1 { font-size: 14px; }
+      .brand-row small { font-size: 10.5px; }
+      .btn-ghost { min-height: 32px; padding: 0 9px; font-size: 11.5px; }
+      .refresh-label { display: none; }
+      input[type="text"],
+      input[type="number"],
+      input[type="password"],
+      select,
+      textarea { font-size: 16px; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .stat { padding: 10px 12px; }
+      .stat strong { font-size: 20px; }
+      .tabs { display: none; }
+      .bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        background: #fff;
+        border-top: 1px solid var(--line);
+        z-index: 35;
+        padding-bottom: env(safe-area-inset-bottom);
+        box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+      }
+      .bnav-btn {
+        border: 0;
+        background: transparent;
+        min-height: 58px;
+        padding: 8px 6px;
+        font-family: inherit;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--muted);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        cursor: pointer;
+      }
+      .bnav-btn .ico { font-size: 18px; line-height: 1.1; }
+      .bnav-btn.active { color: var(--brand); }
+
+      /* Mobile stacked product cards */
+      table, thead, tbody, tr, td { display: block; width: 100%; }
+      thead { display: none; }
+      tr {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px;
+        margin-bottom: 10px;
+        background: #fffdf9;
+      }
+      td { border: 0; padding: 5px 0; }
+      td.toggle-cell {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px dashed var(--line);
+        margin-top: 6px;
+        padding-top: 9px;
+      }
+      .mobile-label { display: inline; }
+      .price-input { min-width: 0; max-width: 100%; }
+      .status-group { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
+      .status-pill { text-align: center; padding: 0 6px; }
+      .save-bar { bottom: calc(58px + env(safe-area-inset-bottom)); padding: 10px 12px; }
+      .save-bar-inner { gap: 8px; }
+      #dirtyText { font-size: 12px !important; min-width: 0; flex: 1; }
+      .save-bar .btn { white-space: nowrap; }
+      .form-row { grid-template-columns: 1fr; }
+      .order-meta b { min-width: 90px; }
+      .order-actions { gap: 6px; }
+      .order-actions .btn { flex: 1 1 auto; padding: 0 10px; font-size: 12.5px; }
+      .head-actions { width: 100%; }
+      .head-actions .btn { flex: 1; min-height: 40px; padding: 0 10px; font-size: 12.5px; }
+      .filter-row { width: 100%; }
+      .filter-btn { flex: 1; text-align: center; padding: 0 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN VIEW -->
+  <div id="loginView" class="login-wrap hidden">
+    <div class="login-card">
+      <div class="login-logo">HE</div>
+      <h1>PD. Daging Sapi HE Bungsu</h1>
+      <p>Panel Admin Katalog, Stok, Order &amp; Promo</p>
+      <div id="loginAlert" class="alert hidden"></div>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginPassword">Password Admin</label>
+          <input id="loginPassword" type="password" placeholder="Masukkan password admin" autocomplete="current-password" required />
+        </div>
+        <button id="loginBtn" class="btn btn-primary btn-block" type="submit">Masuk Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="appView" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-row">
+          <div class="brand-badge">HE</div>
+          <div class="brand-text">
+            <h1>PD. Daging Sapi HE Bungsu</h1>
+            <small id="lastUpdateText">Memuat data...</small>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn-ghost" onclick="loadOverview(true)" aria-label="Refresh" title="Muat ulang">&#8635;<span class="refresh-label">Refresh</span></button>
+          <button class="btn-ghost" onclick="handleLogout()">Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Summary Stats -->
+      <section class="stats">
+        <div class="stat warn"><small>Order Menunggu</small><strong id="statWaiting">0</strong></div>
+        <div class="stat brand"><small>Order &amp; Tiket Aktif</small><strong id="statActive">0</strong></div>
+        <div class="stat"><small>Menipis / Habis</small><strong id="statLow">0</strong></div>
+        <div class="stat ok"><small>Promo Hari Ini</small><strong id="statPromo">-</strong></div>
+      </section>
+
+      <!-- Desktop Tabs -->
+      <nav class="tabs" aria-label="Navigasi Admin">
+        <button class="tab-btn active" data-tab="catalog" onclick="switchTab('catalog')">
+          🥩 Katalog &amp; Stok <span class="tab-count" id="cntProducts">0</span>
+        </button>
+        <button class="tab-btn" data-tab="orders" onclick="switchTab('orders')">
+          📦 Order &amp; Tiket <span class="tab-count" id="cntOrders">0</span>
+        </button>
+        <button class="tab-btn" data-tab="promo" onclick="switchTab('promo')">
+          🎉 Promo Aktif
+        </button>
+      </nav>
+
+      <!-- TAB 1: KATALOG & STOK -->
+      <section id="tab-catalog" class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Katalog &amp; Stok Harian</h2>
+            <small>Ubah harga atau klik status stok, lalu tekan <b>Simpan Perubahan</b>.</small>
+          </div>
+          <div class="head-actions">
+            <button class="btn btn-soft btn-sm" onclick="openAddModal()">+ Tambah Produk</button>
+            <button class="btn btn-primary btn-sm" onclick="saveAllProducts()">Simpan Perubahan</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Produk</th>
+                <th>Harga / kg (Rp)</th>
+                <th>Status Stok</th>
+                <th>Tampil</th>
+              </tr>
+            </thead>
+            <tbody id="productsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 2: ORDER & TIKET -->
+      <section id="tab-orders" class="panel hidden">
+        <div class="panel-head">
+          <div>
+            <h2>Order &amp; Tiket Pelanggan</h2>
+            <small>Order eceran tidak mem-pause bot; klik <b>Selesai &amp; Aktifkan Bot</b> khusus pada tiket <b>T-x</b>.</small>
+          </div>
+          <div class="filter-row">
+            <button class="filter-btn active" data-scope="active" onclick="setOrderScope('active')">Aktif</button>
+            <button class="filter-btn" data-scope="all" onclick="setOrderScope('all')">Semua</button>
+            <button class="filter-btn" data-scope="closed" onclick="setOrderScope('closed')">Selesai/Batal</button>
+          </div>
+        </div>
+
+        <div id="ticketsContainer" class="order-list"></div>
+        <div id="ordersContainer" class="order-list"></div>
+      </section>
+
+      <!-- TAB 3: PROMO -->
+      <section id="tab-promo" class="panel hidden">
+        <div class="panel-head">
+          <div>
+            <h2>Promo Hari Ini</h2>
+            <small id="promoUpdatedLabel">Belum ada promo aktif.</small>
+          </div>
+        </div>
+        <div class="field">
+          <label for="promoInput">Teks Promo (yang akan tampil di Menu 6 WhatsApp)</label>
+          <textarea id="promoInput" placeholder="Contoh: Paket Rendang Weekend: Daging Paha 2 kg cuma Rp250.000 (berlaku s/d Minggu)." oninput="updatePromoPreview()"></textarea>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-primary" onclick="savePromo()">Simpan &amp; Aktifkan Promo</button>
+          <button id="btnClearPromo" class="btn btn-danger" onclick="clearPromo()">Matikan Promo</button>
+        </div>
+
+        <div class="wa-preview">
+          <div style="font-size:11px;font-weight:700;color:#54656f;margin-bottom:6px;">PRATINJAU DI WHATSAPP PELANGGAN</div>
+          <div id="promoPreview" class="wa-bubble"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sticky Save Bar (muncul saat ada perubahan produk) -->
+    <div id="saveBar" class="save-bar hidden">
+      <div class="save-bar-inner">
+        <span id="dirtyText" style="font-size:13px;font-weight:600;">Ada perubahan belum disimpan</span>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-outline btn-sm" onclick="discardProductChanges()">Batal</button>
+          <button class="btn btn-green btn-sm" onclick="saveAllProducts()">Simpan Semua</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Navigasi Mobile">
+      <button class="bnav-btn active" data-tab="catalog" onclick="switchTab('catalog')">
+        <span class="ico">🥩</span><span>Katalog</span>
+      </button>
+      <button class="bnav-btn" data-tab="orders" onclick="switchTab('orders')">
+        <span class="ico">📦</span><span>Order</span>
+      </button>
+      <button class="bnav-btn" data-tab="promo" onclick="switchTab('promo')">
+        <span class="ico">🎉</span><span>Promo</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL TAMBAH PRODUK -->
+  <div id="addModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeAddModal()">
+    <div class="modal">
+      <h3>Tambah Produk Baru</h3>
+      <form id="addProductForm">
+        <div class="form-row">
+          <div class="field">
+            <label for="newCode">Kode Singkat</label>
+            <input id="newCode" type="text" placeholder="mis. BABAT" required />
+          </div>
+          <div class="field">
+            <label for="newCategory">Kategori</label>
+            <select id="newCategory">
+              <option value="daging">Daging</option>
+              <option value="tulang">Tulang / Iga</option>
+              <option value="giling">Giling</option>
+              <option value="jeroan">Jeroan</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="newName">Nama Produk</label>
+          <input id="newName" type="text" placeholder="mis. Babat Sapi Bersih" required />
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="newPrice">Harga / kg (Rp)</label>
+            <input id="newPrice" type="number" min="0" step="1000" placeholder="65000" required />
+          </div>
+          <div class="field">
+            <label for="newMin">Minimal Beli (kg)</label>
+            <input id="newMin" type="number" min="0.1" step="0.1" value="0.5" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="newCook">Cocok Untuk (Opsional)</label>
+          <input id="newCook" type="text" placeholder="mis. Soto babat, gulai, bacem" />
+        </div>
+        <div class="head-actions" style="justify-content:flex-end;margin-top:8px;">
+          <button type="button" class="btn btn-outline" onclick="closeAddModal()">Batal</button>
+          <button type="submit" class="btn btn-primary">Tambah ke Katalog</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const state = {
+      products: [],
+      orders: [],
+      tickets: [],
+      promo: null,
+      scope: "active",
+      dirtyCodes: new Set(),
+      activeTab: "catalog",
+    };
+
+    const STATUS_LABEL = {
+      available: "Tersedia",
+      low: "Menipis",
+      out_of_stock: "Habis",
+    };
+
+    const ORDER_STATUS_LABEL = {
+      waiting_confirmation: "Menunggu",
+      confirmed: "Dikonfirmasi",
+      completed: "Selesai",
+      cancelled: "Batal",
+      waiting_admin: "Menunggu Admin",
+      in_progress: "Diproses",
+      closed: "Ditutup",
+    };
+
+    const FULFILLMENT_LABEL = {
+      lapak: "Lapak Pasar",
+      warehouse: "Gudang",
+      delivery: "Diantar",
+    };
+
+    function rupiah(val) {
+      if (val === null || val === undefined) return "Dikonfirmasi admin";
+      return "Rp" + Math.round(Number(val)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function esc(str) {
+      const div = document.createElement("div");
+      div.textContent = str ?? "";
+      return div.innerHTML;
+    }
+
+    let toastTimer;
+    function showToast(msg, type = "ok") {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = "toast " + type;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    async function api(url, opts = {}) {
+      const res = await fetch(url, {
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json", ...(opts.headers || {}) },
+        ...opts,
+      });
+      if (res.status === 401) {
+        showLogin();
+        throw new Error("Sesi berakhir, silakan login ulang.");
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.detail || "Terjadi kesalahan.");
+      return data;
+    }
+
+    function showLogin(alertMsg = "", alertType = "alert-warn") {
+      document.getElementById("appView").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+      const box = document.getElementById("loginAlert");
+      if (alertMsg) {
+        box.textContent = alertMsg;
+        box.className = "alert " + alertType;
+      } else {
+        box.className = "alert hidden";
+      }
+    }
+
+    function showApp() {
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
+    }
+
+    async function init() {
+      try {
+        const res = await fetch("/admin/api/session", { credentials: "same-origin" });
+        const data = await res.json();
+        if (!data.configured) {
+          showLogin("ADMIN_DASHBOARD_PASSWORD belum diset di app/.env. Tambahkan dulu lalu restart server.", "alert-warn");
+          return;
+        }
+        if (!data.authenticated) {
+          showLogin();
+          return;
+        }
+        showApp();
+        await loadOverview(false);
+      } catch (e) {
+        showLogin("Gagal menghubungi server.", "alert-err");
+      }
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const pwd = document.getElementById("loginPassword").value;
+      const btn = document.getElementById("loginBtn");
+      btn.disabled = true;
+      try {
+        const res = await fetch("/admin/api/login", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password: pwd }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          showLogin(data.detail || "Password salah.", "alert-err");
+          return;
+        }
+        document.getElementById("loginPassword").value = "";
+        showApp();
+        await loadOverview(false);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    async function handleLogout() {
+      await fetch("/admin/api/logout", { method: "POST", credentials: "same-origin" });
+      state.dirtyCodes.clear();
+      updateSaveBar();
+      showLogin();
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ["catalog", "orders", "promo"].forEach((t) => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+      });
+      document.querySelectorAll("[data-tab]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      updateSaveBar();
+    }
+
+    async function loadOverview(notify = false) {
+      try {
+        const data = await api(`/admin/api/overview?scope=${encodeURIComponent(state.scope)}`);
+        state.products = data.products.map((p) => ({ ...p }));
+        state.orders = data.orders;
+        state.tickets = data.standalone_tickets;
+        state.promo = data.promo;
+        state.dirtyCodes.clear();
+        updateSaveBar();
+
+        document.getElementById("lastUpdateText").textContent =
+          "Update katalog: " + (data.last_catalog_update || "-");
+        document.getElementById("statWaiting").textContent = data.summary.waiting_orders;
+        document.getElementById("statActive").textContent =
+          data.summary.active_orders + data.summary.active_tickets;
+        document.getElementById("statLow").textContent = data.summary.low_or_out_products;
+        document.getElementById("statPromo").textContent = data.summary.has_promo ? "Aktif" : "Kosong";
+        document.getElementById("cntProducts").textContent = data.summary.total_products;
+        document.getElementById("cntOrders").textContent =
+          data.summary.active_orders + data.summary.active_tickets;
+
+        renderProducts();
+        renderOrders();
+        renderPromo();
+        if (notify) showToast("Data diperbarui");
+      } catch (e) {
+        showToast(e.message, "err");
+      }
+    }
+
+    function renderProducts() {
+      const tbody = document.getElementById("productsBody");
+      if (!state.products.length) {
+        tbody.innerHTML = '<tr><td colspan="4" class="empty">Belum ada produk. Klik + Tambah Produk.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = state.products.map((p, idx) => `
+        <tr class="${p.is_active ? "" : "inactive"}">
+          <td class="prod-name">
+            <strong>${esc(p.name)}</strong>
+            <small>Kode: <b>${esc(p.code)}</b> &bull; min ${String(p.min_order_kg).replace(".", ",")} kg</small>
+          </td>
+          <td>
+            <input class="price-input" type="number" min="0" step="1000" value="${p.price_per_kg}"
+              oninput="markProductPrice(${idx}, this.value)" aria-label="Harga ${esc(p.name)}" />
+          </td>
+          <td>
+            <div class="status-group">
+              ${["available", "low", "out_of_stock"].map((st) => `
+                <button type="button" class="status-pill ${p.stock_status === st ? "sel-" + st : ""}"
+                  onclick="markProductStatus(${idx}, '${st}')">${STATUS_LABEL[st]}</button>
+              `).join("")}
+            </div>
+          </td>
+          <td class="toggle-cell">
+            <span class="mobile-label">Tampilkan di katalog</span>
+            <label class="toggle-active">
+              <input type="checkbox" ${p.is_active ? "checked" : ""}
+                onchange="markProductActive(${idx}, this.checked)" />
+              <span>${p.is_active ? "Tampil" : "Sembunyi"}</span>
+            </label>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function markProductPrice(idx, val) {
+      state.products[idx].price_per_kg = parseInt(val || "0", 10);
+      state.dirtyCodes.add(state.products[idx].code);
+      updateSaveBar();
+    }
+
+    function markProductStatus(idx, st) {
+      state.products[idx].stock_status = st;
+      state.dirtyCodes.add(state.products[idx].code);
+      renderProducts();
+      updateSaveBar();
+    }
+
+    function markProductActive(idx, checked) {
+      state.products[idx].is_active = checked ? 1 : 0;
+      state.dirtyCodes.add(state.products[idx].code);
+      renderProducts();
+      updateSaveBar();
+    }
+
+    function updateSaveBar() {
+      const bar = document.getElementById("saveBar");
+      const count = state.dirtyCodes.size;
+      if (count > 0 && state.activeTab === "catalog") {
+        document.getElementById("dirtyText").textContent = `${count} produk diubah (belum disimpan)`;
+        bar.classList.remove("hidden");
+      } else {
+        bar.classList.add("hidden");
+      }
+    }
+
+    async function discardProductChanges() {
+      await loadOverview(false);
+    }
+
+    async function saveAllProducts() {
+      if (!state.dirtyCodes.size) {
+        showToast("Tidak ada perubahan untuk disimpan");
+        return;
+      }
+      const items = state.products
+        .filter((p) => state.dirtyCodes.has(p.code))
+        .map((p) => ({
+          code: p.code,
+          price_per_kg: Number(p.price_per_kg),
+          stock_status: p.stock_status,
+          is_active: Boolean(p.is_active),
+        }));
+      try {
+        const res = await api("/admin/api/products/bulk", {
+          method: "POST",
+          body: JSON.stringify({ items }),
+        });
+        showToast(`Berhasil menyimpan ${res.updated} produk`);
+        await loadOverview(false);
+      } catch (e) {
+        showToast(e.message, "err");
+      }
+    }
+
+    function setOrderScope(scope) {
+      state.scope = scope;
+      document.querySelectorAll(".filter-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.scope === scope);
+      });
+      loadOverview(false);
+    }
+
+    function renderOrders() {
+      const tWrap = document.getElementById("ticketsContainer");
+      const oWrap = document.getElementById("ordersContainer");
+
+      if (state.scope === "active" && state.tickets.length) {
+        tWrap.innerHTML = state.tickets.map((t) => `
+          <div class="order-card">
+            <div class="order-top">
+              <div class="order-title">
+                <span class="code-badge ticket">${esc(t.ticket_code)}</span>
+                <strong>${esc(t.display_name || "Pelanggan")}</strong>
+                <span class="bot-pill paused">Bot Pause</span>
+              </div>
+              <span class="st-badge st-${esc(t.status)}">${ORDER_STATUS_LABEL[t.status] || t.status}</span>
+            </div>
+            <div class="order-meta">
+              <div><b>WA:</b> <span>${esc(t.phone_number)}</span></div>
+              <div><b>Pesan:</b> <span>${esc(t.summary || "-")}</span></div>
+            </div>
+            <div class="order-actions">
+              <button class="btn btn-green btn-sm" onclick="closeTicket('${esc(t.ticket_code)}')">✓ Selesai &amp; Aktifkan Bot</button>
+            </div>
+          </div>
+        `).join("");
+      } else {
+        tWrap.innerHTML = "";
+      }
+
+      if (!state.orders.length && !(state.scope === "active" && state.tickets.length)) {
+        oWrap.innerHTML = '<div class="empty">Belum ada order pada filter ini.</div>';
+        return;
+      }
+
+      oWrap.innerHTML = state.orders.map((o) => {
+        const isClosed = o.status === "completed" || o.status === "cancelled";
+        const isPaused = o.ticket_status === "waiting_admin" || o.ticket_status === "in_progress";
+        const addr = o.delivery_address ? ` — ${esc(o.delivery_address)}` : "";
+        const sched = o.schedule_type === "tomorrow" ? "Besok (PO)" : "Hari ini";
+        const schedNote = o.schedule_note ? ` (${esc(o.schedule_note)})` : "";
+        const botPill = isClosed
+          ? ""
+          : (isPaused
+            ? '<span class="bot-pill paused">Bot Pause</span>'
+            : '<span class="bot-pill on">Bot Aktif</span>');
+        return `
+          <div class="order-card">
+            <div class="order-top">
+              <div class="order-title">
+                <span class="code-badge">${esc(o.order_code)}</span>
+                <strong>${esc(o.display_name || "Pelanggan")}</strong>
+                <span class="buyer-tag">(${o.buyer_type === "b2b" ? "Usaha" : "Eceran"})</span>
+                ${botPill}
+              </div>
+              <span class="st-badge st-${esc(o.status)}">${ORDER_STATUS_LABEL[o.status] || o.status}</span>
+            </div>
+            <div class="order-meta">
+              <div><b>WA:</b> <span>${esc(o.phone_number)}</span></div>
+              <div><b>Pesanan:</b> <span>${esc(o.items_text)}</span></div>
+              <div><b>Potong/Giling:</b> <span>${esc(o.cut_notes || "-")}</span></div>
+              <div><b>Serah terima:</b> <span>${FULFILLMENT_LABEL[o.fulfillment_method] || o.fulfillment_method}${addr}</span></div>
+              <div><b>Jadwal:</b> <span>${sched}${schedNote}</span></div>
+              <div><b>Estimasi awal:</b> <span>${rupiah(o.estimated_total)}</span></div>
+            </div>
+            ${isClosed ? "" : `
+              <div class="order-actions">
+                ${o.status === "waiting_confirmation" ? `<button class="btn btn-soft btn-sm" onclick="updateOrder('${esc(o.order_code)}', 'confirmed')">Konfirmasi</button>` : ""}
+                <button class="btn btn-green btn-sm" onclick="updateOrder('${esc(o.order_code)}', 'completed')">✓ Selesai</button>
+                <button class="btn btn-danger btn-sm" onclick="updateOrder('${esc(o.order_code)}', 'cancelled')">Batal</button>
+              </div>
+            `}
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function updateOrder(code, status) {
+      try {
+        await api(`/admin/api/orders/${encodeURIComponent(code)}/status`, {
+          method: "POST",
+          body: JSON.stringify({ status }),
+        });
+        showToast(`Order ${code} diperbarui`);
+        await loadOverview(false);
+      } catch (e) {
+        showToast(e.message, "err");
+      }
+    }
+
+    async function closeTicket(code) {
+      try {
+        await api(`/admin/api/tickets/${encodeURIComponent(code)}/close`, { method: "POST" });
+        showToast(`Tiket ${code} ditutup & bot aktif lagi`);
+        await loadOverview(false);
+      } catch (e) {
+        showToast(e.message, "err");
+      }
+    }
+
+    function renderPromo() {
+      const input = document.getElementById("promoInput");
+      const label = document.getElementById("promoUpdatedLabel");
+      const clearBtn = document.getElementById("btnClearPromo");
+      if (state.promo) {
+        input.value = state.promo.content;
+        label.textContent = "Update terakhir: " + (state.promo.updated_at_label || "-");
+        clearBtn.disabled = false;
+      } else {
+        input.value = "";
+        label.textContent = "Saat ini belum ada promo aktif.";
+        clearBtn.disabled = true;
+      }
+      updatePromoPreview();
+    }
+
+    function updatePromoPreview() {
+      const val = document.getElementById("promoInput").value.trim();
+      const box = document.getElementById("promoPreview");
+      if (!val) {
+        box.textContent = "Saat ini belum ada promo khusus hari ini. Anda tetap bisa cek harga terbaru (ketik 1) atau tanya harga grosir/usaha ke admin (ketik 3).";
+      } else {
+        box.textContent = `PROMO HARI INI 🎉\n${val}\n\nMau sekalian pesan? Ketik 2 ya!`;
+      }
+    }
+
+    async function savePromo() {
+      const content = document.getElementById("promoInput").value.trim();
+      if (!content) {
+        showToast("Isi teks promo dulu ya", "err");
+        return;
+      }
+      try {
+        await api("/admin/api/promo", { method: "POST", body: JSON.stringify({ content }) });
+        showToast("Promo aktif diperbarui");
+        await loadOverview(false);
+      } catch (e) {
+        showToast(e.message, "err");
+      }
+    }
+
+    async function clearPromo() {
+      try {
+        await api("/admin/api/promo", { method: "DELETE" });
+        showToast("Promo dimatikan");
+        await loadOverview(false);
+      } catch (e) {
+        showToast(e.message, "err");
+      }
+    }
+
+    function openAddModal() {
+      document.getElementById("addModal").classList.remove("hidden");
+    }
+    function closeAddModal() {
+      document.getElementById("addModal").classList.add("hidden");
+      document.getElementById("addProductForm").reset();
+    }
+
+    document.getElementById("addProductForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await api("/admin/api/products", {
+          method: "POST",
+          body: JSON.stringify({
+            code: document.getElementById("newCode").value,
+            name: document.getElementById("newName").value,
+            category: document.getElementById("newCategory").value,
+            price_per_kg: parseInt(document.getElementById("newPrice").value, 10),
+            min_order_kg: parseFloat(document.getElementById("newMin").value),
+            cooking_notes: document.getElementById("newCook").value,
+          }),
+        });
+        closeAddModal();
+        showToast("Produk baru ditambahkan");
+        await loadOverview(false);
+      } catch (err) {
+        showToast(err.message, "err");
+      }
+    });
+
+    init();
+  </script>
+</body>
+</html>

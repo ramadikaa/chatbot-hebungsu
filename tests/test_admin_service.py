@@ -124,6 +124,19 @@ def test_admin_catalog_promo_and_order_commands(monkeypatch):
         resolved_ticket, resolved_order = admin._resolve_ticket_and_order(ord_code)
         assert resolved_ticket["id"] == created["ticket"]["id"]
         assert resolved_order["order_code"] == ord_code
+
+        # Order eceran tanpa tiket tetap bisa di-resolve lewat kode O-x
+        retail = order_svc.create_order(
+            customer_id=customer["id"],
+            session_id=session["id"],
+            items_text="Tetelan 0,5 kg",
+            fulfillment_method="lapak",
+            schedule_type="today",
+            create_ticket=False,
+        )
+        r_ticket, r_order = admin._resolve_ticket_and_order(retail["order"]["order_code"])
+        assert r_ticket is None
+        assert r_order["order_code"] == retail["order"]["order_code"]
     finally:
         product_svc.update_price("PAHA", orig_paha["price_per_kg"])
         product_svc.update_stock_status("PAHA", orig_paha["stock_status"])

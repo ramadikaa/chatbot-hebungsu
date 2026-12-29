@@ -209,18 +209,38 @@ class WebhookProcessor:
                     "message": "Batas balasan per menit tercapai (anti-spam).",
                 }
 
-            # 5. Jika pelanggan kirim media tanpa caption di luar tiket aktif, jangan buang kuota AI.
+            # 5. Jika pelanggan kirim media (mis. bukti transfer) di luar tiket pause:
             if payload.get("has_media") and message == "[LAMPIRAN MEDIA]":
-                result = {
-                    "intent": "MEDIA_NO_TICKET",
-                    "source": "rule",
-                    "response": (
-                        "Terima kasih! Saat ini tidak ada pesanan aktif yang terbuka.\n"
-                        "Jika ini bukti transfer atau pertanyaan khusus, ketik *8* (*ADMIN*) "
-                        "agar langsung dibantu admin, atau ketik *MENU* untuk lihat layanan. 🙏"
-                    ),
-                    "handover": False,
-                }
+                latest_order = self.admin_service.orders.get_latest_active_order(customer_id)
+                if latest_order is not None:
+                    await self.admin_service.forward_order_media_to_admin(
+                        order=latest_order,
+                        customer_phone=normalized_sender,
+                        message=message,
+                        media=payload.get("media"),
+                        has_media=True,
+                    )
+                    result = {
+                        "intent": "ORDER_MEDIA_FORWARDED",
+                        "source": "rule",
+                        "response": (
+                            f"Terima kasih! Bukti/lampiran untuk pesanan *{latest_order['order_code']}* "
+                            "sudah kami teruskan ke admin. 🙏\n"
+                            "_Ketik *8* jika ingin bicara langsung dengan admin._"
+                        ),
+                        "handover": False,
+                    }
+                else:
+                    result = {
+                        "intent": "MEDIA_NO_TICKET",
+                        "source": "rule",
+                        "response": (
+                            "Terima kasih! Saat ini tidak ada pesanan aktif yang terbuka.\n"
+                            "Jika ini bukti transfer atau pertanyaan khusus, ketik *8* (*ADMIN*) "
+                            "agar langsung dibantu admin, atau ketik *MENU* untuk lihat layanan. 🙏"
+                        ),
+                        "handover": False,
+                    }
             else:
                 conversation_history = self.message_service.get_conversation_history(
                     customer_id=customer_id,
@@ -248,10 +268,10 @@ class WebhookProcessor:
             outbound_sender_type = "bot"
             outbound_message_type = "text"
 
-            # 6b. Handover dari Order / B2B / ADMIN manual.
+            # 6b. Handover / Notif Admin dari Order Eceran (tanpa pause), B2B (pause), atau ADMIN manual (pause).
             if result.get("handover") or result.get("intent") == "ADMIN":
-                if result.get("ticket") and result.get("admin_notification"):
-                    ticket_id = result["ticket"]["id"]
+                if result.get("order") and result.get("admin_notification"):
+                    ticket_id = result["ticket"]["id"] if result.get("ticket") else None
                     await self.admin_service.notify_admins(result["admin_notification"])
                 else:
                     handover = await self.admin_service.request_admin_handover(

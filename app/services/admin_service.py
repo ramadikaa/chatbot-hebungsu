@@ -254,20 +254,16 @@ class AdminService:
             "admin_notification": admin_notification,
         }
 
-    async def forward_customer_message_to_admin(
+    async def _forward_media_or_text(
         self,
-        ticket: dict[str, Any],
+        *,
+        ref_code: str,
         customer_phone: str,
         message: str,
+        targets: list[str],
         media: dict[str, Any] | None = None,
         has_media: bool = False,
     ) -> None:
-        order = self.orders.get_order_by_ticket_id(ticket["id"])
-        ref_code = order["order_code"] if order else ticket["ticket_code"]
-        repository.touch_ticket_activity(ticket["id"], actor="customer")
-        assigned_admin = ticket.get("assigned_admin_phone")
-        targets = [assigned_admin] if assigned_admin else self.get_admin_numbers()
-
         caption = (
             f"*[BUKTI/LAMPIRAN - {ref_code}]*\n"
             f"Dari: {customer_phone}\n"
@@ -284,7 +280,6 @@ class AdminService:
             f"BALAS {ref_code} <pesan>\n"
             f"SELESAI {ref_code}"
         )
-
         is_image = (
             isinstance(media, dict)
             and bool(media.get("url"))
@@ -318,6 +313,45 @@ class AdminService:
                     f"BALAS {ref_code} <pesan>"
                 )
                 await self._send_if_configured(target=admin_phone, message=text_notice)
+
+    async def forward_order_media_to_admin(
+        self,
+        order: dict[str, Any],
+        customer_phone: str,
+        message: str,
+        media: dict[str, Any] | None = None,
+        has_media: bool = True,
+    ) -> None:
+        await self._forward_media_or_text(
+            ref_code=order["order_code"],
+            customer_phone=customer_phone,
+            message=message,
+            targets=self.get_admin_numbers(),
+            media=media,
+            has_media=has_media,
+        )
+
+    async def forward_customer_message_to_admin(
+        self,
+        ticket: dict[str, Any],
+        customer_phone: str,
+        message: str,
+        media: dict[str, Any] | None = None,
+        has_media: bool = False,
+    ) -> None:
+        order = self.orders.get_order_by_ticket_id(ticket["id"])
+        ref_code = order["order_code"] if order else ticket["ticket_code"]
+        repository.touch_ticket_activity(ticket["id"], actor="customer")
+        assigned_admin = ticket.get("assigned_admin_phone")
+        targets = [assigned_admin] if assigned_admin else self.get_admin_numbers()
+        await self._forward_media_or_text(
+            ref_code=ref_code,
+            customer_phone=customer_phone,
+            message=message,
+            targets=targets,
+            media=media,
+            has_media=has_media,
+        )
 
     def _execute_catalog_or_promo_command(
         self,
@@ -455,7 +489,7 @@ class AdminService:
         ref_code = parsed["ticket_code"]
         ticket, order = self._resolve_ticket_and_order(ref_code)
 
-        if not ticket:
+        if not ticket and not order:
             return {
                 "success": False,
                 "command": command,
@@ -464,12 +498,11 @@ class AdminService:
             }
 
         if command == "CEK":
-            lines = [
-                f"*Info {ref_code}*",
-                f"- Status tiket: {ticket['status']}",
-                f"- Admin: {ticket.get('assigned_admin_phone') or '-'}",
-                f"- Ringkasan: {ticket.get('summary') or '-'}",
-            ]
+            lines = [f"*Info {ref_code}*"]
+            if ticket:
+                lines.append(f"- Status tiket: {ticket['status']}")
+                lines.append(f"- Admin: {ticket.get('assigned_admin_phone') or '-'}")
+                lines.append(f"- Ringkasan: {ticket.get('summary') or '-'}")
             if order:
                 lines.append(f"- Kode Order: {order['order_code']} ({order['status']})")
                 lines.append(f"- Pesanan: {order['items_text']}")
@@ -481,7 +514,10 @@ class AdminService:
                 "response": "\n".join(lines),
             }
 
-        if ticket["status"] == "closed":
+        is_closed = (ticket and ticket["status"] == "closed") or (
+            not ticket and order and order["status"] in ("completed", "cancelled")
+        )
+        if is_closed:
             return {
                 "success": False,
                 "command": command,
@@ -489,7 +525,13 @@ class AdminService:
                 "response": f"Kode {ref_code} sudah ditutup.",
             }
 
-        customer = repository.get_customer_by_id(ticket["customer_id"])
+        customer_id = ticket["customer_id"] if ticket else order["customer_id"]
+        originating_session_id = (
+            ticket.get("originating_session_id") if ticket else order.get("session_id")
+        )
+        ticket_id = ticket["id"] if ticket else None
+
+        customer = repository.get_customer_by_id(customer_id)
         if not customer:
             return {
                 "success": False,
@@ -511,8 +553,8 @@ class AdminService:
             msg_status = "sent" if send_result.get("success") else "pending"
             self.message_service.save_message(
                 customer_id=customer["id"],
-                session_id=ticket.get("originating_session_id"),
-                ticket_id=ticket["id"],
+                session_id=originating_session_id,
+                ticket_id=ticket_id,
                 direction="outbound",
                 sender_type="admin",
                 sender_phone=normalized_admin,
@@ -521,12 +563,14 @@ class AdminService:
                 content=reply_text,
                 status=msg_status,
             )
-            updated_ticket = repository.update_ticket_status(
-                ticket_id=ticket["id"],
-                status="in_progress",
-                assigned_admin_phone=normalized_admin,
-            )
-            repository.touch_ticket_activity(ticket["id"], actor="admin")
+            updated_ticket = None
+            if ticket_id is not None:
+                updated_ticket = repository.update_ticket_status(
+                    ticket_id=ticket_id,
+                    status="in_progress",
+                    assigned_admin_phone=normalized_admin,
+                )
+                repository.touch_ticket_activity(ticket_id, actor="admin")
             if order and order["status"] == "waiting_confirmation":
                 order = self.orders.update_order_status(order["order_code"], "confirmed")
 
@@ -542,11 +586,13 @@ class AdminService:
             }
 
         if command == "SELESAI":
-            updated_ticket = repository.update_ticket_status(
-                ticket_id=ticket["id"],
-                status="closed",
-                assigned_admin_phone=normalized_admin,
-            )
+            updated_ticket = None
+            if ticket_id is not None:
+                updated_ticket = repository.update_ticket_status(
+                    ticket_id=ticket_id,
+                    status="closed",
+                    assigned_admin_phone=normalized_admin,
+                )
             if order:
                 order = self.orders.update_order_status(order["order_code"], "completed")
 
@@ -556,7 +602,7 @@ class AdminService:
             )
             closing_notice = (
                 f"{closing_thanks}\n"
-                f"Sesi untuk *{ref_code}* sudah selesai. "
+                f"Pesanan/sesi *{ref_code}* sudah selesai. "
                 "Ketik *MENU* kapan saja jika ingin cek harga atau pesan lagi ya."
             )
             send_result = await self._send_if_configured(
@@ -567,8 +613,8 @@ class AdminService:
             msg_status = "sent" if send_result.get("success") else "pending"
             self.message_service.save_message(
                 customer_id=customer["id"],
-                session_id=ticket.get("originating_session_id"),
-                ticket_id=ticket["id"],
+                session_id=originating_session_id,
+                ticket_id=ticket_id,
                 direction="outbound",
                 sender_type="system",
                 recipient_phone=customer_phone,
@@ -583,7 +629,7 @@ class AdminService:
                 "order": order,
                 "customer_phone": customer_phone,
                 "send_result": send_result,
-                "response": f"✅ {ref_code} ditutup. Bot aktif kembali untuk {customer_phone}.",
+                "response": f"✅ {ref_code} ditandai selesai.",
             }
 
         return {"success": False, "command": command, "response": "Perintah tidak dapat diproses."}

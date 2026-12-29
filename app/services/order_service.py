@@ -40,16 +40,19 @@ class OrderService:
         items_parsed: list[dict[str, Any]] | None = None,
         estimated_total: int | None = None,
         summary_override: str | None = None,
+        create_ticket: bool = True,
     ) -> dict[str, Any]:
         temp_code = self._generate_temp_code()
         now_iso = datetime.now(timezone.utc).isoformat()
 
-        # Pastikan ada tiket aktif supaya bot otomatis berhenti sementara.
-        ticket = repository.create_ticket(
-            customer_id=customer_id,
-            originating_session_id=session_id,
-            summary=summary_override or f"Order ({buyer_type}): {items_text}",
-        )
+        # Order eceran tidak membuat tiket pause agar pelanggan tetap bebas cek harga / tambah order.
+        ticket = None
+        if create_ticket:
+            ticket = repository.create_ticket(
+                customer_id=customer_id,
+                originating_session_id=session_id,
+                summary=summary_override or f"Order ({buyer_type}): {items_text}",
+            )
 
         with database_transaction() as conn:
             cursor = conn.execute(
@@ -66,7 +69,7 @@ class OrderService:
                     temp_code,
                     customer_id,
                     session_id,
-                    ticket["id"],
+                    ticket["id"] if ticket else None,
                     buyer_type,
                     items_text.strip(),
                     json.dumps(items_parsed, ensure_ascii=False) if items_parsed else None,
@@ -114,6 +117,24 @@ class OrderService:
             row = conn.execute(
                 "SELECT * FROM orders WHERE ticket_id = ? ORDER BY id DESC LIMIT 1",
                 (ticket_id,),
+            ).fetchone()
+            return dict(row) if row else None
+        finally:
+            conn.close()
+
+    def get_latest_active_order(self, customer_id: int) -> dict[str, Any] | None:
+        """Mengambil order aktif terbaru milik pelanggan (untuk lampiran bukti transfer)."""
+        conn = get_connection()
+        try:
+            row = conn.execute(
+                """
+                SELECT * FROM orders
+                WHERE customer_id = ?
+                  AND status IN ('waiting_confirmation', 'confirmed')
+                ORDER BY id DESC
+                LIMIT 1
+                """,
+                (customer_id,),
             ).fetchone()
             return dict(row) if row else None
         finally:
@@ -167,7 +188,10 @@ class OrderService:
             return dict(row)
 
     @staticmethod
-    def format_order_summary(draft: dict[str, Any]) -> str:
+    def format_order_summary(
+        draft: dict[str, Any],
+        active_promo: str | None = None,
+    ) -> str:
         fulfillment = FULFILLMENT_LABELS.get(
             draft.get("fulfillment_method", "lapak"),
             draft.get("fulfillment_method", "-"),
@@ -199,6 +223,10 @@ class OrderService:
             lines.append(
                 "• Estimasi awal: _akan dihitung & dikonfirmasi admin_"
             )
+        if active_promo:
+            lines.append(
+                f"• 🎉 _Promo aktif: {active_promo} (harga/bonus promo dikonfirmasi admin)_"
+            )
         return "\n".join(lines)
 
     @staticmethod
@@ -206,6 +234,7 @@ class OrderService:
         order: dict[str, Any],
         customer_phone: str,
         customer_name: str | None = None,
+        active_promo: str | None = None,
     ) -> str:
         code = order["order_code"]
         label_name = f" ({customer_name})" if customer_name else ""
@@ -229,6 +258,7 @@ class OrderService:
             if order.get("estimated_total") is not None
             else "Dikonfirmasi admin"
         )
+        promo_line = f"Promo aktif: {active_promo}\n" if active_promo else ""
 
         return (
             f"*[ORDER BARU: {code}]*\n"
@@ -238,7 +268,8 @@ class OrderService:
             f"Potong/Giling: {order.get('cut_notes') or '-'}\n"
             f"Serah terima: {fulfillment}\n"
             f"Jadwal: {schedule}\n"
-            f"Estimasi: {est}\n\n"
+            f"Estimasi: {est}\n"
+            f"{promo_line}\n"
             f"BALAS {code} <pesan>\n"
             f"SELESAI {code}"
         )

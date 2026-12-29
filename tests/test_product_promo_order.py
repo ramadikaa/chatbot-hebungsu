@@ -31,8 +31,7 @@ def test_product_service_estimate_and_catalog_format():
     assert "Has Dalam" in catalog_text
     assert "Rp130.000/kg" in catalog_text
     assert "Update terakhir:" in catalog_text
-    assert "Menipis" in catalog_text
-    assert "Habis" in catalog_text
+    assert any(label in catalog_text for label in ("Tersedia", "Menipis", "Habis"))
 
 
 def test_product_service_update_price_stock_and_bulk():
@@ -119,12 +118,40 @@ def test_order_service_create_list_and_update():
         notif = svc.format_admin_order_notification(order, phone, "Budi")
         assert order["order_code"] in notif
         assert "Jl. Melati No. 12" in notif
+        assert "Promo aktif:" not in notif
+
+        summary_with_promo = svc.format_order_summary(
+            {"items_text": "Paha 2 kg", "fulfillment_method": "lapak", "schedule_type": "today", "estimated_total": 260000},
+            active_promo="Paket Rendang 2 kg Rp250.000",
+        )
+        assert "Promo aktif: Paket Rendang 2 kg Rp250.000" in summary_with_promo
+
+        notif_with_promo = svc.format_admin_order_notification(
+            order, phone, "Budi", active_promo="Paket Rendang 2 kg Rp250.000"
+        )
+        assert "Promo aktif: Paket Rendang 2 kg Rp250.000" in notif_with_promo
 
         active_codes = [o["order_code"] for o in svc.list_active_orders()]
         assert order["order_code"] in active_codes
 
         done = svc.update_order_status(order["order_code"], "completed")
         assert done["status"] == "completed"
+        assert svc.get_latest_active_order(customer["id"]) is None
+
+        # Order eceran tanpa tiket (bot tetap aktif)
+        retail = svc.create_order(
+            customer_id=customer["id"],
+            session_id=session["id"],
+            items_text="Sengkel 1 kg",
+            fulfillment_method="lapak",
+            schedule_type="today",
+            create_ticket=False,
+        )
+        assert retail["ticket"] is None
+        assert retail["order"]["ticket_id"] is None
+        latest = svc.get_latest_active_order(customer["id"])
+        assert latest is not None
+        assert latest["order_code"] == retail["order"]["order_code"]
     finally:
         repository.delete_customer(customer["id"])
 

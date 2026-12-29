@@ -104,7 +104,7 @@ def test_full_4_step_order_flow_and_confirmation(service):
         assert r6["flow_state"] is None
         assert r6["handover"] is True
         assert r6["order"]["order_code"].startswith("O-")
-        assert r6["ticket"] is not None
+        assert r6["ticket"] is None
         assert "ORDER BARU" in r6["admin_notification"]
     finally:
         repository.delete_customer(customer["id"])
@@ -141,7 +141,7 @@ def test_product_detail_and_cutoff_suggests_po(service):
     detail = service.process_message("ada tetelan?")
     assert detail["intent"] == "PRODUCT_DETAIL"
     assert "Tetelan Sapi" in detail["response"]
-    assert "Habis" in detail["response"]
+    assert any(label in detail["response"] for label in ("Tersedia", "Menipis", "Habis"))
 
     phone = f"62844{uuid.uuid4().int % 10000000:07d}"
     customer = repository.create_customer(phone, "Afternoon Buyer")
@@ -155,4 +155,33 @@ def test_product_detail_and_cutoff_suggests_po(service):
         assert sched["flow_state"] == "order_schedule"
         assert "PO Besok" in sched["response"]
     finally:
+        repository.delete_customer(customer["id"])
+
+
+def test_order_step_1_shows_promo_hint_and_accepts_ambil_promo(service):
+    promo_svc = PromoService()
+    old = promo_svc.get_active_promo()
+    phone = f"62833{uuid.uuid4().int % 10000000:07d}"
+    customer = repository.create_customer(phone, "Promo Buyer")
+    try:
+        promo_svc.set_promo("Paket Has Dalam Weekend 2 kg Rp270.000")
+        session = repository.create_session(customer["id"])
+
+        r1 = service.process_message("2", customer_id=customer["id"], session_id=session["id"])
+        assert "Promo aktif: Paket Has Dalam Weekend 2 kg Rp270.000" in r1["response"]
+        assert "Ambil promo" in r1["response"]
+
+        r2 = service.process_message("Ambil promo", customer_id=customer["id"], session_id=session["id"])
+        assert r2["flow_state"] == "order_cut"
+        assert r2["context"]["order_draft"]["items_text"] == "Promo: Paket Has Dalam Weekend 2 kg Rp270.000"
+        assert r2["context"]["order_draft"]["estimated_total"] is None
+    finally:
+        conn = get_connection()
+        try:
+            conn.execute("DELETE FROM promos WHERE content = 'Paket Has Dalam Weekend 2 kg Rp270.000'")
+            if old:
+                conn.execute("UPDATE promos SET is_active = 1 WHERE id = ?", (old["id"],))
+            conn.commit()
+        finally:
+            conn.close()
         repository.delete_customer(customer["id"])

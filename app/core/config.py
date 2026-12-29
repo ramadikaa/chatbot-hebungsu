@@ -46,6 +46,10 @@ class Settings(BaseSettings):
     fonnte_webhook_secret: SecretStr | None = None
     admin_numbers: str = ""
 
+    # Web Admin Dashboard (/admin)
+    admin_dashboard_password: SecretStr | None = None
+    admin_session_secret: SecretStr | None = None
+
     # Session, retention and anti-ban guard
     session_timeout_minutes: int = 30
     message_retention_days: int = 30

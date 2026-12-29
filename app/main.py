@@ -3,6 +3,7 @@ from app.api.health import router as health_router
 from app.core.logging import setup_logging
 
 setup_logging()
+from app.api.admin_ui import router as admin_ui_router
 from app.api.webhook import router as webhook_router
 
 app = FastAPI(
@@ -13,6 +14,7 @@ app = FastAPI(
 
 app.include_router(health_router)
 app.include_router(webhook_router)
+app.include_router(admin_ui_router)
 
 
 @app.get("/")

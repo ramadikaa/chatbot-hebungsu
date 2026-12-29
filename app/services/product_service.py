@@ -120,6 +120,94 @@ class ProductService:
         finally:
             conn.close()
 
+    def create_product(
+        self,
+        *,
+        code: str,
+        name: str,
+        price_per_kg: int,
+        min_order_kg: float = 0.5,
+        category: str = "daging",
+        stock_status: str = "available",
+        cooking_notes: str | None = None,
+        b2b_note: str | None = None,
+        updated_by: str = "admin-ui",
+    ) -> dict[str, Any]:
+        clean_code = re.sub(r"[^A-Z0-9_]", "_", (code or "").strip().upper()).strip("_")
+        if not clean_code:
+            raise ValueError("Kode produk wajib diisi (huruf/angka).")
+        clean_name = (name or "").strip()
+        if not clean_name:
+            raise ValueError("Nama produk wajib diisi.")
+        if price_per_kg < 0:
+            raise ValueError("Harga tidak boleh negatif.")
+        if min_order_kg <= 0:
+            raise ValueError("Minimal beli harus lebih dari 0.")
+        normalized_status = normalize_stock_status(stock_status) or stock_status
+        if normalized_status not in ("available", "low", "out_of_stock"):
+            raise ValueError("Status stok tidak valid.")
+        if self.get_product_by_code(clean_code):
+            raise ValueError(f"Kode produk '{clean_code}' sudah ada.")
+
+        now_str = _now_wib_iso()
+        with database_transaction() as conn:
+            max_sort = conn.execute(
+                "SELECT COALESCE(MAX(sort_order), 0) FROM products"
+            ).fetchone()[0]
+            cursor = conn.execute(
+                """
+                INSERT INTO products (
+                    code, name, category, price_per_kg, min_order_kg,
+                    stock_status, cooking_notes, b2b_note, is_active,
+                    sort_order, updated_at, updated_by
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?)
+                """,
+                (
+                    clean_code,
+                    clean_name,
+                    (category or "daging").strip().lower(),
+                    int(price_per_kg),
+                    float(min_order_kg),
+                    normalized_status,
+                    (cooking_notes or "").strip() or None,
+                    (b2b_note or "").strip() or None,
+                    int(max_sort) + 1,
+                    now_str,
+                    updated_by,
+                ),
+            )
+            row = conn.execute(
+                "SELECT * FROM products WHERE id = ?",
+                (cursor.lastrowid,),
+            ).fetchone()
+            return dict(row)
+
+    def set_product_active(
+        self,
+        code: str,
+        is_active: bool,
+        updated_by: str = "admin-ui",
+    ) -> dict[str, Any] | None:
+        now_str = _now_wib_iso()
+        with database_transaction() as conn:
+            cursor = conn.execute(
+                """
+                UPDATE products
+                SET is_active = ?,
+                    updated_at = ?,
+                    updated_by = ?
+                WHERE UPPER(code) = ?
+                """,
+                (1 if is_active else 0, now_str, updated_by, code.strip().upper()),
+            )
+            if cursor.rowcount == 0:
+                return None
+            row = conn.execute(
+                "SELECT * FROM products WHERE UPPER(code) = ?",
+                (code.strip().upper(),),
+            ).fetchone()
+            return dict(row)
+
     def get_last_updated_at(self) -> str | None:
         conn = get_connection()
         try:
