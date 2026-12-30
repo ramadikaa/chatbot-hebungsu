@@ -208,6 +208,40 @@
       padding: 16px;
     }
 
+    /* Store Status Bar (Open / Holiday Toggle) */
+    .store-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      border: 1px solid var(--green-border);
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 13px;
+    }
+    .store-bar.closed {
+      border-color: var(--red-border);
+      background: var(--red-soft);
+      color: var(--red);
+    }
+    .store-bar-text { min-width: 0; flex: 1; }
+    .store-bar-text strong { display: block; font-size: 13px; }
+    .store-bar-text small { display: block; font-size: 11.5px; opacity: 0.9; }
+    input[type="date"] {
+      width: 100%;
+      min-height: 42px;
+      border: 1px solid #d5cabd;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--ink);
+      background: #fff;
+    }
+
     /* Summary Cards */
     .stats {
       display: grid;
@@ -455,6 +489,159 @@
       font-size: 13.5px;
     }
 
+    /* Multi-Promo Cards */
+    .promo-list { display: grid; gap: 10px; margin-bottom: 14px; }
+    .promo-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #fffdf9;
+    }
+    .promo-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .promo-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .promo-body {
+      font-size: 13.5px;
+      color: var(--ink);
+      white-space: pre-line;
+      margin-bottom: 10px;
+    }
+    .promo-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-top: 1px dashed var(--line);
+      padding-top: 9px;
+    }
+    .promo-add-box {
+      border: 1px dashed #d5cabd;
+      border-radius: 12px;
+      padding: 14px;
+      background: #fcfaf7;
+      margin-bottom: 14px;
+    }
+    .quota-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .quota-unlim { background: #efeae2; color: var(--muted); }
+    .quota-ok { background: var(--blue-soft); color: var(--blue); }
+    .quota-low { background: var(--amber-soft); color: var(--amber); }
+    .quota-full { background: var(--red-soft); color: var(--red); }
+    .quota-seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: #efeae2;
+      padding: 4px;
+      border-radius: 10px;
+      max-width: 320px;
+    }
+    .quota-seg-btn {
+      min-height: 36px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .quota-seg-btn.active {
+      background: #fff;
+      color: var(--brand);
+      box-shadow: 0 1px 3px rgba(31, 26, 23, 0.1);
+    }
+    .quota-stepper-wrap {
+      margin-top: 8px;
+      max-width: 320px;
+    }
+    .quota-stepper {
+      display: grid;
+      grid-template-columns: 44px 40px 1fr 40px 44px;
+      gap: 6px;
+      align-items: center;
+    }
+    .quota-pill-val {
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 0 8px;
+      border-radius: 9px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .quota-btn {
+      height: 40px;
+      padding: 0;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.05s;
+    }
+    .quota-btn:active { transform: scale(0.95); }
+    .quota-btn.minus { color: var(--red); border-color: var(--red-border); background: var(--red-soft); }
+    .quota-btn.plus { color: var(--green); border-color: var(--green-border); background: var(--green-soft); }
+    .quota-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .quota-seg.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+      max-width: 390px;
+    }
+    .scope-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .scope-pickup { background: var(--amber-soft); color: var(--amber); }
+    .scope-delivery { background: var(--blue-soft); color: var(--blue); }
+    @media (max-width: 740px) {
+      .quota-seg, .quota-seg.cols-3, .quota-stepper-wrap { max-width: 100%; }
+      .quota-seg.cols-3 .quota-seg-btn { font-size: 11.5px; padding: 0 4px; }
+    }
+
     /* Promo Preview */
     .wa-preview {
       background: #efeae2;
@@ -472,6 +659,241 @@
       font-size: 13px;
       white-space: pre-line;
     }
+
+    /* Sales & History */
+    .sales-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .sales-card {
+      background: #fffdf9;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .sales-card small { display: block; font-size: 11.5px; color: var(--muted); }
+    .sales-card strong {
+      display: block;
+      font-size: 20px;
+      line-height: 1.2;
+      margin: 4px 0 2px;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .sales-card.accent strong { color: var(--green); }
+    .sales-card.brand strong { color: var(--brand); }
+    .sales-sub { font-size: 11.5px; color: var(--muted); }
+
+    .chart-box {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fffdf9;
+      margin-bottom: 16px;
+    }
+    .chart-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .chart-title span { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+    .bar-chart {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+      align-items: end;
+      height: 136px;
+    }
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 5px;
+      min-width: 0;
+    }
+    .bar-val {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .bar-track {
+      width: 100%;
+      max-width: 42px;
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      background: #f1ebe3;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      width: 100%;
+      background: var(--brand);
+      border-radius: 8px 8px 0 0;
+      min-height: 0;
+      transition: height 0.25s ease;
+    }
+    .bar-fill.today { background: var(--green); }
+    .bar-lbl {
+      font-size: 10.5px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .history-toolbar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .history-search { max-width: 280px; min-height: 36px; padding: 6px 12px; font-size: 13px; }
+    .history-table td { font-size: 13px; }
+    .hist-num { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .hist-date { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .hist-sub { display: block; font-size: 11.5px; color: var(--muted); }
+    .history-cards { display: none; gap: 10px; }
+    .hist-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fffdf9;
+    }
+    .hist-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .hist-card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px dashed var(--line);
+      margin-top: 8px;
+      padding-top: 8px;
+      font-size: 12.5px;
+    }
+
+    /* Payment & Live Alert Banner */
+    .pay-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pay-unpaid { background: var(--amber-soft); color: var(--amber); }
+    .pay-paid { background: var(--green-soft); color: var(--green); }
+    .pay-cod { background: var(--blue-soft); color: var(--blue); }
+
+    .new-order-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #14532d;
+      color: #fff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(20, 83, 45, 0.28);
+      flex-wrap: wrap;
+    }
+    .new-order-banner-text { min-width: 0; flex: 1; font-size: 13px; }
+    .new-order-banner-text strong { display: block; font-size: 13.5px; }
+    .new-order-banner-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+    /* Stepper Price Control (Zero Typing) */
+    .stepper-box {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fffdf9;
+      margin-bottom: 12px;
+    }
+    .stepper-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .stepper-value {
+      text-align: center;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      padding: 6px 0 10px;
+      user-select: none;
+    }
+    .stepper-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+    .stepper-row.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .stepper-row.cols-3 { grid-template-columns: repeat(3, 1fr); margin-top: 6px; }
+    .step-btn {
+      min-height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.05s, background 0.12s;
+    }
+    .step-btn:active { transform: scale(0.96); }
+    .step-btn.minus { color: var(--red); border-color: var(--red-border); background: var(--red-soft); }
+    .step-btn.plus { color: var(--green); border-color: var(--green-border); background: var(--green-soft); }
+    .step-btn.quick { color: var(--brand); border-color: #e9caca; background: var(--brand-soft); }
+    .step-btn.reset { color: var(--muted); background: #f3ede5; }
+    .confirm-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--brand-soft);
+      border: 1px solid #e9caca;
+      margin-bottom: 12px;
+    }
+    .confirm-total-row span { font-size: 13px; font-weight: 700; color: var(--brand); }
+    .confirm-total-row strong { font-size: 21px; color: var(--brand-dark); font-variant-numeric: tabular-nums; }
+    .confirm-summary {
+      font-size: 12.5px;
+      color: var(--muted);
+      background: #f6f2eb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+    .confirm-summary strong { color: var(--ink); }
+    .btn-cod { background: #1e40af; color: #fff; }
+    .btn-cod:hover { background: #1e3a8a; }
+    .price-tag-mini { font-size: 10px; color: var(--muted); font-weight: 600; display: block; }
 
     /* Modal */
     .modal-backdrop {
@@ -542,7 +964,7 @@
       .tabs { display: none; }
       .bottom-nav {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(4, 1fr);
         position: fixed;
         left: 0; right: 0; bottom: 0;
         background: #fff;
@@ -555,9 +977,9 @@
         border: 0;
         background: transparent;
         min-height: 58px;
-        padding: 8px 6px;
+        padding: 8px 4px;
         font-family: inherit;
-        font-size: 11.5px;
+        font-size: 11px;
         font-weight: 700;
         color: var(--muted);
         display: flex;
@@ -601,10 +1023,22 @@
       .order-meta b { min-width: 90px; }
       .order-actions { gap: 6px; }
       .order-actions .btn { flex: 1 1 auto; padding: 0 10px; font-size: 12.5px; }
+      .stepper-row { grid-template-columns: repeat(3, 1fr); }
+      .stepper-row.cols-4 { grid-template-columns: repeat(2, 1fr); }
+      .stepper-value { font-size: 24px; }
       .head-actions { width: 100%; }
       .head-actions .btn { flex: 1; min-height: 40px; padding: 0 10px; font-size: 12.5px; }
       .filter-row { width: 100%; }
       .filter-btn { flex: 1; text-align: center; padding: 0 8px; }
+      .sales-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .sales-card:last-child { grid-column: 1 / -1; }
+      .sales-card strong { font-size: 18px; }
+      .bar-chart { gap: 4px; height: 120px; }
+      .bar-val { font-size: 9.5px; }
+      .bar-lbl { font-size: 9.5px; }
+      .history-search { max-width: 100%; width: 100%; }
+      .history-table-wrap { display: none; }
+      .history-cards { display: grid; }
     }
   </style>
 </head>
@@ -639,6 +1073,7 @@
           </div>
         </div>
         <div class="topbar-actions">
+          <button id="alertToggleBtn" class="btn-ghost" onclick="toggleSoundAlerts()" aria-label="Notifikasi Suara" title="Aktifkan/Matikan suara order baru">🔕</button>
           <button class="btn-ghost" onclick="loadOverview(true)" aria-label="Refresh" title="Muat ulang">&#8635;<span class="refresh-label">Refresh</span></button>
           <button class="btn-ghost" onclick="handleLogout()">Keluar</button>
         </div>
@@ -646,6 +1081,25 @@
     </header>
 
     <main class="container">
+      <div id="newOrderBanner" class="new-order-banner hidden">
+        <div class="new-order-banner-text">
+          <strong id="newOrderBannerTitle">Order Baru Masuk!</strong>
+          <span id="newOrderBannerSub"></span>
+        </div>
+        <div class="new-order-banner-actions">
+          <button class="btn btn-sm" style="background:#fff;color:#14532d;" onclick="openOrdersFromBanner()">Lihat Order</button>
+          <button class="btn-ghost" onclick="dismissOrderBanner()" aria-label="Tutup">&times;</button>
+        </div>
+      </div>
+      <!-- Store Open / Holiday Status Bar -->
+      <div id="storeStatusBar" class="store-bar">
+        <div class="store-bar-text">
+          <strong id="storeStatusTitle">🟢 Toko Buka Normal</strong>
+          <small id="storeStatusSub">Klik Atur jika ingin mengaktifkan mode libur / tutup sementara.</small>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" style="white-space:nowrap;" onclick="openStoreStatusModal()">Atur</button>
+      </div>
+
       <!-- Summary Stats -->
       <section class="stats">
         <div class="stat warn"><small>Order Menunggu</small><strong id="statWaiting">0</strong></div>
@@ -663,7 +1117,10 @@
           📦 Order &amp; Tiket <span class="tab-count" id="cntOrders">0</span>
         </button>
         <button class="tab-btn" data-tab="promo" onclick="switchTab('promo')">
-          🎉 Promo Aktif
+          🎉 Promo <span class="tab-count" id="cntPromos">0</span>
+        </button>
+        <button class="tab-btn" data-tab="sales" onclick="switchTab('sales')">
+          📊 Penjualan <span class="tab-count" id="cntCompleted">0</span>
         </button>
       </nav>
 
@@ -700,7 +1157,7 @@
         <div class="panel-head">
           <div>
             <h2>Order &amp; Tiket Pelanggan</h2>
-            <small>Order eceran tidak mem-pause bot; klik <b>Selesai &amp; Aktifkan Bot</b> khusus pada tiket <b>T-x</b>.</small>
+            <small>Atur harga pasti &amp; kirim tagihan lewat <b>Konfirmasi</b>; tekan <b>Sudah Bayar</b> / <b>COD</b> setelah cek pembayaran.</small>
           </div>
           <div class="filter-row">
             <button class="filter-btn active" data-scope="active" onclick="setOrderScope('active')">Aktif</button>
@@ -718,22 +1175,121 @@
         <div class="panel-head">
           <div>
             <h2>Promo Hari Ini</h2>
-            <small id="promoUpdatedLabel">Belum ada promo aktif.</small>
+            <small id="promoUpdatedLabel">Bisa aktifkan 1, 2, 3, atau lebih promo sekaligus untuk pelanggan di Menu 6.</small>
+          </div>
+          <div class="head-actions">
+            <button id="btnClearPromo" class="btn btn-danger btn-sm hidden" onclick="clearPromo()">Matikan Semua Promo</button>
           </div>
         </div>
-        <div class="field">
-          <label for="promoInput">Teks Promo (yang akan tampil di Menu 6 WhatsApp)</label>
-          <textarea id="promoInput" placeholder="Contoh: Paket Rendang Weekend: Daging Paha 2 kg cuma Rp250.000 (berlaku s/d Minggu)." oninput="updatePromoPreview()"></textarea>
-        </div>
-        <div class="head-actions">
-          <button class="btn btn-primary" onclick="savePromo()">Simpan &amp; Aktifkan Promo</button>
-          <button id="btnClearPromo" class="btn btn-danger" onclick="clearPromo()">Matikan Promo</button>
+
+        <div id="promoList" class="promo-list"></div>
+
+        <div class="promo-add-box">
+          <div class="field" style="margin-bottom:10px;">
+            <label for="promoInput">+ Tambah Promo Baru</label>
+            <textarea id="promoInput" style="min-height:84px;" placeholder="Contoh: Paket Rendang Weekend: Daging Paha 2 kg cuma Rp250.000 (berlaku s/d Minggu)." oninput="updatePromoPreview()"></textarea>
+          </div>
+          <div class="field" style="margin-bottom:12px;">
+            <label>Batas Kuota Pemesanan</label>
+            <div class="quota-seg">
+              <button type="button" id="newPromoUnlimBtn" class="quota-seg-btn active" onclick="setNewPromoMode('unlimited')">Tanpa batas</button>
+              <button type="button" id="newPromoLimitBtn" class="quota-seg-btn" onclick="setNewPromoMode('limited')">Batasi kuota</button>
+            </div>
+            <div id="newPromoStepperWrap" class="quota-stepper-wrap hidden">
+              <div class="quota-stepper">
+                <button type="button" class="quota-btn minus" onclick="adjustNewPromoQuota(-5)">-5</button>
+                <button type="button" class="quota-btn minus" onclick="adjustNewPromoQuota(-1)">-1</button>
+                <span id="newPromoQuotaVal" class="quota-pill-val">5 order</span>
+                <button type="button" class="quota-btn plus" onclick="adjustNewPromoQuota(1)">+1</button>
+                <button type="button" class="quota-btn plus" onclick="adjustNewPromoQuota(5)">+5</button>
+              </div>
+              <div class="quota-hint">Promo otomatis disembunyikan dari pelanggan saat kuota habis.</div>
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:12px;">
+            <label>Berlaku Untuk</label>
+            <div class="quota-seg cols-3">
+              <button type="button" id="newScopeAll" class="quota-seg-btn active" onclick="setNewPromoScope('all')">Semua</button>
+              <button type="button" id="newScopePickup" class="quota-seg-btn" onclick="setNewPromoScope('pickup')">Ambil Toko</button>
+              <button type="button" id="newScopeDelivery" class="quota-seg-btn" onclick="setNewPromoScope('delivery')">Diantar / Ojol</button>
+            </div>
+          </div>
+          <div class="head-actions">
+            <button class="btn btn-primary btn-sm" onclick="addNewPromo()">+ Tambah &amp; Aktifkan Promo</button>
+          </div>
         </div>
 
         <div class="wa-preview">
-          <div style="font-size:11px;font-weight:700;color:#54656f;margin-bottom:6px;">PRATINJAU DI WHATSAPP PELANGGAN</div>
+          <div style="font-size:11px;font-weight:700;color:#54656f;margin-bottom:6px;">PRATINJAU DI WHATSAPP PELANGGAN (MENU 6)</div>
           <div id="promoPreview" class="wa-bubble"></div>
         </div>
+      </section>
+
+      <!-- TAB 4: PENJUALAN & RIWAYAT ORDER -->
+      <section id="tab-sales" class="panel hidden">
+        <div class="panel-head">
+          <div>
+            <h2>Ringkasan Penjualan &amp; Riwayat Order</h2>
+            <small>Memakai <b>Harga Pasti</b> (jika sudah dikonfirmasi) atau <b>Estimasi Awal</b> untuk order lama.</small>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn btn-soft btn-sm" onclick="exportSalesCsv()">📥 Export CSV</button>
+          </div>
+        </div>
+
+        <div id="unpricedNote" class="alert alert-warn hidden"></div>
+
+        <div class="sales-grid">
+          <div class="sales-card accent">
+            <small>Hari Ini (Selesai)</small>
+            <strong id="salesTodayRev">Rp0</strong>
+            <div class="sales-sub" id="salesTodayCnt">0 order selesai</div>
+          </div>
+          <div class="sales-card brand">
+            <small>Bulan Ini (Selesai)</small>
+            <strong id="salesMonthRev">Rp0</strong>
+            <div class="sales-sub" id="salesMonthCnt">0 order selesai</div>
+          </div>
+          <div class="sales-card">
+            <small>Total Keseluruhan</small>
+            <strong id="salesTotalRev">Rp0</strong>
+            <div class="sales-sub" id="salesTotalCnt">0 selesai &bull; 0 batal</div>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-title">
+            Rekap 7 Hari Terakhir
+            <span>Hijau = hari ini</span>
+          </div>
+          <div id="salesChart" class="bar-chart"></div>
+        </div>
+
+        <div class="history-toolbar">
+          <div class="filter-row">
+            <button class="filter-btn active" data-hscope="all" onclick="setHistoryFilter('all')">Semua</button>
+            <button class="filter-btn" data-hscope="completed" onclick="setHistoryFilter('completed')">Selesai</button>
+            <button class="filter-btn" data-hscope="cancelled" onclick="setHistoryFilter('cancelled')">Batal</button>
+          </div>
+          <input id="historySearch" class="history-search" type="text" placeholder="Cari kode, nama, WA, atau pesanan..." oninput="renderHistory()" />
+        </div>
+
+        <div class="table-wrap history-table-wrap">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Waktu</th>
+                <th>Kode</th>
+                <th>Pelanggan</th>
+                <th>Pesanan</th>
+                <th>Status</th>
+                <th>Nominal</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+        <div id="historyCards" class="history-cards"></div>
       </section>
     </main>
 
@@ -759,7 +1315,123 @@
       <button class="bnav-btn" data-tab="promo" onclick="switchTab('promo')">
         <span class="ico">🎉</span><span>Promo</span>
       </button>
+      <button class="bnav-btn" data-tab="sales" onclick="switchTab('sales')">
+        <span class="ico">📊</span><span>Penjualan</span>
+      </button>
     </nav>
+  </div>
+
+  <!-- MODAL KONFIRMASI HARGA PASTI (STEPPER - / + TANPA KETIK) -->
+  <div id="confirmModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeConfirmModal()">
+    <div class="modal">
+      <h3 id="confirmModalTitle">Konfirmasi Harga Pasti</h3>
+      <div id="confirmSummary" class="confirm-summary"></div>
+
+      <div class="stepper-box">
+        <div class="stepper-label">
+          <span>Harga Daging Aktual</span>
+          <span id="confirmEstHint"></span>
+        </div>
+        <div id="confirmSubtotalVal" class="stepper-value">Rp0</div>
+        <div class="stepper-row">
+          <button type="button" class="step-btn minus" onclick="adjustConfirmPrice('subtotal', -10000)">-10rb</button>
+          <button type="button" class="step-btn minus" onclick="adjustConfirmPrice('subtotal', -5000)">-5rb</button>
+          <button type="button" class="step-btn minus" onclick="adjustConfirmPrice('subtotal', -1000)">-1rb</button>
+          <button type="button" class="step-btn plus" onclick="adjustConfirmPrice('subtotal', 1000)">+1rb</button>
+          <button type="button" class="step-btn plus" onclick="adjustConfirmPrice('subtotal', 5000)">+5rb</button>
+          <button type="button" class="step-btn plus" onclick="adjustConfirmPrice('subtotal', 10000)">+10rb</button>
+        </div>
+        <div class="stepper-row cols-3">
+          <button type="button" class="step-btn quick" onclick="adjustConfirmPrice('subtotal', 50000)">+50rb</button>
+          <button type="button" class="step-btn quick" onclick="adjustConfirmPrice('subtotal', 100000)">+100rb</button>
+          <button type="button" class="step-btn reset" onclick="resetConfirmSubtotal()">Reset</button>
+        </div>
+      </div>
+
+      <div id="confirmShippingBox" class="stepper-box hidden">
+        <div class="stepper-label">
+          <span>Ongkir (Khusus Diantar)</span>
+          <span id="confirmAddrHint" style="font-weight:500;"></span>
+        </div>
+        <div id="confirmShippingVal" class="stepper-value">Rp0</div>
+        <div class="stepper-row cols-4">
+          <button type="button" class="step-btn minus" onclick="adjustConfirmPrice('shipping', -5000)">-5rb</button>
+          <button type="button" class="step-btn minus" onclick="adjustConfirmPrice('shipping', -1000)">-1rb</button>
+          <button type="button" class="step-btn plus" onclick="adjustConfirmPrice('shipping', 1000)">+1rb</button>
+          <button type="button" class="step-btn plus" onclick="adjustConfirmPrice('shipping', 5000)">+5rb</button>
+        </div>
+      </div>
+
+      <div class="confirm-total-row">
+        <span>Total Tagihan ke Pelanggan</span>
+        <strong id="confirmTotalVal">Rp0</strong>
+      </div>
+
+      <div style="font-size:11.5px;color:#655b54;margin-bottom:12px;">
+        Menekan tombol di bawah otomatis mengirim rincian tagihan &amp; rekening transfer ke WA pelanggan.
+      </div>
+
+      <div class="head-actions" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-outline" onclick="closeConfirmModal()">Batal</button>
+        <button id="confirmSubmitBtn" type="button" class="btn btn-primary" onclick="submitConfirmOrder()">Konfirmasi &amp; Kirim Tagihan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL STATUS TOKO (BUKA / LIBUR SEMENTARA) -->
+  <div id="storeStatusModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeStoreStatusModal()">
+    <div class="modal">
+      <h3>Status Operasional Toko</h3>
+      <div class="field">
+        <div class="quota-seg" style="max-width:100%;">
+          <button type="button" id="stOpenBtn" class="quota-seg-btn active" onclick="setStoreModalMode(false)">🟢 Toko Buka</button>
+          <button type="button" id="stClosedBtn" class="quota-seg-btn" onclick="setStoreModalMode(true)">🔴 Libur / Tutup</button>
+        </div>
+      </div>
+
+      <div id="storeClosedFields" class="hidden">
+        <div class="field">
+          <label for="storeReasonInput">Keterangan / Alasan (Opsional)</label>
+          <input id="storeReasonInput" type="text" placeholder="mis. Libur Lebaran, Stok hari ini habis, Istirahat" oninput="updateStoreStatusPreview()" />
+        </div>
+        <div class="field">
+          <label for="storeReopenInput">Buka / Open Order Lagi Tanggal (Opsional)</label>
+          <input id="storeReopenInput" type="date" oninput="updateStoreStatusPreview()" />
+        </div>
+        <div class="field">
+          <label class="toggle-active" style="font-size:13px;color:var(--ink);">
+            <input id="storeAllowPoInput" type="checkbox" checked onchange="updateStoreStatusPreview()" />
+            <span>Tetap terima titip PO untuk tanggal buka lagi</span>
+          </label>
+        </div>
+        <div class="wa-preview" style="margin-top:4px;margin-bottom:12px;">
+          <div style="font-size:10.5px;font-weight:700;color:#54656f;margin-bottom:5px;">PRATINJAU INFO DI WHATSAPP</div>
+          <div id="storeStatusPreview" class="wa-bubble" style="max-width:100%;"></div>
+        </div>
+      </div>
+
+      <div class="head-actions" style="justify-content:flex-end;margin-top:8px;">
+        <button type="button" class="btn btn-outline" onclick="closeStoreStatusModal()">Batal</button>
+        <button type="button" class="btn btn-primary" onclick="saveStoreStatus()">Simpan Status</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PRATINJAU TAGIHAN WA (SAAT WA BELUM TERHUBUNG) -->
+  <div id="billPreviewModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeBillPreviewModal()">
+    <div class="modal">
+      <h3 id="billPreviewTitle">Tagihan Siap Dikirim</h3>
+      <div class="alert alert-warn" style="margin-bottom:10px;">
+        Status order sudah disimpan &amp; pesan tampil di <b>Simulator Chat</b>. Karena WAHA/nomor WA belum terhubung, Anda juga bisa salin teks di bawah untuk kirim manual.
+      </div>
+      <div class="wa-preview" style="margin-top:0;margin-bottom:14px;">
+        <div id="billPreviewText" class="wa-bubble" style="max-width:100%;"></div>
+      </div>
+      <div class="head-actions" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-outline" onclick="closeBillPreviewModal()">Tutup</button>
+        <button type="button" class="btn btn-primary" onclick="copyBillPreview()">Salin Pesan WA</button>
+      </div>
+    </div>
   </div>
 
   <!-- MODAL TAMBAH PRODUK -->
@@ -814,11 +1486,34 @@
     const state = {
       products: [],
       orders: [],
+      historyOrders: [],
+      sales: null,
       tickets: [],
       promo: null,
+      promos: [],
+      editingPromoId: null,
+      editingPromoQuota: null,
+      editingPromoScope: "all",
+      newPromoQuota: null,
+      newPromoScope: "all",
+      storeStatus: { is_closed: false, reason: "", reopen_date: "", reopen_date_label: "", allow_po: true },
+      modalStoreClosed: false,
       scope: "active",
+      historyFilter: "all",
       dirtyCodes: new Set(),
       activeTab: "catalog",
+      lastSeenOrderId: null,
+      pollTimer: null,
+      ringTimer: null,
+      audioCtx: null,
+      soundEnabled: false,
+      confirmDraft: null,
+    };
+
+    const PAYMENT_LABEL = {
+      unpaid: "Belum Bayar",
+      paid: "Lunas",
+      cod: "COD",
     };
 
     const STATUS_LABEL = {
@@ -879,6 +1574,7 @@
     }
 
     function showLogin(alertMsg = "", alertType = "alert-warn") {
+      stopAlertPolling();
       document.getElementById("appView").classList.add("hidden");
       document.getElementById("loginView").classList.remove("hidden");
       const box = document.getElementById("loginAlert");
@@ -890,9 +1586,44 @@
       }
     }
 
+    const VALID_TABS = ["catalog", "orders", "promo", "sales"];
+    const TAB_STORAGE_KEY = "he_bungsu_admin_tab";
+    const SOUND_STORAGE_KEY = "he_bungsu_sound_enabled";
+
+    function loadSavedSoundPref() {
+      try {
+        return localStorage.getItem(SOUND_STORAGE_KEY) === "1";
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function updateAlertToggleUI() {
+      const btn = document.getElementById("alertToggleBtn");
+      if (!btn) return;
+      btn.textContent = state.soundEnabled ? "🔔" : "🔕";
+      btn.title = state.soundEnabled
+        ? "Suara notifikasi order AKTIF (klik untuk matikan)"
+        : "Suara notifikasi order MATI (klik untuk aktifkan)";
+    }
+
+    function getSavedTab() {
+      const hashTab = (window.location.hash || "").replace(/^#/, "").trim();
+      if (VALID_TABS.includes(hashTab)) return hashTab;
+      try {
+        const saved = localStorage.getItem(TAB_STORAGE_KEY);
+        if (VALID_TABS.includes(saved)) return saved;
+      } catch (_) {}
+      return "catalog";
+    }
+
     function showApp() {
       document.getElementById("loginView").classList.add("hidden");
       document.getElementById("appView").classList.remove("hidden");
+      state.soundEnabled = loadSavedSoundPref();
+      updateAlertToggleUI();
+      switchTab(getSavedTab(), false);
+      startAlertPolling();
     }
 
     async function init() {
@@ -946,14 +1677,23 @@
       showLogin();
     }
 
-    function switchTab(tab) {
-      state.activeTab = tab;
-      ["catalog", "orders", "promo"].forEach((t) => {
-        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+    function switchTab(tab, persist = true) {
+      const safeTab = VALID_TABS.includes(tab) ? tab : "catalog";
+      state.activeTab = safeTab;
+      VALID_TABS.forEach((t) => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== safeTab);
       });
       document.querySelectorAll("[data-tab]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.tab === tab);
+        btn.classList.toggle("active", btn.dataset.tab === safeTab);
       });
+      if (persist) {
+        try {
+          localStorage.setItem(TAB_STORAGE_KEY, safeTab);
+        } catch (_) {}
+        if (window.location.hash !== "#" + safeTab) {
+          history.replaceState(null, "", "#" + safeTab);
+        }
+      }
       updateSaveBar();
     }
 
@@ -962,10 +1702,29 @@
         const data = await api(`/admin/api/overview?scope=${encodeURIComponent(state.scope)}`);
         state.products = data.products.map((p) => ({ ...p }));
         state.orders = data.orders;
+        state.historyOrders = data.history_orders || [];
+        state.sales = data.sales || null;
         state.tickets = data.standalone_tickets;
         state.promo = data.promo;
+        state.promos = data.promos || (data.promo ? [data.promo] : []);
+        state.storeStatus = data.store_status || { is_closed: false, reason: "", reopen_date: "", reopen_date_label: "", allow_po: true };
         state.dirtyCodes.clear();
         updateSaveBar();
+
+        const historyList = data.history_orders || [];
+        const newestOrder = historyList.reduce(
+          (best, o) => (!best || Number(o.id || 0) > Number(best.id || 0) ? o : best),
+          null
+        );
+        const maxId = newestOrder ? Number(newestOrder.id || 0) : 0;
+        if (state.lastSeenOrderId === null) {
+          state.lastSeenOrderId = maxId;
+        } else if (maxId > state.lastSeenOrderId) {
+          state.lastSeenOrderId = maxId;
+          if (newestOrder && newestOrder.status === "waiting_confirmation") {
+            showNewOrderBanner(newestOrder);
+          }
+        }
 
         document.getElementById("lastUpdateText").textContent =
           "Update katalog: " + (data.last_catalog_update || "-");
@@ -973,14 +1732,20 @@
         document.getElementById("statActive").textContent =
           data.summary.active_orders + data.summary.active_tickets;
         document.getElementById("statLow").textContent = data.summary.low_or_out_products;
-        document.getElementById("statPromo").textContent = data.summary.has_promo ? "Aktif" : "Kosong";
+        const promoCount = data.summary.active_promos_count ?? state.promos.length;
+        document.getElementById("statPromo").textContent = promoCount > 0 ? `${promoCount} Aktif` : "Kosong";
+        document.getElementById("cntPromos").textContent = promoCount;
         document.getElementById("cntProducts").textContent = data.summary.total_products;
         document.getElementById("cntOrders").textContent =
           data.summary.active_orders + data.summary.active_tickets;
+        document.getElementById("cntCompleted").textContent =
+          state.sales ? state.sales.total_completed_count : 0;
 
         renderProducts();
         renderOrders();
         renderPromo();
+        renderSales();
+        renderStoreStatusBar();
         if (notify) showToast("Data diperbarui");
       } catch (e) {
         showToast(e.message, "err");
@@ -1126,6 +1891,7 @@
 
       oWrap.innerHTML = state.orders.map((o) => {
         const isClosed = o.status === "completed" || o.status === "cancelled";
+        const isConfirmed = o.status === "confirmed";
         const isPaused = o.ticket_status === "waiting_admin" || o.ticket_status === "in_progress";
         const addr = o.delivery_address ? ` — ${esc(o.delivery_address)}` : "";
         const sched = o.schedule_type === "tomorrow" ? "Besok (PO)" : "Hari ini";
@@ -1135,6 +1901,14 @@
           : (isPaused
             ? '<span class="bot-pill paused">Bot Pause</span>'
             : '<span class="bot-pill on">Bot Aktif</span>');
+        const payKey = o.payment_status || "unpaid";
+        const payPill = o.status === "cancelled"
+          ? ""
+          : `<span class="pay-pill pay-${esc(payKey)}">${PAYMENT_LABEL[payKey] || payKey}</span>`;
+        const hasFinal = o.final_total !== null && o.final_total !== undefined;
+        const priceLine = hasFinal
+          ? `<div><b>Total pasti:</b> <span><strong>${rupiah(o.final_total)}</strong>${o.shipping_fee > 0 ? ` <small style="color:#655b54;">(daging ${rupiah(o.final_subtotal)} + ongkir ${rupiah(o.shipping_fee)})</small>` : ""}</span></div>`
+          : `<div><b>Estimasi awal:</b> <span>${rupiah(o.estimated_total)}</span></div>`;
         return `
           <div class="order-card">
             <div class="order-top">
@@ -1143,27 +1917,295 @@
                 <strong>${esc(o.display_name || "Pelanggan")}</strong>
                 <span class="buyer-tag">(${o.buyer_type === "b2b" ? "Usaha" : "Eceran"})</span>
                 ${botPill}
+                ${payPill}
               </div>
               <span class="st-badge st-${esc(o.status)}">${ORDER_STATUS_LABEL[o.status] || o.status}</span>
             </div>
             <div class="order-meta">
+              <div><b>Waktu masuk:</b> <span>${esc(o.created_at_label || "-")}</span></div>
               <div><b>WA:</b> <span>${esc(o.phone_number)}</span></div>
               <div><b>Pesanan:</b> <span>${esc(o.items_text)}</span></div>
               <div><b>Potong/Giling:</b> <span>${esc(o.cut_notes || "-")}</span></div>
               <div><b>Serah terima:</b> <span>${FULFILLMENT_LABEL[o.fulfillment_method] || o.fulfillment_method}${addr}</span></div>
               <div><b>Jadwal:</b> <span>${sched}${schedNote}</span></div>
-              <div><b>Estimasi awal:</b> <span>${rupiah(o.estimated_total)}</span></div>
+              ${priceLine}
+              ${isClosed && o.closed_at_label && o.closed_at_label !== "-" ? `<div><b>Ditutup:</b> <span>${esc(o.closed_at_label)}</span></div>` : ""}
             </div>
             ${isClosed ? "" : `
               <div class="order-actions">
-                ${o.status === "waiting_confirmation" ? `<button class="btn btn-soft btn-sm" onclick="updateOrder('${esc(o.order_code)}', 'confirmed')">Konfirmasi</button>` : ""}
-                <button class="btn btn-green btn-sm" onclick="updateOrder('${esc(o.order_code)}', 'completed')">✓ Selesai</button>
+                ${o.status === "waiting_confirmation" ? `<button class="btn btn-primary btn-sm" onclick="openConfirmModal('${esc(o.order_code)}')">Konfirmasi &amp; Harga</button>` : ""}
+                ${isConfirmed ? `<button class="btn btn-green btn-sm" onclick="markOrderPaid('${esc(o.order_code)}', 'paid')">✓ Sudah Bayar</button>` : ""}
+                ${isConfirmed ? `<button class="btn btn-cod btn-sm" onclick="markOrderPaid('${esc(o.order_code)}', 'cod')">COD</button>` : ""}
                 <button class="btn btn-danger btn-sm" onclick="updateOrder('${esc(o.order_code)}', 'cancelled')">Batal</button>
               </div>
             `}
           </div>
         `;
       }).join("");
+    }
+
+    function openConfirmModal(orderCode) {
+      const order = state.orders.find((o) => o.order_code === orderCode);
+      if (!order) return;
+      const baseEst = Number(order.final_subtotal ?? order.estimated_total ?? 0);
+      const safeBase = Math.max(0, Math.round(baseEst / 1000) * 1000);
+      state.confirmDraft = {
+        order,
+        baseSubtotal: safeBase,
+        subtotal: safeBase,
+        shipping: Number(order.shipping_fee || 0),
+        isDelivery: order.fulfillment_method === "delivery",
+      };
+      document.getElementById("confirmModalTitle").textContent = `Konfirmasi ${order.order_code}`;
+      document.getElementById("confirmSummary").innerHTML =
+        `<strong>${esc(order.display_name || "Pelanggan")}</strong> (${esc(order.phone_number)})<br>` +
+        `Pesanan: ${esc(order.items_text)}` +
+        (order.cut_notes ? `<br>Potong/Giling: ${esc(order.cut_notes)}` : "");
+      document.getElementById("confirmEstHint").textContent =
+        order.estimated_total !== null && order.estimated_total !== undefined
+          ? `Est: ${rupiah(order.estimated_total)}`
+          : "Order promo/grosir";
+      const shipBox = document.getElementById("confirmShippingBox");
+      if (state.confirmDraft.isDelivery) {
+        shipBox.classList.remove("hidden");
+        document.getElementById("confirmAddrHint").textContent = order.delivery_address || "";
+      } else {
+        shipBox.classList.add("hidden");
+      }
+      renderConfirmAmounts();
+      document.getElementById("confirmModal").classList.remove("hidden");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirmModal").classList.add("hidden");
+      state.confirmDraft = null;
+    }
+
+    function adjustConfirmPrice(field, delta) {
+      if (!state.confirmDraft) return;
+      if (field === "subtotal") {
+        state.confirmDraft.subtotal = Math.max(0, state.confirmDraft.subtotal + delta);
+      } else if (field === "shipping") {
+        state.confirmDraft.shipping = Math.max(0, state.confirmDraft.shipping + delta);
+      }
+      renderConfirmAmounts();
+    }
+
+    function resetConfirmSubtotal() {
+      if (!state.confirmDraft) return;
+      state.confirmDraft.subtotal = state.confirmDraft.baseSubtotal;
+      renderConfirmAmounts();
+    }
+
+    function renderConfirmAmounts() {
+      const d = state.confirmDraft;
+      if (!d) return;
+      const ship = d.isDelivery ? d.shipping : 0;
+      document.getElementById("confirmSubtotalVal").textContent = rupiah(d.subtotal);
+      document.getElementById("confirmShippingVal").textContent = rupiah(ship);
+      document.getElementById("confirmTotalVal").textContent = rupiah(d.subtotal + ship);
+      document.getElementById("confirmSubmitBtn").disabled = d.subtotal <= 0;
+    }
+
+    async function submitConfirmOrder() {
+      const d = state.confirmDraft;
+      if (!d || d.subtotal <= 0) return;
+      const btn = document.getElementById("confirmSubmitBtn");
+      btn.disabled = true;
+      try {
+        const res = await api(`/admin/api/orders/${encodeURIComponent(d.order.order_code)}/confirm`, {
+          method: "POST",
+          body: JSON.stringify({
+            final_subtotal: d.subtotal,
+            shipping_fee: d.isDelivery ? d.shipping : 0,
+          }),
+        });
+        closeConfirmModal();
+        if (res.wa_sent) {
+          showToast(`Tagihan ${res.order.order_code} terkirim ke WA!`);
+        } else {
+          showToast(`Order ${res.order.order_code} dikonfirmasi (tersimpan di Simulator)`);
+          if (res.bill_message) {
+            openBillPreviewModal(res.order.order_code, res.bill_message);
+          }
+        }
+        await loadOverview(false);
+      } catch (e) {
+        showToast(e.message, "err");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function markOrderPaid(code, paymentStatus) {
+      const label = paymentStatus === "paid" ? "Sudah Bayar (Lunas)" : "COD";
+      if (!confirm(`Tandai pesanan ${code} sebagai ${label} & Selesai?`)) return;
+      try {
+        const res = await api(`/admin/api/orders/${encodeURIComponent(code)}/payment`, {
+          method: "POST",
+          body: JSON.stringify({ payment_status: paymentStatus }),
+        });
+        if (res.wa_sent) {
+          showToast(`${code} ditandai ${label} & selesai!`);
+        } else {
+          showToast(`${code} selesai (${paymentStatus === "paid" ? "Lunas" : "COD"}). WA belum aktif.`, "ok");
+        }
+        await loadOverview(false);
+      } catch (e) {
+        showToast(e.message, "err");
+      }
+    }
+
+    function ensureAudioUnlocked() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!state.audioCtx) {
+          state.audioCtx = new Ctx();
+        }
+        if (state.audioCtx.state === "suspended") {
+          state.audioCtx.resume().catch(() => {});
+        }
+        return state.audioCtx;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    document.addEventListener("pointerdown", () => {
+      if (state.soundEnabled) ensureAudioUnlocked();
+    }, { passive: true });
+
+    function playNewOrderBeep() {
+      if (!state.soundEnabled) return;
+      try {
+        if (navigator.vibrate) navigator.vibrate([220, 100, 220]);
+      } catch (_) {}
+      try {
+        const ctx = ensureAudioUnlocked();
+        if (!ctx) return;
+        const freqs = [880, 1175, 1397];
+        freqs.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.value = freq;
+          const start = ctx.currentTime + idx * 0.13;
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(0.28, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.22);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.24);
+        });
+      } catch (_) {}
+    }
+
+    function stopRingLoop() {
+      if (state.ringTimer) {
+        clearInterval(state.ringTimer);
+        state.ringTimer = null;
+      }
+    }
+
+    function startRingLoop() {
+      stopRingLoop();
+      if (!state.soundEnabled) return;
+      // Ulangi bunyi tiap 8 detik selama banner order baru belum ditekan Lihat Order / ×
+      state.ringTimer = setInterval(() => {
+        const banner = document.getElementById("newOrderBanner");
+        if (!state.soundEnabled || !banner || banner.classList.contains("hidden")) {
+          stopRingLoop();
+          return;
+        }
+        playNewOrderBeep();
+      }, 8000);
+    }
+
+    function toggleSoundAlerts() {
+      state.soundEnabled = !state.soundEnabled;
+      try {
+        localStorage.setItem(SOUND_STORAGE_KEY, state.soundEnabled ? "1" : "0");
+      } catch (_) {}
+      updateAlertToggleUI();
+      if (state.soundEnabled) {
+        ensureAudioUnlocked();
+        playNewOrderBeep();
+        if ("Notification" in window && Notification.permission === "default") {
+          Notification.requestPermission().catch(() => {});
+        }
+        showToast("Suara notifikasi order AKTIF & tersimpan");
+      } else {
+        stopRingLoop();
+        showToast("Suara notifikasi dimatikan");
+      }
+    }
+
+    function showNewOrderBanner(latest) {
+      const box = document.getElementById("newOrderBanner");
+      const title = document.getElementById("newOrderBannerTitle");
+      const sub = document.getElementById("newOrderBannerSub");
+      title.textContent = `Order Baru Masuk: ${latest.order_code}!`;
+      sub.textContent = `${latest.display_name || "Pelanggan"} — ${latest.items_text || ""}`;
+      box.classList.remove("hidden");
+      playNewOrderBeep();
+      startRingLoop();
+      if (state.soundEnabled && "Notification" in window && Notification.permission === "granted") {
+        try {
+          new Notification(`Order Baru ${latest.order_code}`, {
+            body: `${latest.display_name || "Pelanggan"}: ${latest.items_text || ""}`,
+          });
+        } catch (_) {}
+      }
+    }
+
+    function dismissOrderBanner() {
+      stopRingLoop();
+      document.getElementById("newOrderBanner").classList.add("hidden");
+    }
+
+    function openOrdersFromBanner() {
+      dismissOrderBanner();
+      switchTab("orders");
+      setOrderScope("active");
+    }
+
+    async function checkOrderAlertsOnce() {
+      if (document.getElementById("appView").classList.contains("hidden")) return;
+      try {
+        const alerts = await api("/admin/api/alerts");
+        const latestId = Number(alerts.latest_order_id || 0);
+        document.getElementById("statWaiting").textContent = alerts.waiting_orders;
+        document.getElementById("statActive").textContent =
+          alerts.active_orders + alerts.active_tickets;
+        document.getElementById("cntOrders").textContent =
+          alerts.active_orders + alerts.active_tickets;
+        if (state.lastSeenOrderId !== null && latestId > state.lastSeenOrderId && alerts.latest_order) {
+          state.lastSeenOrderId = latestId;
+          showNewOrderBanner(alerts.latest_order);
+          await loadOverview(false);
+        } else if (state.lastSeenOrderId === null) {
+          state.lastSeenOrderId = latestId;
+        }
+      } catch (_) {}
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") checkOrderAlertsOnce();
+    });
+
+    function startAlertPolling() {
+      stopAlertPolling();
+      state.pollTimer = setInterval(checkOrderAlertsOnce, 5000);
+    }
+
+    function stopAlertPolling() {
+      if (state.pollTimer) {
+        clearInterval(state.pollTimer);
+        state.pollTimer = null;
+      }
+      stopRingLoop();
     }
 
     async function updateOrder(code, status) {
@@ -1189,41 +2231,300 @@
       }
     }
 
+    const SCOPE_BADGE_LABEL = {
+      pickup: "Khusus Ambil",
+      delivery: "Khusus Ojol",
+    };
+
+    const SCOPE_WA_TEXT = {
+      pickup: "khusus ambil di toko",
+      delivery: "khusus diantar/ojol",
+    };
+
+    function formatScopeBadge(p) {
+      const sc = p.fulfillment_scope || "all";
+      if (!SCOPE_BADGE_LABEL[sc]) return "";
+      return `<span class="scope-badge scope-${esc(sc)}">${SCOPE_BADGE_LABEL[sc]}</span>`;
+    }
+
+    function setNewPromoScope(scope) {
+      state.newPromoScope = scope;
+      renderNewPromoScope();
+      updatePromoPreview();
+    }
+
+    function renderNewPromoScope() {
+      const sc = state.newPromoScope || "all";
+      const map = { all: "newScopeAll", pickup: "newScopePickup", delivery: "newScopeDelivery" };
+      Object.entries(map).forEach(([k, id]) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("active", k === sc);
+      });
+    }
+
+    function setEditPromoScope(scope) {
+      state.editingPromoScope = scope;
+      const map = { all: "editScopeAll", pickup: "editScopePickup", delivery: "editScopeDelivery" };
+      Object.entries(map).forEach(([k, id]) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("active", k === scope);
+      });
+    }
+
+    function formatQuotaBadge(p) {
+      const mx = p.max_orders;
+      const used = Number(p.used_orders || 0);
+      if (mx === null || mx === undefined) {
+        return `<span class="quota-badge quota-unlim">Tanpa batas${used > 0 ? ` • ${used} dipesan` : ""}</span>`;
+      }
+      const rem = Math.max(0, Number(mx) - used);
+      if (rem <= 0) {
+        return `<span class="quota-badge quota-full">Kuota Habis (${used}/${mx})</span>`;
+      }
+      const cls = rem <= 2 ? "quota-low" : "quota-ok";
+      return `<span class="quota-badge ${cls}">Sisa ${rem}/${mx} order</span>`;
+    }
+
+    function setNewPromoMode(mode) {
+      state.newPromoQuota = mode === "limited" ? (state.newPromoQuota || 5) : null;
+      renderNewPromoQuota();
+      renderNewPromoScope();
+      updatePromoPreview();
+    }
+
+    function adjustNewPromoQuota(delta) {
+      const cur = state.newPromoQuota || 5;
+      state.newPromoQuota = Math.max(1, cur + delta);
+      renderNewPromoQuota();
+      renderNewPromoScope();
+      updatePromoPreview();
+    }
+
+    function renderNewPromoQuota() {
+      const isLimited = state.newPromoQuota !== null;
+      const unlimBtn = document.getElementById("newPromoUnlimBtn");
+      const limitBtn = document.getElementById("newPromoLimitBtn");
+      const wrap = document.getElementById("newPromoStepperWrap");
+      const valEl = document.getElementById("newPromoQuotaVal");
+      if (!unlimBtn || !limitBtn || !wrap || !valEl) return;
+      unlimBtn.classList.toggle("active", !isLimited);
+      limitBtn.classList.toggle("active", isLimited);
+      wrap.classList.toggle("hidden", !isLimited);
+      if (isLimited) valEl.textContent = `${state.newPromoQuota} order`;
+    }
+
+    function setEditPromoMode(mode) {
+      state.editingPromoQuota = mode === "limited" ? (state.editingPromoQuota || 5) : null;
+      renderEditPromoQuota();
+    }
+
+    function adjustEditPromoQuota(delta) {
+      const cur = state.editingPromoQuota || 5;
+      state.editingPromoQuota = Math.max(1, cur + delta);
+      renderEditPromoQuota();
+    }
+
+    function renderEditPromoQuota() {
+      const isLimited = state.editingPromoQuota !== null;
+      const unlimBtn = document.getElementById("editPromoUnlimBtn");
+      const limitBtn = document.getElementById("editPromoLimitBtn");
+      const wrap = document.getElementById("editPromoStepperWrap");
+      const valEl = document.getElementById("editPromoQuotaVal");
+      if (unlimBtn) unlimBtn.classList.toggle("active", !isLimited);
+      if (limitBtn) limitBtn.classList.toggle("active", isLimited);
+      if (wrap) wrap.classList.toggle("hidden", !isLimited);
+      if (valEl && isLimited) valEl.textContent = `${state.editingPromoQuota} order`;
+    }
+
     function renderPromo() {
-      const input = document.getElementById("promoInput");
+      const list = document.getElementById("promoList");
       const label = document.getElementById("promoUpdatedLabel");
       const clearBtn = document.getElementById("btnClearPromo");
-      if (state.promo) {
-        input.value = state.promo.content;
-        label.textContent = "Update terakhir: " + (state.promo.updated_at_label || "-");
-        clearBtn.disabled = false;
+      const promos = state.promos || [];
+      renderNewPromoQuota();
+      renderNewPromoScope();
+
+      if (promos.length > 0) {
+        const availCount = promos.filter((p) => !p.is_sold_out).length;
+        const latestLabel = promos[promos.length - 1].updated_at_label || "-";
+        label.textContent = `${availCount} tersedia dari ${promos.length} promo aktif • Update: ${latestLabel}`;
+        clearBtn.classList.toggle("hidden", promos.length < 2);
+        list.innerHTML = promos.map((p, idx) => {
+          const isEditing = state.editingPromoId === p.id;
+          const used = Number(p.used_orders || 0);
+          if (isEditing) {
+            const isLim = state.editingPromoQuota !== null;
+            const qVal = isLim ? `${state.editingPromoQuota} order` : "5 order";
+            return `
+              <div class="promo-card">
+                <div class="promo-card-head">
+                  <span class="promo-num">Edit Promo #${idx + 1}</span>
+                  ${formatQuotaBadge(p)}
+                </div>
+                <textarea id="editPromo-${p.id}" style="min-height:80px;margin-bottom:10px;">${esc(p.content)}</textarea>
+                <div class="field" style="margin-bottom:10px;">
+                  <label>Batas Kuota Pemesanan</label>
+                  <div class="quota-seg">
+                    <button type="button" id="editPromoUnlimBtn" class="quota-seg-btn ${!isLim ? "active" : ""}" onclick="setEditPromoMode('unlimited')">Tanpa batas</button>
+                    <button type="button" id="editPromoLimitBtn" class="quota-seg-btn ${isLim ? "active" : ""}" onclick="setEditPromoMode('limited')">Batasi kuota</button>
+                  </div>
+                  <div id="editPromoStepperWrap" class="quota-stepper-wrap ${!isLim ? "hidden" : ""}">
+                    <div class="quota-stepper">
+                      <button type="button" class="quota-btn minus" onclick="adjustEditPromoQuota(-5)">-5</button>
+                      <button type="button" class="quota-btn minus" onclick="adjustEditPromoQuota(-1)">-1</button>
+                      <span id="editPromoQuotaVal" class="quota-pill-val">${qVal}</span>
+                      <button type="button" class="quota-btn plus" onclick="adjustEditPromoQuota(1)">+1</button>
+                      <button type="button" class="quota-btn plus" onclick="adjustEditPromoQuota(5)">+5</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="field" style="margin-bottom:10px;">
+                  <label>Berlaku Untuk</label>
+                  <div class="quota-seg cols-3">
+                    <button type="button" id="editScopeAll" class="quota-seg-btn ${state.editingPromoScope === "all" ? "active" : ""}" onclick="setEditPromoScope('all')">Semua</button>
+                    <button type="button" id="editScopePickup" class="quota-seg-btn ${state.editingPromoScope === "pickup" ? "active" : ""}" onclick="setEditPromoScope('pickup')">Ambil Toko</button>
+                    <button type="button" id="editScopeDelivery" class="quota-seg-btn ${state.editingPromoScope === "delivery" ? "active" : ""}" onclick="setEditPromoScope('delivery')">Diantar / Ojol</button>
+                  </div>
+                </div>
+                <div class="promo-actions">
+                  <button type="button" class="btn btn-primary btn-sm" onclick="saveEditedPromo(${p.id}, false)">Simpan</button>
+                  ${used > 0 ? `<button type="button" class="btn btn-soft btn-sm" onclick="saveEditedPromo(${p.id}, true)">Reset Terpakai (${used}→0)</button>` : ""}
+                  <button type="button" class="btn btn-outline btn-sm" onclick="cancelEditPromo()">Batal</button>
+                </div>
+              </div>
+            `;
+          }
+          return `
+            <div class="promo-card">
+              <div class="promo-card-head">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span class="promo-num">Promo #${idx + 1}</span>
+                  ${formatScopeBadge(p)}
+                  ${formatQuotaBadge(p)}
+                </div>
+                <span class="hist-date">${esc(p.updated_at_label || "-")}</span>
+              </div>
+              <div class="promo-body">${esc(p.content)}</div>
+              <div class="promo-actions">
+                <button type="button" class="btn btn-soft btn-sm" onclick="startEditPromo(${p.id})">Edit / Kuota</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteOnePromo(${p.id})">Matikan</button>
+              </div>
+            </div>
+          `;
+        }).join("");
       } else {
-        input.value = "";
-        label.textContent = "Saat ini belum ada promo aktif.";
-        clearBtn.disabled = true;
+        label.textContent = "Belum ada promo aktif. Tambahkan promo pertama di bawah.";
+        clearBtn.classList.add("hidden");
+        list.innerHTML = '<div class="empty" style="padding:18px 12px;border:1px solid var(--line);border-radius:12px;">Belum ada promo aktif saat ini.</div>';
       }
       updatePromoPreview();
     }
 
-    function updatePromoPreview() {
-      const val = document.getElementById("promoInput").value.trim();
-      const box = document.getElementById("promoPreview");
-      if (!val) {
-        box.textContent = "Saat ini belum ada promo khusus hari ini. Anda tetap bisa cek harga terbaru (ketik 1) atau tanya harga grosir/usaha ke admin (ketik 3).";
-      } else {
-        box.textContent = `PROMO HARI INI 🎉\n${val}\n\nMau sekalian pesan? Ketik 2 ya!`;
+    function startEditPromo(id) {
+      const p = (state.promos || []).find((x) => x.id === id);
+      state.editingPromoId = id;
+      state.editingPromoQuota = p && p.max_orders !== null && p.max_orders !== undefined ? Number(p.max_orders) : null;
+      state.editingPromoScope = (p && p.fulfillment_scope) || "all";
+      renderPromo();
+    }
+
+    function cancelEditPromo() {
+      state.editingPromoId = null;
+      state.editingPromoQuota = null;
+      state.editingPromoScope = "all";
+      renderPromo();
+    }
+
+    async function saveEditedPromo(id, resetUsed = false) {
+      const el = document.getElementById(`editPromo-${id}`);
+      const content = (el?.value || "").trim();
+      if (!content) {
+        showToast("Isi promo tidak boleh kosong", "err");
+        return;
+      }
+      try {
+        await api(`/admin/api/promos/${id}`, {
+          method: "PUT",
+          body: JSON.stringify({
+            content,
+            max_orders: state.editingPromoQuota,
+            fulfillment_scope: state.editingPromoScope || "all",
+            reset_used: resetUsed,
+          }),
+        });
+        state.editingPromoId = null;
+        state.editingPromoQuota = null;
+        state.editingPromoScope = "all";
+        showToast(resetUsed ? "Promo diperbarui & kuota direset" : "Promo diperbarui");
+        await loadOverview(false);
+      } catch (e) {
+        showToast(e.message, "err");
       }
     }
 
-    async function savePromo() {
-      const content = document.getElementById("promoInput").value.trim();
+    function updatePromoPreview() {
+      const draft = (document.getElementById("promoInput")?.value || "").trim();
+      const box = document.getElementById("promoPreview");
+      const items = (state.promos || [])
+        .filter((p) => !p.is_sold_out)
+        .map((p) => {
+          const tags = [];
+          if (SCOPE_WA_TEXT[p.fulfillment_scope]) tags.push(SCOPE_WA_TEXT[p.fulfillment_scope]);
+          if (p.max_orders !== null && p.max_orders !== undefined) {
+            const rem = Math.max(0, Number(p.max_orders) - Number(p.used_orders || 0));
+            tags.push(`sisa ${rem} slot`);
+          }
+          return tags.length ? `${p.content} (${tags.join(", ")})` : p.content;
+        });
+      if (draft) {
+        const dtags = [];
+        if (SCOPE_WA_TEXT[state.newPromoScope]) dtags.push(SCOPE_WA_TEXT[state.newPromoScope]);
+        if (state.newPromoQuota) dtags.push(`sisa ${state.newPromoQuota} slot`);
+        items.push(dtags.length ? `${draft} (${dtags.join(", ")})` : draft);
+      }
+
+      if (!items.length) {
+        box.textContent = "Saat ini belum ada promo khusus hari ini. Anda tetap bisa cek harga terbaru (ketik 1) atau tanya harga grosir/usaha ke admin (ketik 3).";
+      } else if (items.length === 1) {
+        box.textContent = `PROMO HARI INI 🎉\n${items[0]}\n\nKetik Ambil promo (atau 1) untuk langsung pesan, atau MENU untuk kembali.`;
+      } else {
+        const lines = items.map((t, i) => `${i + 1}. ${t}`).join("\n");
+        box.textContent = `PROMO HARI INI 🎉\n${lines}\n\nBalas angka promo (1–${items.length}) untuk langsung pesan, atau ketik KEMBALI / MENU.`;
+      }
+    }
+
+    async function addNewPromo() {
+      const input = document.getElementById("promoInput");
+      const content = input.value.trim();
       if (!content) {
         showToast("Isi teks promo dulu ya", "err");
         return;
       }
       try {
-        await api("/admin/api/promo", { method: "POST", body: JSON.stringify({ content }) });
-        showToast("Promo aktif diperbarui");
+        await api("/admin/api/promos", {
+          method: "POST",
+          body: JSON.stringify({
+            content,
+            max_orders: state.newPromoQuota,
+            fulfillment_scope: state.newPromoScope || "all",
+          }),
+        });
+        input.value = "";
+        state.newPromoQuota = null;
+        state.newPromoScope = "all";
+        showToast("Promo baru ditambahkan & aktif");
+        await loadOverview(false);
+      } catch (e) {
+        showToast(e.message, "err");
+      }
+    }
+
+    async function deleteOnePromo(id) {
+      if (!confirm("Matikan promo ini?")) return;
+      try {
+        await api(`/admin/api/promos/${id}`, { method: "DELETE" });
+        if (state.editingPromoId === id) state.editingPromoId = null;
+        showToast("Promo dimatikan");
         await loadOverview(false);
       } catch (e) {
         showToast(e.message, "err");
@@ -1231,12 +2532,252 @@
     }
 
     async function clearPromo() {
+      if (!confirm("Matikan SEMUA promo aktif?")) return;
       try {
         await api("/admin/api/promo", { method: "DELETE" });
-        showToast("Promo dimatikan");
+        state.editingPromoId = null;
+        showToast("Semua promo dimatikan");
         await loadOverview(false);
       } catch (e) {
         showToast(e.message, "err");
+      }
+    }
+
+    function shortRp(val) {
+      const n = Number(val || 0);
+      if (n <= 0) return "0";
+      if (n >= 1000000) return (n / 1000000).toFixed(n >= 10000000 ? 0 : 1).replace(".", ",") + "jt";
+      if (n >= 1000) return Math.round(n / 1000) + "rb";
+      return String(Math.round(n));
+    }
+
+    function setHistoryFilter(filter) {
+      state.historyFilter = filter;
+      document.querySelectorAll("[data-hscope]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.hscope === filter);
+      });
+      renderHistory();
+    }
+
+    function renderSales() {
+      const s = state.sales;
+      if (!s) return;
+
+      document.getElementById("salesTodayRev").textContent = rupiah(s.today_revenue_est);
+      document.getElementById("salesTodayCnt").textContent = `${s.today_completed_count} order selesai`;
+      document.getElementById("salesMonthRev").textContent = rupiah(s.month_revenue_est);
+      document.getElementById("salesMonthCnt").textContent = `${s.month_completed_count} order selesai`;
+      document.getElementById("salesTotalRev").textContent = rupiah(s.total_revenue_est);
+      document.getElementById("salesTotalCnt").textContent =
+        `${s.total_completed_count} selesai (${s.paid_count || 0} lunas • ${s.cod_count || 0} COD) • ${s.total_cancelled_count} batal`;
+
+      const noteBox = document.getElementById("unpricedNote");
+      if (s.unpriced_completed_count > 0) {
+        noteBox.textContent =
+          `Ada ${s.unpriced_completed_count} order selesai tanpa estimasi otomatis (mis. promo/grosir) sehingga nilainya belum ikut terhitung di total di bawah.`;
+        noteBox.classList.remove("hidden");
+      } else {
+        noteBox.classList.add("hidden");
+      }
+
+      const chart = document.getElementById("salesChart");
+      const daily = s.daily || [];
+      const maxRev = Math.max(1, ...daily.map((d) => Number(d.revenue_est || 0)));
+      chart.innerHTML = daily.map((d, i) => {
+        const rev = Number(d.revenue_est || 0);
+        const pct = rev > 0 ? Math.max(8, Math.round((rev / maxRev) * 100)) : 0;
+        const isToday = i === daily.length - 1;
+        return `
+          <div class="bar-col" title="${esc(d.label)}: ${rupiah(rev)} (${d.completed_count} selesai)">
+            <div class="bar-val">${rev > 0 ? shortRp(rev) : "-"}</div>
+            <div class="bar-track">
+              <div class="bar-fill ${isToday ? "today" : ""}" style="height:${pct}%"></div>
+            </div>
+            <div class="bar-lbl">${esc(d.label)}</div>
+          </div>
+        `;
+      }).join("");
+
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const q = (document.getElementById("historySearch")?.value || "").trim().toLowerCase();
+      const rows = state.historyOrders.filter((o) => {
+        if (state.historyFilter !== "all" && o.status !== state.historyFilter) return false;
+        if (!q) return true;
+        const hay = `${o.order_code} ${o.display_name || ""} ${o.phone_number || ""} ${o.items_text || ""}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      const tbody = document.getElementById("historyBody");
+      const cards = document.getElementById("historyCards");
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="empty">Belum ada riwayat order yang cocok.</td></tr>';
+        cards.innerHTML = '<div class="empty">Belum ada riwayat order yang cocok.</div>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map((o) => {
+        const hasFinal = o.final_total !== null && o.final_total !== undefined;
+        const val = hasFinal ? o.final_total : o.estimated_total;
+        const payKey = o.payment_status || "unpaid";
+        const payBadge = o.status === "cancelled"
+          ? ""
+          : `<span class="pay-pill pay-${esc(payKey)}" style="margin-left:4px;">${PAYMENT_LABEL[payKey] || payKey}</span>`;
+        return `
+        <tr>
+          <td class="hist-date">${esc(o.created_at_label || "-")}</td>
+          <td><span class="code-badge">${esc(o.order_code)}</span></td>
+          <td>
+            <strong>${esc(o.display_name || "Pelanggan")}</strong>
+            <span class="hist-sub">${esc(o.phone_number)} &bull; ${o.buyer_type === "b2b" ? "Usaha" : "Eceran"}</span>
+          </td>
+          <td>
+            ${esc(o.items_text)}
+            ${o.cut_notes ? `<span class="hist-sub">${esc(o.cut_notes)}</span>` : ""}
+          </td>
+          <td><span class="st-badge st-${esc(o.status)}">${ORDER_STATUS_LABEL[o.status] || o.status}</span>${payBadge}</td>
+          <td class="hist-num">${esc(rupiah(val))}<span class="price-tag-mini">${hasFinal ? "Pasti" : "Estimasi"}</span></td>
+        </tr>
+      `;
+      }).join("");
+
+      cards.innerHTML = rows.map((o) => {
+        const hasFinal = o.final_total !== null && o.final_total !== undefined;
+        const val = hasFinal ? o.final_total : o.estimated_total;
+        const payKey = o.payment_status || "unpaid";
+        const payBadge = o.status === "cancelled"
+          ? ""
+          : `<span class="pay-pill pay-${esc(payKey)}">${PAYMENT_LABEL[payKey] || payKey}</span>`;
+        return `
+        <div class="hist-card">
+          <div class="hist-card-top">
+            <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+              <span class="code-badge">${esc(o.order_code)}</span>
+              <span class="hist-date">${esc(o.created_at_label || "-")}</span>
+            </div>
+            <span class="st-badge st-${esc(o.status)}">${ORDER_STATUS_LABEL[o.status] || o.status}</span>
+          </div>
+          <div style="font-size:13px;">
+            <strong>${esc(o.display_name || "Pelanggan")}</strong>
+            <span class="buyer-tag">(${o.buyer_type === "b2b" ? "Usaha" : "Eceran"})</span>
+            ${payBadge}
+            <div class="hist-sub">${esc(o.phone_number)}</div>
+          </div>
+          <div style="font-size:12.8px;margin-top:6px;">${esc(o.items_text)}</div>
+          <div class="hist-card-foot">
+            <span class="hist-sub" style="margin:0;">${hasFinal ? "Total pasti" : "Estimasi awal"}</span>
+            <strong class="hist-num">${esc(rupiah(val))}</strong>
+          </div>
+        </div>
+      `;
+      }).join("");
+    }
+
+    function renderStoreStatusBar() {
+      const s = state.storeStatus || { is_closed: false };
+      const bar = document.getElementById("storeStatusBar");
+      const title = document.getElementById("storeStatusTitle");
+      const sub = document.getElementById("storeStatusSub");
+      if (!bar || !title || !sub) return;
+      if (s.is_closed) {
+        bar.classList.add("closed");
+        const reopen = s.reopen_date_label ? ` — Buka lagi ${s.reopen_date_label}` : "";
+        title.textContent = `🔴 Toko Libur / Tutup Sementara${reopen}`;
+        const parts = [];
+        if (s.reason) parts.push(s.reason);
+        parts.push(s.allow_po ? "PO tetap diterima" : "Order ditutup sementara");
+        sub.textContent = parts.join(" • ");
+      } else {
+        bar.classList.remove("closed");
+        title.textContent = "🟢 Toko Buka Normal";
+        sub.textContent = "Klik Atur jika ingin mengaktifkan mode libur / tutup sementara.";
+      }
+    }
+
+    function openStoreStatusModal() {
+      const s = state.storeStatus || { is_closed: false, reason: "", reopen_date: "", allow_po: true };
+      document.getElementById("storeReasonInput").value = s.reason || "";
+      document.getElementById("storeReopenInput").value = s.reopen_date || "";
+      document.getElementById("storeAllowPoInput").checked = s.allow_po !== false;
+      setStoreModalMode(Boolean(s.is_closed));
+      document.getElementById("storeStatusModal").classList.remove("hidden");
+    }
+
+    function closeStoreStatusModal() {
+      document.getElementById("storeStatusModal").classList.add("hidden");
+    }
+
+    function setStoreModalMode(closed) {
+      state.modalStoreClosed = Boolean(closed);
+      document.getElementById("stOpenBtn").classList.toggle("active", !state.modalStoreClosed);
+      document.getElementById("stClosedBtn").classList.toggle("active", state.modalStoreClosed);
+      document.getElementById("storeClosedFields").classList.toggle("hidden", !state.modalStoreClosed);
+      updateStoreStatusPreview();
+    }
+
+    function updateStoreStatusPreview() {
+      const box = document.getElementById("storeStatusPreview");
+      if (!box) return;
+      const reason = document.getElementById("storeReasonInput").value.trim();
+      const reopen = document.getElementById("storeReopenInput").value.trim();
+      const allowPo = document.getElementById("storeAllowPoInput").checked;
+      const lines = ["📢 INFO TOKO LIBUR / TUTUP SEMENTARA"];
+      if (reason) lines.push(`• Keterangan: ${reason}`);
+      lines.push(reopen ? `• Buka / Open Order lagi: ${reopen}` : "• Jadwal buka kembali akan diumumkan admin.");
+      lines.push(
+        allowPo
+          ? "• Anda tetap bisa cek katalog (1) atau titip PO (2) untuk diproses saat toko buka kembali. 🙏"
+          : "• Pemesanan sementara ditutup. Anda tetap bisa cek katalog (1), promo (6), atau info lokasi (4). 🙏"
+      );
+      box.textContent = lines.join("\n");
+    }
+
+    async function saveStoreStatus() {
+      const payload = {
+        is_closed: state.modalStoreClosed,
+        reason: document.getElementById("storeReasonInput").value.trim(),
+        reopen_date: document.getElementById("storeReopenInput").value.trim(),
+        allow_po: document.getElementById("storeAllowPoInput").checked,
+      };
+      try {
+        const res = await api("/admin/api/store-status", {
+          method: "POST",
+          body: JSON.stringify(payload),
+        });
+        state.storeStatus = res.store_status;
+        renderStoreStatusBar();
+        closeStoreStatusModal();
+        showToast(payload.is_closed ? "Mode Libur / Tutup diaktifkan" : "Toko dibuka kembali");
+      } catch (e) {
+        showToast(e.message, "err");
+      }
+    }
+
+    function exportSalesCsv() {
+      const scope = state.historyFilter || "all";
+      window.location.href = `/admin/api/sales/export.csv?scope=${encodeURIComponent(scope)}`;
+      showToast("Mengunduh file CSV...");
+    }
+
+    function openBillPreviewModal(orderCode, text) {
+      document.getElementById("billPreviewTitle").textContent = `Pesan Tagihan ${orderCode}`;
+      document.getElementById("billPreviewText").textContent = text;
+      document.getElementById("billPreviewModal").classList.remove("hidden");
+    }
+
+    function closeBillPreviewModal() {
+      document.getElementById("billPreviewModal").classList.add("hidden");
+    }
+
+    async function copyBillPreview() {
+      const txt = document.getElementById("billPreviewText").textContent || "";
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast("Pesan WA disalin!");
+      } catch (_) {
+        showToast("Gagal menyalin otomatis, silakan blok & salin manual.", "err");
       }
     }
 

@@ -74,7 +74,8 @@ class AIService:
             for p in self.product_service.list_products(active_only=True)
         ]
 
-        active_promo = self.promo_service.get_active_promo()
+        active_promos = self.promo_service.list_active_promos()
+        promo_summary = self.promo_service.format_promos_list(active_promos) if active_promos else None
         faq_results = self.knowledge_service.search_faq(user_message)[:2]
         compact_faq = [
             {"q": f.get("question", ""), "a": f.get("answer", "")}
@@ -89,7 +90,7 @@ class AIService:
             "potong": policy.get("cut_options", []),
             "bayar": [m.get("method", "") for m in company.get("payment_methods", [])],
             "produk": compact_products,
-            "promo": active_promo["content"] if active_promo else None,
+            "promo": promo_summary,
             "faq": compact_faq,
         }
 

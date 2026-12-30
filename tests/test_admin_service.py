@@ -41,6 +41,22 @@ def test_parse_all_he_bungsu_admin_commands():
 
     assert admin.parse_admin_command("CEK O-5")["ticket_code"] == "O-5"
     assert admin.parse_admin_command("SELESAI T-1")["ticket_code"] == "T-1"
+    # Perintah konfirmasi harga pasti & pembayaran
+    assert admin.parse_admin_command("KONFIRMASI O-5 195000") == {
+        "command": "KONFIRMASI",
+        "ticket_code": "O-5",
+        "raw_subtotal": "195000",
+        "raw_shipping": "0",
+    }
+    assert admin.parse_admin_command("KONFIRMASI O-5 195.000 15.000") == {
+        "command": "KONFIRMASI",
+        "ticket_code": "O-5",
+        "raw_subtotal": "195.000",
+        "raw_shipping": "15.000",
+    }
+    assert admin.parse_admin_command("LUNAS O-5") == {"command": "LUNAS", "ticket_code": "O-5"}
+    assert admin.parse_admin_command("SUDAH BAYAR O-5") == {"command": "LUNAS", "ticket_code": "O-5"}
+    assert admin.parse_admin_command("COD O-5") == {"command": "COD", "ticket_code": "O-5"}
     # Format lama tetap kompatibel
     assert admin.parse_admin_command("CEK ORD-A1B2C3")["ticket_code"] == "ORD-A1B2C3"
     assert admin.parse_admin_command("SELESAI TKT-000001")["ticket_code"] == "TKT-000001"
@@ -58,7 +74,7 @@ def test_admin_catalog_promo_and_order_commands(monkeypatch):
 
     orig_paha = product_svc.get_product_by_code("PAHA")
     orig_sengkel = product_svc.get_product_by_code("SENGKEL")
-    orig_promo = promo_svc.get_active_promo()
+    orig_promos = promo_svc.list_active_promos(include_sold_out=True)
 
     cust_phone = f"62888{uuid.uuid4().int % 10000000:07d}"
     customer = repository.create_customer(cust_phone, "Admin Flow Customer")
@@ -145,8 +161,8 @@ def test_admin_catalog_promo_and_order_commands(monkeypatch):
         conn = get_connection()
         try:
             conn.execute("DELETE FROM promos WHERE content = 'Test Promo Hebat'")
-            if orig_promo:
-                conn.execute("UPDATE promos SET is_active = 1 WHERE id = ?", (orig_promo["id"],))
+            for row in orig_promos:
+                conn.execute("UPDATE promos SET is_active = 1 WHERE id = ?", (row["id"],))
             conn.commit()
         finally:
             conn.close()

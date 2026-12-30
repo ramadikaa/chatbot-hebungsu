@@ -109,7 +109,6 @@ class IntentRouter:
             "pembayaran",
             "transfer",
             "rekening",
-            "qris",
             "cod",
             "ongkir",
             "bisa antar",
@@ -204,6 +203,17 @@ class IntentRouter:
         # 2. Menu angka 1–8.
         if normalized in self.MENU_MAPPING:
             return self._result(self.MENU_MAPPING[normalized], "menu", normalized)
+
+        # 2b. Pernyataan memilih bayar COD / tunai (bukan pertanyaan cara bayar).
+        if "?" not in normalized and not any(
+            q in normalized for q in ("bisa ", "apa ", "apakah ", "gimana", "bagaimana", "cara ")
+        ):
+            if re.search(
+                r"\b(cod|bayar\s+(?:di\s*tempat|ditempat|tunai|cash|pas\s+(?:di)?ambil|saat\s+(?:di)?terima))\b",
+                normalized,
+            ):
+                if normalized != "cod":
+                    return self._result("PAYMENT_COD_CHOICE", "rule", normalized)
 
         # 3. Prioritas intent bisnis (cek sapaan + pertanyaan di belakang, mis. "assalamualaikum, pagi pak")
         priority = [

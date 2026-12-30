@@ -284,6 +284,8 @@ class WebhookProcessor:
                     ticket_id = handover["ticket"]["id"]
                 outbound_sender_type = "system"
                 outbound_message_type = "notification"
+            elif result.get("admin_notification"):
+                await self.admin_service.notify_admins(result["admin_notification"])
 
             # 7. Tandai pesan masuk selesai diproses.
             self.message_service.update_message_status(inbound_message_id, "processed")

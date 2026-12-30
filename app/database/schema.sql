@@ -271,10 +271,16 @@ CREATE TABLE IF NOT EXISTS orders (
     schedule_type TEXT NOT NULL,
     schedule_note TEXT,
     estimated_total INTEGER,
+    final_subtotal INTEGER,
+    shipping_fee INTEGER NOT NULL DEFAULT 0,
+    final_total INTEGER,
+    payment_status TEXT NOT NULL DEFAULT 'unpaid',
     status TEXT NOT NULL DEFAULT 'waiting_confirmation',
 
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    confirmed_at DATETIME,
+    paid_at DATETIME,
     closed_at DATETIME,
 
     FOREIGN KEY (customer_id)
@@ -310,10 +316,34 @@ CREATE TABLE IF NOT EXISTS promos (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     content TEXT NOT NULL,
     is_active INTEGER NOT NULL DEFAULT 1,
+    max_orders INTEGER,
+    used_orders INTEGER NOT NULL DEFAULT 0,
+    fulfillment_scope TEXT NOT NULL DEFAULT 'all',
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_by TEXT,
 
-    CHECK (is_active IN (0, 1))
+    CHECK (is_active IN (0, 1)),
+    CHECK (max_orders IS NULL OR max_orders > 0),
+    CHECK (used_orders >= 0),
+    CHECK (fulfillment_scope IN ('all', 'pickup', 'delivery'))
+);
+
+
+-- =====================================
+-- 9. STORE STATUS (TOKO LIBUR / TUTUP SEMENTARA)
+-- =====================================
+
+CREATE TABLE IF NOT EXISTS store_status (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    is_closed INTEGER NOT NULL DEFAULT 0,
+    reason TEXT,
+    reopen_date TEXT,
+    allow_po INTEGER NOT NULL DEFAULT 1,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_by TEXT,
+
+    CHECK (is_closed IN (0, 1)),
+    CHECK (allow_po IN (0, 1))
 );
 
 

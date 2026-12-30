@@ -8,6 +8,7 @@ from app.services.order_service import OrderService
 from app.services.product_service import ProductService
 from app.services.promo_service import PromoService
 from app.services.session_service import SessionService
+from app.services.store_status_service import StoreStatusService
 from app.services.webhook_processor import WebhookProcessor
 from app.services.whatsapp_service import get_whatsapp_provider
 
@@ -15,6 +16,7 @@ from app.services.whatsapp_service import get_whatsapp_provider
 knowledge_service = KnowledgeService()
 product_service = ProductService()
 promo_service = PromoService()
+store_status_service = StoreStatusService()
 order_service = OrderService()
 customer_service = CustomerService()
 session_service = SessionService()
@@ -24,6 +26,7 @@ conversation_service = ConversationService(
     product_service=product_service,
     promo_service=promo_service,
     order_service=order_service,
+    store_status_service=store_status_service,
 )
 fonnte_service = FonnteService()
 whatsapp_provider = get_whatsapp_provider()

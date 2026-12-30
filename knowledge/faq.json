@@ -32,8 +32,8 @@
   {
     "faq_id": "FAQ006",
     "question": "Metode pembayaran apa saja yang tersedia?",
-    "keywords": ["bayar", "pembayaran", "transfer", "qris", "cod", "tunai"],
-    "answer": "Saat ini menerima Transfer Bank, QRIS, atau tunai/COD saat ambil langsung di lapak/gudang. Chatbot tidak memproses pembayaran otomatis — konfirmasi dilakukan langsung bersama admin."
+    "keywords": ["bayar", "pembayaran", "transfer", "cod", "tunai"],
+    "answer": "Saat ini menerima Transfer Bank atau tunai/COD saat ambil langsung di lapak/gudang. Chatbot tidak memproses pembayaran otomatis — konfirmasi dilakukan langsung bersama admin."
   },
   {
     "faq_id": "FAQ007",

@@ -1,9 +1,14 @@
 import uuid
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 import pytest
 from pydantic import SecretStr
 
 from app.api.admin_ui import (
+    _compute_sales_summary,
+    _format_order_ts_wib,
+    build_alerts_payload,
     build_overview_payload,
     create_session_token,
     verify_admin_password,
@@ -74,5 +79,79 @@ def test_build_overview_payload_shape():
     assert "summary" in data
     assert "products" in data
     assert "orders" in data
+    assert "history_orders" in data
+    assert "sales" in data
+    assert "promos" in data
+    assert "active_promos_count" in data["summary"]
     assert "standalone_tickets" in data
     assert data["summary"]["total_products"] >= 9
+    assert len(data["sales"]["daily"]) == 7
+
+
+def test_compute_sales_summary_and_wib_conversion():
+    # 2026-12-28T18:30:00+00:00 == 2026-12-29 01:30 WIB (masuk hari ini!)
+    now_wib = datetime(2026, 12, 29, 20, 0, tzinfo=ZoneInfo("Asia/Jakarta"))
+    orders = [
+        {
+            "status": "completed",
+            "estimated_total": 130000,
+            "final_total": 147000,  # harus pakai final_total!
+            "payment_status": "paid",
+            "closed_at": "2026-12-28T18:30:00+00:00",
+        },
+        {
+            "status": "completed",
+            "estimated_total": None,  # order promo/grosir tanpa estimasi & tanpa final_total
+            "final_total": None,
+            "payment_status": "cod",
+            "closed_at": "2026-12-29T05:00:00+00:00",
+        },
+        {
+            "status": "completed",
+            "estimated_total": 200000,  # order lama tanpa final_total -> fallback estimated_total
+            "closed_at": "2026-12-25T03:00:00+00:00",  # bulan ini, 4 hari lalu
+        },
+        {
+            "status": "completed",
+            "estimated_total": 500000,
+            "closed_at": "2026-11-30T10:00:00+00:00",  # bulan lalu
+        },
+        {
+            "status": "cancelled",
+            "estimated_total": 150000,
+            "closed_at": "2026-12-29T06:00:00+00:00",
+        },
+        {
+            "status": "waiting_confirmation",
+            "estimated_total": 95000,
+            "created_at": "2026-12-29T07:00:00+00:00",
+        },
+    ]
+
+    assert _format_order_ts_wib("2026-12-28T18:30:00+00:00") == "29 Des 2026, 01:30"
+
+    sales = _compute_sales_summary(orders, now_dt=now_wib)
+    assert sales["today_completed_count"] == 2
+    assert sales["today_revenue_est"] == 147000
+    assert sales["month_completed_count"] == 3
+    assert sales["month_revenue_est"] == 347000
+    assert sales["total_completed_count"] == 4
+    assert sales["total_revenue_est"] == 847000
+    assert sales["total_cancelled_count"] == 1
+    assert sales["unpriced_completed_count"] == 1
+    assert sales["finalized_count"] == 1
+    assert sales["paid_count"] == 1
+    assert sales["cod_count"] == 1
+    assert len(sales["daily"]) == 7
+    assert sales["daily"][-1]["date"] == "2026-12-29"
+    assert sales["daily"][-1]["revenue_est"] == 147000
+    assert sales["daily"][-5]["date"] == "2026-12-25"
+    assert sales["daily"][-5]["revenue_est"] == 200000
+
+
+def test_build_alerts_payload_shape():
+    alerts = build_alerts_payload()
+    assert "latest_order_id" in alerts
+    assert "waiting_orders" in alerts
+    assert "active_orders" in alerts
+    assert "active_tickets" in alerts

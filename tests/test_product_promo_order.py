@@ -9,7 +9,7 @@ from app.database.connection import get_connection
 from app.services.knowledge_service import KnowledgeService
 from app.services.order_service import OrderService
 from app.services.product_service import ProductService
-from app.services.promo_service import PromoService
+from app.services.promo_service import PromoService, combine_fulfillment_scopes
 from app.services.response_builder import (
     ResponseBuilder,
     get_waktu_label,
@@ -70,7 +70,7 @@ def test_product_service_update_price_stock_and_bulk():
 
 def test_promo_service_set_get_and_clear():
     svc = PromoService()
-    old = svc.get_active_promo()
+    old = svc.list_active_promos(include_sold_out=True)
     try:
         svc.clear_promo()
         assert svc.get_active_promo() is None
@@ -82,12 +82,54 @@ def test_promo_service_set_get_and_clear():
         cleared = svc.clear_promo()
         assert cleared == 1
         assert svc.get_active_promo() is None
+
+        # Multi-promo CRUD + kuota pemesanan + syarat serah terima (fulfillment_scope)
+        assert combine_fulfillment_scopes("all", "pickup") == ("pickup", False)
+        assert combine_fulfillment_scopes("pickup", "pickup") == ("pickup", False)
+        assert combine_fulfillment_scopes("pickup", "delivery") == (None, True)
+
+        p1 = svc.add_promo("Promo Test Satu", max_orders=2, fulfillment_scope="pickup", updated_by="admin")
+        p2 = svc.add_promo("Promo Test Dua", max_orders=None, fulfillment_scope="delivery", updated_by="admin")
+        active = svc.list_active_promos()
+        assert len(active) == 2
+        formatted = svc.format_promos_list(active)
+        assert "1. Promo Test Satu" in formatted
+        assert "khusus ambil di toko" in formatted.lower()
+        assert "sisa 2" in formatted.lower()
+        assert "2. Promo Test Dua" in formatted
+        assert "khusus diantar/ojol" in formatted.lower()
+
+        # Pemakaian kuota: 1/2 masih tampil, 2/2 otomatis tersembunyi dari pelanggan
+        svc.increment_promo_usage([p1["id"]])
+        mid = svc.list_active_promos()
+        assert len(mid) == 2
+        assert "sisa 1" in svc.format_promos_list(mid).lower()
+
+        svc.increment_promo_usage([p1["id"]])
+        after_full = svc.list_active_promos()
+        assert [p["id"] for p in after_full] == [p2["id"]]
+        # Admin UI tetap melihat promo yang kuotanya habis
+        with_sold = svc.list_active_promos(include_sold_out=True)
+        assert len(with_sold) == 2
+
+        edited = svc.update_promo(
+            p1["id"], "Promo Test Satu Edit", max_orders=5, reset_used=True, updated_by="admin"
+        )
+        assert edited["content"] == "Promo Test Satu Edit"
+        assert edited["max_orders"] == 5
+        assert edited["used_orders"] == 0
+
+        assert svc.deactivate_promo(p1["id"]) is True
+        remaining = svc.list_active_promos()
+        assert [p["id"] for p in remaining] == [p2["id"]]
     finally:
         conn = get_connection()
         try:
-            conn.execute("DELETE FROM promos WHERE content = 'Paket Rendang 2 kg Rp250.000'")
-            if old:
-                conn.execute("UPDATE promos SET is_active = 1 WHERE id = ?", (old["id"],))
+            conn.execute(
+                "DELETE FROM promos WHERE content IN ('Paket Rendang 2 kg Rp250.000', 'Promo Test Satu', 'Promo Test Satu Edit', 'Promo Test Dua')"
+            )
+            for row in old:
+                conn.execute("UPDATE promos SET is_active = 1 WHERE id = ?", (row["id"],))
             conn.commit()
         finally:
             conn.close()

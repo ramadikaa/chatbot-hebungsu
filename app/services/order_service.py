@@ -187,6 +187,129 @@ class OrderService:
             ).fetchone()
             return dict(row)
 
+    def confirm_order_pricing(
+        self,
+        order_code: str,
+        final_subtotal: int,
+        shipping_fee: int = 0,
+    ) -> dict[str, Any] | None:
+        if not isinstance(final_subtotal, int) or isinstance(final_subtotal, bool) or final_subtotal <= 0:
+            raise ValueError("Harga daging pasti harus lebih dari Rp0.")
+        if not isinstance(shipping_fee, int) or isinstance(shipping_fee, bool) or shipping_fee < 0:
+            raise ValueError("Ongkir tidak boleh negatif.")
+
+        code = order_code.strip().upper()
+        now_iso = datetime.now(timezone.utc).isoformat()
+        with database_transaction() as conn:
+            existing = conn.execute(
+                "SELECT * FROM orders WHERE UPPER(order_code) = ?",
+                (code,),
+            ).fetchone()
+            if not existing:
+                return None
+
+            effective_shipping = (
+                shipping_fee if existing["fulfillment_method"] == "delivery" else 0
+            )
+            final_total = final_subtotal + effective_shipping
+            conn.execute(
+                """
+                UPDATE orders
+                SET final_subtotal = ?,
+                    shipping_fee = ?,
+                    final_total = ?,
+                    status = 'confirmed',
+                    payment_status = CASE
+                        WHEN payment_status IN ('paid', 'cod') THEN payment_status
+                        ELSE 'unpaid'
+                    END,
+                    confirmed_at = COALESCE(confirmed_at, ?),
+                    updated_at = ?
+                WHERE id = ?
+                """,
+                (final_subtotal, effective_shipping, final_total, now_iso, now_iso, existing["id"]),
+            )
+            row = conn.execute("SELECT * FROM orders WHERE id = ?", (existing["id"],)).fetchone()
+            return dict(row)
+
+    def mark_order_payment(
+        self,
+        order_code: str,
+        payment_status: str,
+    ) -> dict[str, Any] | None:
+        if payment_status not in ("paid", "cod"):
+            raise ValueError("Status pembayaran harus 'paid' atau 'cod'.")
+
+        code = order_code.strip().upper()
+        now_iso = datetime.now(timezone.utc).isoformat()
+        with database_transaction() as conn:
+            cursor = conn.execute(
+                """
+                UPDATE orders
+                SET status = 'completed',
+                    payment_status = ?,
+                    paid_at = ?,
+                    closed_at = ?,
+                    updated_at = ?
+                WHERE UPPER(order_code) = ?
+                """,
+                (payment_status, now_iso, now_iso, now_iso, code),
+            )
+            if cursor.rowcount == 0:
+                return None
+            row = conn.execute(
+                "SELECT * FROM orders WHERE UPPER(order_code) = ?",
+                (code,),
+            ).fetchone()
+            return dict(row)
+
+    @staticmethod
+    def format_payment_bill(
+        order: dict[str, Any],
+        company_info: dict[str, Any] | None = None,
+    ) -> str:
+        code = order["order_code"]
+        fulfillment = FULFILLMENT_LABELS.get(
+            order.get("fulfillment_method", "lapak"),
+            order.get("fulfillment_method", "-"),
+        )
+        if order.get("delivery_address"):
+            fulfillment = f"{fulfillment} — {order['delivery_address']}"
+
+        subtotal = int(order.get("final_subtotal") or order.get("estimated_total") or 0)
+        shipping = int(order.get("shipping_fee") or 0)
+        total = int(order.get("final_total") or (subtotal + shipping))
+
+        lines = [
+            f"*KONFIRMASI & TAGIHAN PESANAN {code}*",
+            "",
+            f"• Pesanan: {order.get('items_text', '-')}",
+            f"• Potong/Giling: {order.get('cut_notes') or 'Utuh'}",
+            f"• Serah terima: {fulfillment}",
+            f"• Harga daging: *{format_rupiah(subtotal)}*",
+        ]
+        if shipping > 0:
+            lines.append(f"• Ongkir: *{format_rupiah(shipping)}*")
+        lines.append(f"• *TOTAL BAYAR: {format_rupiah(total)}*")
+
+        payment_methods = (company_info or {}).get("payment_methods") or []
+        if payment_methods:
+            lines.append("")
+            lines.append("*Metode Pembayaran:*")
+            for pm in payment_methods:
+                method = pm.get("method", "Pembayaran")
+                details = pm.get("details", "-")
+                acct = pm.get("account_name")
+                extra = f" a.n. {acct}" if acct and method == "Transfer Bank" else ""
+                lines.append(f"• *{method}*: {details}{extra}")
+
+        lines.append("")
+        lines.append(
+            "Jika bayar *Transfer*, silakan kirim foto bukti transfer langsung ke chat ini ya. "
+            "Jika *Tunai/COD*, silakan bayar saat daging diterima/diambil. Terima kasih! 🙏"
+        )
+        return "\n".join(lines)
+
     @staticmethod
     def format_order_summary(
         draft: dict[str, Any],
@@ -209,7 +332,7 @@ class OrderService:
         lines = [
             "*CEK RINGKASAN PESANAN*",
             f"• Pesanan: {draft.get('items_text', '-')}",
-            f"• Potong / Giling: {draft.get('cut_notes') or 'Utuh'}",
+            f"• Potong / Catatan: {draft.get('cut_notes') or 'Utuh'}",
             f"• Serah terima: {fulfillment}",
             f"• Jadwal: {schedule}",
         ]
@@ -265,11 +388,13 @@ class OrderService:
             f"Tipe: {tipe}\n"
             f"Dari: {customer_phone}{label_name}\n"
             f"Pesanan: {order['items_text']}\n"
-            f"Potong/Giling: {order.get('cut_notes') or '-'}\n"
+            f"Potong/Catatan: {order.get('cut_notes') or '-'}\n"
             f"Serah terima: {fulfillment}\n"
             f"Jadwal: {schedule}\n"
             f"Estimasi: {est}\n"
             f"{promo_line}\n"
+            f"KONFIRMASI {code} <harga_daging> [ongkir]\n"
+            f"LUNAS {code} | COD {code}\n"
             f"BALAS {code} <pesan>\n"
             f"SELESAI {code}"
         )

@@ -48,7 +48,7 @@
     "unknown_menu": "Pilihan belum tersedia ya. Silakan ketik angka *1* sampai *8*, atau ketik *MENU* untuk melihat pilihan.",
     "empty_catalog": "Saat ini daftar produk belum tersedia. Silakan ketik *8* untuk menanyakan harga & stok ke admin.",
     "order_step_1_items": "*[1/4]* Mau pesan daging apa & berapa kg?\nContoh: _Daging paha 1 kg, Sengkel 0,5 kg_\n_(Ketik *BATAL* kapan saja untuk berhenti.)_",
-    "order_step_2_cut": "*[2/4]* Ada permintaan potong atau giling?\nContoh: _potong rendang, semur, soto, tipis, giling halus, pisah lemak_ (atau ketik *utuh*).",
+    "order_step_2_cut": "*[2/4]* Ada permintaan potong, giling, atau *catatan lainnya*?\nContoh: _potong rendang, semur, soto, tipis, giling halus, pisah lemak, bungkus terpisah_ (atau ketik *utuh* / *-*).",
     "order_step_3_fulfillment": "*[3/4]* Mau serah terima lewat mana?\n1. Ambil di *Lapak Pasar*\n2. Ambil di *Gudang* _(sesuai jam gudang)_\n3. *Diantar* (ojol / kurir lokal — tulis alamat & patokan)",
     "order_step_4_schedule": "*[4/4]* Untuk kapan pengambilannya / pengirimannya?\n1. *Hari ini*\n2. *Besok* (Pre-Order)\n_Tulis juga perkiraan jam kalau ada._",
     "order_step_4_after_cutoff": "*[4/4]* Karena sudah lewat batas jam pesan hari ini (*{cutoff_hour}:00 WIB*), pesanan disarankan masuk *PO Besok* ya.\nBalas perkiraan jam ambil/kirim besok (misal: _Besok pagi jam 7_).",
@@ -131,6 +131,6 @@
     "pause_bot_while_ticket_active": true,
     "notify_admin_on_new_order": true,
     "notify_admin_on_new_ticket": true,
-    "help_text": "Panduan Perintah Admin *HE Bungsu*:\n• *DAFTAR* — Lihat semua produk, harga & status\n• *HARGA KODE ANGKA* — Ubah harga/kg 1 produk\n• *STOK KODE STATUS* — Ubah status (TERSEDIA/MENIPIS/HABIS)\n• *UPDATE* (multi-baris) — Update banyak produk sekaligus\n• *PROMO <isi>* — Pasang/ubah promo aktif\n• *PROMO HAPUS* — Nonaktifkan promo\n• *ORDER* — Lihat order/tiket aktif\n• *BALAS KODE <pesan>* — Balas pelanggan via WA toko\n• *CEK KODE* — Cek detail order/tiket\n• *SELESAI KODE* — Tutup order/tiket & aktifkan bot lagi\n• *BANTUAN* — Tampilkan panduan ini"
+    "help_text": "Panduan Perintah Admin *HE Bungsu*:\n• *DAFTAR* — Lihat semua produk, harga & status\n• *HARGA KODE ANGKA* — Ubah harga/kg 1 produk\n• *STOK KODE STATUS* — Ubah status (TERSEDIA/MENIPIS/HABIS)\n• *UPDATE* (multi-baris) — Update banyak produk sekaligus\n• *PROMO <isi>* — Pasang/ubah promo aktif\n• *PROMO HAPUS* — Nonaktifkan promo\n• *ORDER* — Lihat order/tiket aktif\n• *KONFIRMASI KODE HARGA [ONGKIR]* — Set harga pasti & kirim tagihan\n• *LUNAS KODE* / *COD KODE* — Tandai bayar/COD & selesai\n• *BALAS KODE <pesan>* — Balas pelanggan via WA toko\n• *CEK KODE* — Cek detail order/tiket\n• *SELESAI KODE* — Tutup order/tiket & aktifkan bot lagi\n• *BANTUAN* — Tampilkan panduan ini"
   }
 }

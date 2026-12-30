@@ -35,7 +35,7 @@ def test_ai_context_is_compact_and_he_bungsu_branded():
 
 def test_ai_context_includes_active_promo():
     promo_svc = PromoService()
-    old = promo_svc.get_active_promo()
+    old = promo_svc.list_active_promos(include_sold_out=True)
     try:
         promo_svc.set_promo("Promo Rendang Hemat Rp250.000")
         service = AIService()
@@ -43,12 +43,22 @@ def test_ai_context_includes_active_promo():
         json_part = messages[0]["content"].split("CONTEXT:", 1)[1]
         ctx = json.loads(json_part)
         assert ctx["promo"] == "Promo Rendang Hemat Rp250.000"
+
+        promo_svc.add_promo("Promo Ojol 130rb", max_orders=3, fulfillment_scope="delivery")
+        messages2 = service.build_messages("promo apa yang bisa lewat ojol?")
+        ctx2 = json.loads(messages2[0]["content"].split("CONTEXT:", 1)[1])
+        assert "1. Promo Rendang Hemat Rp250.000" in ctx2["promo"]
+        assert "2. Promo Ojol 130rb" in ctx2["promo"]
+        assert "khusus diantar/ojol" in ctx2["promo"].lower()
+        assert "sisa 3 slot" in ctx2["promo"].lower()
     finally:
         conn = get_connection()
         try:
-            conn.execute("DELETE FROM promos WHERE content = 'Promo Rendang Hemat Rp250.000'")
-            if old:
-                conn.execute("UPDATE promos SET is_active = 1 WHERE id = ?", (old["id"],))
+            conn.execute(
+                "DELETE FROM promos WHERE content IN ('Promo Rendang Hemat Rp250.000', 'Promo Ojol 130rb')"
+            )
+            for row in old:
+                conn.execute("UPDATE promos SET is_active = 1 WHERE id = ?", (row["id"],))
             conn.commit()
         finally:
             conn.close()

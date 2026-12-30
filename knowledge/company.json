@@ -72,11 +72,6 @@
       "account_name": "PD. Daging Sapi HE Bungsu"
     },
     {
-      "method": "QRIS",
-      "details": "Kode QRIS dikirim admin saat konfirmasi order",
-      "account_name": "PD. Daging Sapi HE Bungsu"
-    },
-    {
       "method": "Tunai / COD",
       "details": "Saat ambil langsung di Lapak Pasar atau Gudang",
       "account_name": "PD. Daging Sapi HE Bungsu"

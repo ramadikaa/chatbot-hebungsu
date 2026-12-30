@@ -35,6 +35,12 @@ class AdminService:
     BALAS_PATTERN = re.compile(rf"^BALAS\s+{CODE_GROUP}\s+(.+)$", re.IGNORECASE | re.DOTALL)
     CEK_PATTERN = re.compile(rf"^CEK\s+{CODE_GROUP}$", re.IGNORECASE)
     SELESAI_PATTERN = re.compile(rf"^SELESAI\s+{CODE_GROUP}$", re.IGNORECASE)
+    KONFIRMASI_PATTERN = re.compile(
+        rf"^KONFIRMASI\s+{CODE_GROUP}\s+([\d.,]+)(?:\s+([\d.,]+))?$",
+        re.IGNORECASE,
+    )
+    LUNAS_PATTERN = re.compile(rf"^(?:LUNAS|SUDAH\s+BAYAR)\s+{CODE_GROUP}$", re.IGNORECASE)
+    COD_PATTERN = re.compile(rf"^COD\s+{CODE_GROUP}$", re.IGNORECASE)
     HARGA_PATTERN = re.compile(r"^HARGA\s+([A-Z0-9_]+)\s+(.+)$", re.IGNORECASE)
     STOK_PATTERN = re.compile(r"^STOK\s+([A-Z0-9_]+)\s+([A-Z_]+)$", re.IGNORECASE)
     UPDATE_PATTERN = re.compile(r"^UPDATE\s*\n(.+)$", re.IGNORECASE | re.DOTALL)
@@ -105,6 +111,8 @@ class AdminService:
             "- UPDATE (multi-baris) : Update banyak produk sekaligus\n"
             "- PROMO <isi> / PROMO HAPUS : Atur promo aktif\n"
             "- ORDER : Lihat order/tiket aktif\n"
+            "- KONFIRMASI <KODE> <HARGA> [ONGKIR] : Set harga pasti & kirim tagihan\n"
+            "- LUNAS <KODE> / COD <KODE> : Tandai sudah bayar/COD & selesai\n"
             "- BALAS <KODE> <pesan> : Membalas pelanggan\n"
             "- CEK <KODE> : Melihat status order/tiket\n"
             "- SELESAI <KODE> : Menutup order/tiket & aktifkan bot lagi\n"
@@ -148,6 +156,23 @@ class AdminService:
         promo_match = self.PROMO_SET_PATTERN.match(text)
         if promo_match:
             return {"command": "PROMO_SET", "content": promo_match.group(1).strip()}
+
+        konfirmasi_match = self.KONFIRMASI_PATTERN.match(text)
+        if konfirmasi_match:
+            return {
+                "command": "KONFIRMASI",
+                "ticket_code": konfirmasi_match.group(1).upper(),
+                "raw_subtotal": konfirmasi_match.group(2).strip(),
+                "raw_shipping": (konfirmasi_match.group(3) or "0").strip(),
+            }
+
+        lunas_match = self.LUNAS_PATTERN.match(text)
+        if lunas_match:
+            return {"command": "LUNAS", "ticket_code": lunas_match.group(1).upper()}
+
+        cod_match = self.COD_PATTERN.match(text)
+        if cod_match:
+            return {"command": "COD", "ticket_code": cod_match.group(1).upper()}
 
         balas_match = self.BALAS_PATTERN.match(text)
         if balas_match:
@@ -506,6 +531,13 @@ class AdminService:
             if order:
                 lines.append(f"- Kode Order: {order['order_code']} ({order['status']})")
                 lines.append(f"- Pesanan: {order['items_text']}")
+                if order.get("final_total") is not None:
+                    lines.append(f"- Total Pasti: {format_rupiah(order['final_total'])}")
+                if order.get("payment_status"):
+                    pay_lbl = {"unpaid": "Belum Bayar", "paid": "Lunas (Transfer)", "cod": "COD"}.get(
+                        order["payment_status"], order["payment_status"]
+                    )
+                    lines.append(f"- Pembayaran: {pay_lbl}")
             return {
                 "success": True,
                 "command": "CEK",
@@ -543,6 +575,127 @@ class AdminService:
         customer_phone = customer["phone_number"]
         customer_chat_id = customer.get("wa_chat_id")
 
+        if command == "KONFIRMASI":
+            if not order:
+                return {
+                    "success": False,
+                    "command": command,
+                    "error_code": "ORDER_NOT_FOUND",
+                    "response": f"Kode {ref_code} tidak memiliki data order. Gunakan BALAS {ref_code} <pesan> untuk tiket biasa.",
+                }
+            subtotal = parse_price_input(parsed["raw_subtotal"])
+            shipping = parse_price_input(parsed["raw_shipping"]) or 0
+            if subtotal is None or subtotal <= 0:
+                return {
+                    "success": False,
+                    "command": command,
+                    "error_code": "INVALID_PRICE",
+                    "response": f"Format harga tidak valid. Contoh: KONFIRMASI {order['order_code']} 195000 15000",
+                }
+            order = self.orders.confirm_order_pricing(
+                order["order_code"],
+                final_subtotal=subtotal,
+                shipping_fee=shipping,
+            )
+            company = self.knowledge.get_company_info()
+            bill_text = self.orders.format_payment_bill(order, company)
+            send_result = await self._send_if_configured(
+                target=customer_phone,
+                message=bill_text,
+                chat_id=customer_chat_id,
+            )
+            msg_status = "sent" if send_result.get("success") else "pending"
+            self.message_service.save_message(
+                customer_id=customer["id"],
+                session_id=originating_session_id,
+                ticket_id=ticket_id,
+                direction="outbound",
+                sender_type="system",
+                sender_phone=normalized_admin,
+                recipient_phone=customer_phone,
+                message_type="notification",
+                content=bill_text,
+                status=msg_status,
+            )
+            if ticket_id is not None:
+                repository.update_ticket_status(
+                    ticket_id=ticket_id,
+                    status="in_progress",
+                    assigned_admin_phone=normalized_admin,
+                )
+            wa_note = (
+                f"Tagihan terkirim ke {customer_phone}."
+                if send_result.get("success")
+                else "Catatan: pesan WA belum terkirim (provider belum aktif/gagal)."
+            )
+            return {
+                "success": True,
+                "command": command,
+                "order": order,
+                "bill_message": bill_text,
+                "send_result": send_result,
+                "response": (
+                    f"✅ *{order['order_code']}* dikonfirmasi sebesar *{format_rupiah(order['final_total'])}*.\n"
+                    f"{wa_note}"
+                ),
+            }
+
+        if command in ("LUNAS", "COD"):
+            if not order:
+                return {
+                    "success": False,
+                    "command": command,
+                    "error_code": "ORDER_NOT_FOUND",
+                    "response": f"Kode {ref_code} tidak memiliki data order.",
+                }
+            pay_status = "paid" if command == "LUNAS" else "cod"
+            order = self.orders.mark_order_payment(order["order_code"], pay_status)
+            updated_ticket = None
+            if ticket_id is not None:
+                updated_ticket = repository.update_ticket_status(
+                    ticket_id=ticket_id,
+                    status="closed",
+                    assigned_admin_phone=normalized_admin,
+                )
+            if pay_status == "paid":
+                notice = (
+                    f"✅ Pembayaran untuk pesanan *{order['order_code']}* sudah kami terima! Terima kasih banyak sudah berbelanja di *PD. Daging Sapi HE Bungsu*. 🙏\n"
+                    "Ketik *MENU* kapan saja jika ingin cek harga atau pesan lagi ya."
+                )
+                label_done = "Lunas (Transfer)"
+            else:
+                notice = (
+                    f"✅ Pesanan *{order['order_code']}* dicatat sebagai *Tunai/COD* dan selesai! Terima kasih sudah berbelanja di *PD. Daging Sapi HE Bungsu*. 🙏\n"
+                    "Ketik *MENU* kapan saja jika ingin cek harga atau pesan lagi ya."
+                )
+                label_done = "COD"
+            send_result = await self._send_if_configured(
+                target=customer_phone,
+                message=notice,
+                chat_id=customer_chat_id,
+            )
+            msg_status = "sent" if send_result.get("success") else "pending"
+            self.message_service.save_message(
+                customer_id=customer["id"],
+                session_id=originating_session_id,
+                ticket_id=ticket_id,
+                direction="outbound",
+                sender_type="system",
+                sender_phone=normalized_admin,
+                recipient_phone=customer_phone,
+                message_type="notification",
+                content=notice,
+                status=msg_status,
+            )
+            return {
+                "success": True,
+                "command": command,
+                "ticket": updated_ticket,
+                "order": order,
+                "send_result": send_result,
+                "response": f"✅ *{order['order_code']}* ditandai *{label_done}* & Selesai.",
+            }
+
         if command == "BALAS":
             reply_text = parsed["reply_message"]
             send_result = await self._send_if_configured(
@@ -571,8 +724,6 @@ class AdminService:
                     assigned_admin_phone=normalized_admin,
                 )
                 repository.touch_ticket_activity(ticket_id, actor="admin")
-            if order and order["status"] == "waiting_confirmation":
-                order = self.orders.update_order_status(order["order_code"], "confirmed")
 
             return {
                 "success": True,

@@ -1,8 +1,16 @@
 from fastapi import FastAPI
 from app.api.health import router as health_router
 from app.core.logging import setup_logging
+from app.database.connection import (
+    migrate_orders_payment_columns,
+    migrate_promos_quota_columns,
+    migrate_store_status_table,
+)
 
 setup_logging()
+migrate_orders_payment_columns()
+migrate_promos_quota_columns()
+migrate_store_status_table()
 from app.api.admin_ui import router as admin_ui_router
 from app.api.webhook import router as webhook_router
 

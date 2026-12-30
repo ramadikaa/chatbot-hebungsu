@@ -26,7 +26,7 @@ Chatbot WhatsApp untuk **PD. Daging Sapi HE Bungsu** (toko daging sapi segar di 
 - **Promo Hari Ini:** cek promo aktif; jika kosong, diarahkan sopan ke katalog/grosir.
 - **Rekomendasi Masakan (0 Token AI) & AI Fallback Ringan:** pertanyaan umum rendang/soto/rawon/sop/semur/steak/bakso/bakar-bakaran dijawab instan dari FAQ (`FAQ009`); pertanyaan bebas lain masuk ke Groq AI dengan konteks JSON *compact* (`max_tokens=350`, maks. 2 FAQ, 6 riwayat).
 - **Forward Bukti Transfer Otomatis:** foto bukti transfer dari pelanggan yang sedang memiliki order/tiket aktif otomatis diteruskan ke WA pribadi Admin (`POST /api/sendImage`), dengan *fallback* otomatis ke notif teks jika non-gambar/gagal.
-- **11 Perintah Admin via WA Pribadi:** `DAFTAR`, `HARGA`, `STOK`, `UPDATE` (multi-baris), `PROMO`, `PROMO HAPUS`, `ORDER`, `BALAS`, `CEK`, `SELESAI`, `BANTUAN` (mendukung kode pendek `O-1`/`T-1` maupun kode lama `ORD-`/`TKT-`).
+- **14 Perintah Admin via WA Pribadi:** `DAFTAR`, `HARGA`, `STOK`, `UPDATE` (multi-baris), `PROMO`, `PROMO HAPUS`, `ORDER`, `KONFIRMASI`, `LUNAS`/`SUDAH BAYAR`, `COD`, `BALAS`, `CEK`, `SELESAI`, `BANTUAN` (mendukung kode pendek `O-1`/`T-1` maupun kode lama `ORD-`/`TKT-`).
 - **Auto-Pause & Auto-Close Tiket:** bot otomatis diam **khusus** saat ada tiket aktif **`T-x`** (order usaha/B2B menu `3` atau permintaan admin manual menu `8`), dan tiket idle otomatis ditutup setelah **12 jam** (`TICKET_AUTO_CLOSE_HOURS=12`) agar pelanggan tidak macet jika admin lupa mengetik `SELESAI`. Order eceran (`O-x`) tidak mem-pause bot.
 - **Proteksi Anti-Blokir (Rate-Limit & Pacing Alami):** simulasi *sedang mengetik...* dengan jeda acak `1,0–2,2 detik`, jarak minimal antar pesan keluar (`0,8 detik`), batas `8 balasan/menit` per nomor pelanggan, serta variasi penutup `SELESAI`.
 - **Web Admin UI (`/admin`, Desktop & Mobile):** dashboard ringan langsung di FastAPI (nol biaya tambahan, tanpa inbox chat web) dengan login password (`ADMIN_DASHBOARD_PASSWORD`), edit harga/stok massal, tambah/sembunyikan produk, kelola order `O-x`/tiket `T-x`, dan atur promo dengan pratinjau WhatsApp.
@@ -56,7 +56,7 @@ flowchart TD
     M --> K["1. Katalog & Harga\n(Status stok + Update terakhir)"]
     M --> O["2. Pesan Eceran / PO Besok"]
     M --> B2B["3. Usaha / Grosir\n(Tanya jenis, bagian & estimasi kg)"]
-    M --> L["4-5. Lokasi, Jam Buka & Info Bayar\n(Lapak, Gudang, Antar, Transfer/QRIS/COD)"]
+    M --> L["4-5. Lokasi, Jam Buka & Info Bayar\n(Lapak, Gudang, Antar, Transfer/COD)"]
     M --> P["6-8. Promo / Tanya AI / Admin"]
 
     K -. "ketik 2 / PESAN" .-> S1
@@ -110,6 +110,9 @@ flowchart LR
 | `PROMO <isi>` | Pasang/ubah promo aktif |
 | `PROMO HAPUS` | Matikan promo aktif |
 | `ORDER` | Lihat daftar order yang masih aktif |
+| `KONFIRMASI <KODE> <HARGA> [ONGKIR]` | Set harga pasti (+ ongkir) & kirim tagihan/rekening ke WA pelanggan |
+| `LUNAS <KODE>` / `SUDAH BAYAR <KODE>` | Tandai pembayaran diterima & selesaikan order |
+| `COD <KODE>` | Tandai order COD & selesaikan order |
 | `BALAS <KODE> <pesan>` | Balas chat pelanggan lewat nomor toko |
 | `CEK <KODE>` | Cek detail & status order/tiket |
 | `SELESAI <KODE>` | Tutup order/tiket & aktifkan bot kembali |
@@ -206,7 +209,7 @@ pytest -v
 ## Catatan Keamanan & Batasan
 
 - **Jangan commit file rahasia:** pastikan `app/.env`, `.sessions/`, `data/*.db`, dan `logs/` tetap diabaikan oleh `.gitignore`.
-- Bot **tidak memproses pembayaran otomatis**; transfer/QRIS/COD tetap dikonfirmasi admin.
+- Bot **tidak memproses pembayaran otomatis**; transfer/COD tetap dikonfirmasi admin.
 - Harga di bot adalah **estimasi awal**; total akhir mengikuti berat timbangan asli.
 - Status stok diperbarui **1x sehari** (`Tersedia` / `Menipis` / `Habis`), bukan potong stok per gram *real-time*.
 - Tidak digunakan untuk **broadcast massal** ke nomor asing agar nomor WA toko tetap aman dari risiko blokir.
